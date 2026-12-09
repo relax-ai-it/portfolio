@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RELAX Bistro | Śniadania, lunch i kawa w Mieście</title>
+<meta name="description" content="RELAX Bistro przy ul. Przykładowej. Śniadania od siódmej, lunch z jednego garnka, ciasto z pieca codziennie rano. Dwanaście stolików, spokojne tempo, rezerwacja online.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%231C1915'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%23C9A227' stroke-width='2'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============ RELAX Bistro — design system ============ */
+:root{
+  --ink:#1C1915;
+  --ink-2:#241F1A;
+  --ink-3:#2E2823;
+  --cream:#F7F1E6;
+  --cream-2:#F0E6D5;
+  --cream-3:#E7DBC6;
+  --gold:#C9A227;
+  --gold-light:#E3C87A;
+  --gold-ink:#7E6218;
+  --text:#3B342B;
+  --muted:#6A6053;
+  --text-dark:#D9CFC0;
+  --muted-dark:#B4A794;
+  --line:#DCCFB8;
+  --line-dark:rgba(233,217,180,.16);
+  --font-display:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --font-body:"Karla",system-ui,-apple-system,sans-serif;
+  --max:1160px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--cream);color:var(--text);font-family:var(--font-body);font-size:16.5px;line-height:1.72;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{max-width:100%}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:500;line-height:1.1;margin:0;color:var(--ink);letter-spacing:.005em}
+h1{font-size:clamp(2.7rem,10vw,5.2rem);font-weight:400}
+h2{font-size:clamp(2rem,5.6vw,3.2rem);font-weight:400}
+h3{font-size:clamp(1.3rem,3.2vw,1.6rem);font-weight:500}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+ul{margin:0;padding:0;list-style:none}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 22px}
+@media(min-width:768px){.wrap{padding:0 40px}}
+section{scroll-margin-top:84px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.ico{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- type helpers ---------- */
+.eyebrow{display:inline-block;font-size:10.5px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--gold-ink)}
+.eyebrow--light{color:var(--gold-light)}
+.rule{width:46px;height:1px;background:var(--gold);display:block;margin:16px 0 20px}
+.rule--center{margin-left:auto;margin-right:auto}
+.lead{font-size:clamp(1rem,2.2vw,1.1rem);line-height:1.75;color:var(--muted)}
+.serif-quote{font-family:var(--font-display);font-size:clamp(1.3rem,3.4vw,1.75rem);line-height:1.45;font-style:italic;color:var(--ink)}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:13px 26px;border:1px solid var(--gold);background:transparent;
+  font-family:var(--font-body);font-size:11.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;
+  transition:background .25s var(--ease),color .25s var(--ease),border-color .25s var(--ease),transform .25s var(--ease)}
+.btn:hover{background:var(--gold);color:var(--ink)}
+.btn--gold{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.btn--gold:hover{background:var(--gold-light);border-color:var(--gold-light);color:var(--ink)}
+.btn--light{border-color:rgba(233,217,180,.45);color:var(--cream)}
+.btn--light:hover{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.btn--dark{border-color:var(--ink);color:var(--ink)}
+.btn--dark:hover{background:var(--ink);color:var(--cream)}
+.btn--full{width:100%}
+
+/* ---------- header ---------- */
+.site-header{position:sticky;top:0;z-index:100;background:rgba(28,25,21,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line-dark)}
+.hd{display:flex;align-items:center;gap:12px;min-height:66px}
+.brand{display:flex;align-items:center;gap:11px;margin-right:auto;color:var(--cream)}
+.brand__mark{width:36px;height:36px;flex:none;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center}
+.brand__mark span{font-family:var(--font-display);font-size:17px;color:var(--gold);line-height:1}
+.brand__txt strong{display:block;font-family:var(--font-display);font-size:18px;font-weight:500;letter-spacing:.14em;line-height:1.1;color:var(--cream)}
+.brand__txt em{display:block;font-style:normal;font-family:var(--font-body);font-size:9px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold-light);margin-top:2px}
+.nav{display:none}
+.header-actions{display:flex;align-items:center;gap:10px}
+.lang{display:flex;align-items:center;border:1px solid var(--line-dark);padding:2px}
+.lang button{background:none;border:0;cursor:pointer;padding:5px 8px;font-size:10.5px;font-weight:700;letter-spacing:.12em;color:var(--muted-dark);transition:color .2s,background .2s}
+.lang button[aria-pressed="true"]{color:var(--ink);background:var(--gold)}
+.lang button:hover{color:var(--cream)}
+.lang button[aria-pressed="true"]:hover{color:var(--ink)}
+.hd__book{display:none}
+.burger{display:grid;place-items:center;width:42px;height:42px;border:1px solid var(--line-dark);background:none;cursor:pointer}
+.burger span{display:block;width:18px;height:1px;background:var(--cream);position:relative;transition:background .2s}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0;width:18px;height:1px;background:var(--cream);transition:transform .25s var(--ease),opacity .2s}
+.burger span::before{top:-6px}
+.burger span::after{top:6px}
+.burger[aria-expanded="true"] span{background:transparent}
+.burger[aria-expanded="true"] span::before{transform:translateY(6px) rotate(45deg)}
+.burger[aria-expanded="true"] span::after{transform:translateY(-6px) rotate(-45deg)}
+@media(min-width:1000px){
+  .nav{display:flex;align-items:center;gap:26px;margin:0 26px}
+  .nav a{font-size:10.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--text-dark);padding:6px 0;position:relative;transition:color .2s}
+  .nav a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--gold);transition:right .28s var(--ease)}
+  .nav a:hover{color:var(--cream)}
+  .nav a:hover::after{right:0}
+  .hd__book{display:inline-flex;min-height:42px;padding:10px 18px;font-size:10px}
+  .burger{display:none}
+}
+/* mobile panel */
+.mobile-nav{position:absolute;top:100%;left:0;right:0;height:calc(100dvh - 66px);overflow-y:auto;z-index:99;background:var(--ink);
+  border-bottom:1px solid var(--line-dark);opacity:0;visibility:hidden;transform:translateY(-10px);
+  transition:opacity .28s var(--ease),transform .28s var(--ease),visibility .28s}
+.mobile-nav.open{opacity:1;visibility:visible;transform:none}
+.mobile-nav ul{padding:14px 22px}
+.mobile-nav ul a{display:block;padding:16px 0;border-bottom:1px solid var(--line-dark);color:var(--cream);font-family:var(--font-display);font-size:1.4rem;transition:color .2s}
+.mobile-nav ul a:hover{color:var(--gold)}
+.mobile-nav__foot{padding:22px;display:grid;gap:14px}
+.mobile-nav__foot p{font-size:12px;color:var(--muted-dark);letter-spacing:.04em;text-align:center;line-height:1.6}
+body.menu-open{overflow:hidden}
+
+/* ---------- hero ---------- */
+.hero{position:relative;background:var(--ink);color:var(--text-dark);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(700px 480px at 50% -8%,rgba(201,162,39,.18) 0%,rgba(201,162,39,0) 62%),
+  radial-gradient(600px 400px at 92% 108%,rgba(201,162,39,.10) 0%,rgba(201,162,39,0) 60%)}
+.hero__grain{position:absolute;inset:0;opacity:.5;background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px);background-size:4px 4px;pointer-events:none}
+.hero__in{position:relative;padding-top:44px;text-align:center}
+.hero__deco{width:100%;max-width:420px;margin:0 auto 8px;display:block;opacity:.9}
+.hero .eyebrow{color:var(--gold-light)}
+.hero h1{color:var(--cream);margin:18px 0 0;letter-spacing:.02em}
+.hero h1 .thin{display:block;font-size:.34em;letter-spacing:.4em;text-transform:uppercase;font-family:var(--font-body);font-weight:500;color:var(--gold-light);margin-top:16px}
+.hero__lead{max-width:52ch;margin:22px auto 0;color:#C9BDA9;font-size:clamp(.98rem,2.2vw,1.08rem);line-height:1.8}
+.hero__cta{display:grid;gap:12px;margin:30px auto 0;max-width:330px}
+.hero__cta .btn{width:100%}
+.hero__strip{position:relative;margin-top:44px;border-top:1px solid var(--line-dark);display:grid}
+.hero__strip li{padding:17px 8px;border-bottom:1px solid var(--line-dark);text-align:center}
+.hero__strip strong{display:block;font-family:var(--font-display);font-size:1.32rem;color:var(--cream);font-weight:500;line-height:1.3}
+.hero__strip span{display:block;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#BEB2A0;margin-top:5px}
+@media(min-width:560px){
+  .hero__cta{grid-auto-flow:column;justify-content:center;max-width:none}
+  .hero__cta .btn{width:auto;padding-left:32px;padding-right:32px}
+  .hero__strip{grid-template-columns:repeat(3,1fr)}
+  .hero__strip li{border-bottom:0;border-right:1px solid var(--line-dark)}
+  .hero__strip li:last-child{border-right:0}
+}
+@media(min-width:900px){
+  .hero__in{padding-top:64px}
+  .hero__deco{max-width:460px;margin-bottom:2px}
+  .hero h1{margin-top:14px}
+}
+
+/* ---------- section shell ---------- */
+.sec{padding:clamp(56px,8vw,104px) 0}
+.sec--cream{background:var(--cream)}
+.sec--cream2{background:var(--cream-2)}
+.sec--dark{background:var(--ink);color:var(--text-dark)}
+.sec--dark h2,.sec--dark h3{color:var(--cream)}
+.sec--dark .lead{color:#BFB3A0}
+.sec__head{max-width:600px}
+.sec__head--center{margin:0 auto;text-align:center}
+.sec__head h2{margin-top:14px}
+.sec__head .lead{margin-top:16px}
+.sec__head + .frame, .sec__head + .menu, .sec__head + .hours, .sec__head + .reserve, .sec__head + .insta, .sec__head + .gallery{margin-top:clamp(32px,4.6vw,54px)}
+
+/* ---------- about ---------- */
+.about{display:grid;gap:34px}
+.about__art{position:relative}
+.about__art svg{display:block;width:100%;height:auto}
+.about__cap{margin-top:12px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);text-align:center}
+.about__body p + p{margin-top:16px}
+.about__body p{color:var(--muted);line-height:1.8}
+.about__body .drop::first-letter{font-family:var(--font-display);font-size:3.4em;line-height:.82;float:left;padding:6px 10px 0 0;color:var(--gold-ink)}
+.facts{display:grid;gap:0;margin-top:26px;border-top:1px solid var(--line)}
+.facts li{display:flex;align-items:baseline;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--text)}
+.facts li b{font-family:var(--font-display);font-size:1.1rem;font-weight:600;color:var(--gold-ink);min-width:26px}
+.quote{border-left:2px solid var(--gold);padding:4px 0 4px 22px;margin-top:28px}
+.quote p{font-family:var(--font-display);font-style:italic;font-size:clamp(1.15rem,2.8vw,1.4rem);line-height:1.5;color:var(--ink)}
+.quote footer{margin-top:12px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.quote .tag{font-size:9.5px;letter-spacing:.14em;border:1px solid var(--line);padding:3px 7px;color:var(--muted)}
+@media(min-width:640px) and (max-width:899px){.about__art{max-width:440px;margin:0 auto}}
+@media(min-width:900px){
+  .about{grid-template-columns:.92fr 1.08fr;gap:64px;align-items:center}
+}
+
+/* ---------- menu ---------- */
+.menu{border:1px solid var(--line-dark);background:var(--ink-2);padding:26px 20px 30px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:0 4px;border-bottom:1px solid var(--line-dark);padding-bottom:2px}
+.tab{background:none;border:0;cursor:pointer;padding:12px 6px 14px;font-family:var(--font-body);font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted-dark);position:relative;transition:color .22s}
+.tab::after{content:"";position:absolute;left:10px;right:10px;bottom:-1px;height:1px;background:var(--gold);transform:scaleX(0);transition:transform .28s var(--ease)}
+.tab[aria-selected="true"]{color:var(--gold-light)}
+.tab[aria-selected="true"]::after{transform:scaleX(1)}
+.tab:hover{color:var(--cream)}
+.tab__time{display:block;font-family:var(--font-display);font-style:italic;font-size:11px;letter-spacing:.04em;text-transform:none;color:var(--muted-dark);margin-top:3px;font-weight:400}
+.tab[aria-selected="true"] .tab__time{color:var(--gold)}
+.panel{display:none;padding-top:8px}
+.dishes{display:grid;gap:0}
+@media(min-width:700px){.dishes{grid-template-columns:1fr 1fr;column-gap:48px}}
+.panel.active{display:block;animation:fadeIn .4s var(--ease) both}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.dish{display:grid;grid-template-columns:1fr auto;gap:2px 14px;padding:17px 0;border-bottom:1px dotted rgba(233,217,180,.22);align-items:baseline}
+.dish:last-child{border-bottom:0}
+.dish__name{font-family:var(--font-display);font-size:1.16rem;color:var(--cream);line-height:1.3;font-weight:500}
+.dish--veg span::after{content:"";display:inline-block;width:14px;height:14px;margin-left:7px;vertical-align:-2px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23E3C87A' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 4c-8 0-13 3.2-13 9.4 0 3.6 2.2 6 5.4 6C18.4 19.4 20 12 20 4Z'/%3E%3Cpath d='M5 21c1.5-5.5 4.6-9.3 9-11.4'/%3E%3C/svg%3E") center/contain no-repeat}
+.dish__desc{grid-column:1;font-size:13px;color:var(--muted-dark);line-height:1.55;max-width:46ch}
+.dish__price{font-family:var(--font-display);font-size:1.16rem;color:var(--gold-light);white-space:nowrap;letter-spacing:.02em}
+.menu__foot{margin-top:22px;padding-top:18px;border-top:1px solid var(--line-dark);display:grid;gap:8px;font-size:12.5px;color:var(--muted-dark);text-align:center;line-height:1.65}
+.menu__foot .vegkey{display:inline-flex;align-items:center;gap:6px;justify-content:center;color:var(--gold-light)}
+.menu__foot .vegkey svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+@media(min-width:700px){
+  .menu{padding:34px 38px 38px}
+  .tabs{display:flex;gap:16px}
+  .tab{padding:14px 20px 16px;font-size:11px}
+  .panel{padding-top:14px}
+}
+
+/* ---------- hours ---------- */
+.hours{display:grid;gap:32px}
+.hours__list{border-top:1px solid var(--line)}
+.hours__row{display:flex;align-items:baseline;gap:12px;padding:15px 2px;border-bottom:1px solid var(--line);font-size:15px}
+.hours__row dt{font-family:var(--font-display);font-size:1.2rem;color:var(--ink);letter-spacing:.01em}
+.hours__row dd{margin:0 0 0 auto;font-family:var(--font-display);font-size:1.2rem;color:var(--gold-ink);white-space:nowrap}
+.hours__note{margin-top:22px;display:grid;gap:10px;font-size:13.5px;color:var(--muted);line-height:1.7}
+.hours__note li{display:flex;gap:10px;align-items:flex-start}
+.hours__note .dot{width:5px;height:5px;background:var(--gold-ink);transform:rotate(45deg);margin-top:9px;flex:none}
+.hours__card{border:1px solid var(--line);padding:24px 22px;background:#FBF6EC}
+.hours__card h3{font-size:1.3rem;margin-bottom:6px}
+.hours__card p{font-size:13.5px;color:var(--muted);line-height:1.7}
+.hours__card .btn{margin-top:18px}
+.hours__card .tel{display:block;font-family:var(--font-display);font-size:1.6rem;color:var(--ink);margin-top:14px;letter-spacing:.02em}
+@media(min-width:860px){.hours{grid-template-columns:1.25fr .75fr;gap:56px;align-items:start}}
+
+/* ---------- gallery ---------- */
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gal{position:relative;overflow:hidden;background:var(--ink);display:block;aspect-ratio:1/1}
+.gal svg{display:block;width:100%;height:100%;transition:transform .6s var(--ease)}
+.gal:hover svg{transform:scale(1.04)}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 11px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--cream);
+  background:linear-gradient(to top,rgba(20,17,14,.86),rgba(20,17,14,0));text-align:left}
+.gal:nth-child(1),.gal:nth-child(6){grid-column:span 2;aspect-ratio:16/10}
+@media(min-width:760px){
+  .gallery{grid-template-columns:repeat(3,1fr);gap:12px}
+  .gal:nth-child(1),.gal:nth-child(6){grid-column:span 1;aspect-ratio:1/1}
+}
+
+/* ---------- reservation ---------- */
+.reserve{display:grid;gap:34px}
+.resform{background:#FBF6EC;color:var(--text);padding:24px 20px;border:1px solid rgba(201,162,39,.35)}
+.resform h3{color:var(--ink);margin-bottom:4px}
+.resform__sub{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:18px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin-bottom:6px}
+.field label .req{color:#A9450B}
+.field input,.field select,.field textarea{width:100%;padding:11px 12px;border:1px solid var(--cream-3);background:#FFFDF8;color:var(--ink);
+  font-family:var(--font-body);font-size:15px;transition:border-color .2s,box-shadow .2s}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--gold-ink);box-shadow:0 0 0 2px rgba(201,162,39,.22)}
+.field textarea{resize:vertical;min-height:72px}
+.field select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233B342B' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;background-size:16px;padding-right:34px}
+.row2{display:grid;gap:14px}
+.resform .btn{margin-top:6px}
+.resform__note{margin-top:11px;font-size:11.5px;color:var(--muted);text-align:center;line-height:1.55}
+.resok{display:none;text-align:center;padding:24px 4px 10px}
+.resok.show{display:block;animation:fadeIn .4s var(--ease) both}
+.resok__mark{width:54px;height:54px;margin:0 auto 16px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold-ink)}
+.resok h4{font-family:var(--font-display);font-size:1.5rem;color:var(--ink);margin-bottom:8px;font-weight:500}
+.resok p{font-size:13.5px;color:var(--muted);line-height:1.65;max-width:32ch;margin:0 auto}
+.resok .btn{margin-top:18px}
+@media(max-width:899px){.reserve__info{margin-top:44px}}
+.reserve__info h3{color:var(--cream)}
+.reserve__info p{color:#BFB3A0;font-size:14.5px;line-height:1.75}
+.contact-list{margin-top:22px;display:grid;gap:14px}
+.contact-list li{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;color:var(--cream)}
+.contact-list .ico{color:var(--gold);width:18px;height:18px;margin-top:3px}
+.contact-list small{display:block;font-size:12px;color:var(--muted-dark);margin-top:2px}
+.mapbox{border:1px solid var(--line-dark);padding:8px;margin-top:26px;background:#241F1A}
+.mapbox svg{display:block;width:100%;height:auto}
+.mapbox p{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-dark);text-align:center;padding:10px 4px 4px;margin:0}
+@media(min-width:560px){.row2{grid-template-columns:1fr 1fr}}
+@media(min-width:900px){
+  .reserve{grid-template-columns:1.02fr .98fr;gap:56px;align-items:start}
+  .resform{padding:32px 30px 30px}
+  .reserve__info{padding-top:6px}
+}
+
+/* ---------- instagram ---------- */
+.insta__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:28px;max-width:660px}
+.insta__grid .cell{position:relative;aspect-ratio:1/1;background:var(--ink-3);overflow:hidden}
+.insta__grid svg{width:100%;height:100%;display:block;opacity:.92}
+.insta__grid .cell::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(201,162,39,.16),transparent 60%);opacity:0;transition:opacity .3s}
+.insta__grid .cell:hover::after{opacity:1}
+.insta__head{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.insta{display:grid;gap:30px}
+@media(min-width:900px){.insta{grid-template-columns:1fr 1.02fr;gap:56px;align-items:center}.insta__grid{margin-top:0;max-width:none}}
+.insta__handle{font-family:var(--font-display);font-size:1.3rem;color:var(--gold-ink)}
+.insta__note{font-size:12px;color:var(--muted);letter-spacing:.03em;margin-top:14px}
+
+/* ---------- footer ---------- */
+.footer{background:#151310;color:var(--muted-dark);padding:44px 0 26px;border-top:1px solid rgba(201,162,39,.25)}
+.footer__top{display:grid;gap:30px}
+.footer .brand__txt strong{font-size:20px}
+.footer p{font-size:13px;line-height:1.75}
+.footer h4{font-family:var(--font-body);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-light);margin:0 0 12px;font-weight:700}
+.footer ul{display:grid;gap:8px;font-size:13.5px}
+.footer a:hover{color:var(--cream)}
+.footer__bottom{margin-top:32px;padding-top:18px;border-top:1px solid rgba(201,162,39,.2);display:grid;gap:8px;font-size:11.5px;line-height:1.6}
+.footer__demo{color:#C9A227}
+@media(min-width:700px){
+  .footer__top{grid-template-columns:1.5fr 1fr 1fr;gap:36px}
+  .footer__bottom{grid-template-columns:1fr auto;align-items:center}
+}
+
+/* ---------- reveal ---------- */
+.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.js .reveal.in{opacity:1;transform:none}
+.js .reveal.d1{transition-delay:.1s}
+.js .reveal.d2{transition-delay:.2s}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}
+  .js .reveal{opacity:1;transform:none}
+}
+
+/* ---------- photos (pro) ---------- */
+.hero{background:linear-gradient(180deg,rgba(28,25,21,.74) 0%,rgba(28,25,21,.82) 55%,rgba(28,25,21,.96) 100%),url(img/wnetrze.webp) center 40%/cover no-repeat}
+.about__art .photo{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;box-shadow:0 24px 50px -28px rgba(28,25,21,.55)}
+.gal{margin:0}
+.gal img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.gal:hover img{transform:scale(1.04)}
+.insta__grid img{width:100%;height:100%;object-fit:cover;display:block}
+@media (prefers-reduced-motion:reduce){.gal img{transition:none}.gal:hover img{transform:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="b-pin" viewBox="0 0 24 24"><path d="M12 21s6.5-6 6.5-10.5a6.5 6.5 0 0 0-13 0C5.5 15 12 21 12 21Z"/><circle cx="12" cy="10.3" r="2.4"/></symbol>
+  <symbol id="b-phone" viewBox="0 0 24 24"><path d="M6.4 3.6h2.9l1.7 4.2-2.1 1.6a12 12 0 0 0 5.7 5.7l1.6-2.1 4.2 1.7v2.9a2.1 2.1 0 0 1-2.3 2.1C10.5 18.8 5.2 13.5 4.3 5.9a2.1 2.1 0 0 1 2.1-2.3Z"/></symbol>
+  <symbol id="b-mail" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="1.6"/><path d="m4 7 8 5.8L20 7"/></symbol>
+  <symbol id="b-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.6V12l3 1.9"/></symbol>
+  <symbol id="b-check" viewBox="0 0 24 24"><path d="M4.8 12.4 9.6 17 19.2 7"/></symbol>
+  <symbol id="b-leaf" viewBox="0 0 24 24"><path d="M20 4c-8 0-13 3.2-13 9.4 0 3.6 2.2 6 5.4 6C18.4 19.4 20 12 20 4Z"/><path d="M5 21c1.5-5.5 4.6-9.3 9-11.4"/></symbol>
+  <symbol id="b-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13.6 6.6 19 12l-5.4 5.4"/></symbol>
+</svg>
+
+<header class="site-header">
+  <div class="wrap hd">
+    <a class="brand" href="#top" aria-label="RELAX Bistro">
+      <span class="brand__mark" aria-hidden="true"><span>R</span></span>
+      <span class="brand__txt"><strong>RELAX</strong><em data-i18n="brand.sub">Bistro</em></span>
+    </a>
+    <nav class="nav" aria-label="Menu główne" data-i18n-aria="aria.mainNav">
+      <a href="#o-nas" data-i18n="nav.about">O nas</a>
+      <a href="#menu" data-i18n="nav.menu">Menu</a>
+      <a href="#godziny" data-i18n="nav.hours">Godziny</a>
+      <a href="#galeria" data-i18n="nav.gallery">Galeria</a>
+      <a href="#rezerwacja" data-i18n="nav.book">Rezerwacja</a>
+      <a href="#kontakt" data-i18n="nav.contact">Kontakt</a>
+    </nav>
+    <div class="header-actions">
+      <div class="lang" role="group" aria-label="Język strony" data-i18n-aria="aria.lang">
+        <button type="button" data-lang="pl" aria-pressed="true" lang="pl">PL</button>
+        <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+      </div>
+      <a class="btn btn--gold hd__book" href="#rezerwacja"><span data-i18n="nav.bookShort">Rezerwuj stolik</span></a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Otwórz menu" data-i18n-aria="aria.openMenu"><span aria-hidden="true"></span></button>
+    </div>
+  </div>
+
+  <div class="mobile-nav" id="mobileNav">
+    <ul>
+      <li><a href="#o-nas" data-i18n="nav.about">O nas</a></li>
+      <li><a href="#menu" data-i18n="nav.menu">Menu</a></li>
+      <li><a href="#godziny" data-i18n="nav.hours">Godziny</a></li>
+      <li><a href="#galeria" data-i18n="nav.gallery">Galeria</a></li>
+      <li><a href="#rezerwacja" data-i18n="nav.book">Rezerwacja</a></li>
+      <li><a href="#kontakt" data-i18n="nav.contact">Kontakt</a></li>
+    </ul>
+    <div class="mobile-nav__foot">
+      <a class="btn btn--gold btn--full" href="#rezerwacja"><span data-i18n="nav.bookShort">Rezerwuj stolik</span></a>
+      <p><span data-i18n="mobile.hours">Poniedziałek - czwartek 7:00 - 22:00</span><br>+48 000 000 000</p>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="hero__grain" aria-hidden="true"></div>
+    <div class="wrap hero__in">
+      <svg class="hero__deco" viewBox="0 0 420 150" aria-hidden="true">
+        <g fill="none" stroke="#C9A227" stroke-width="1" opacity=".75">
+          <circle cx="210" cy="75" r="58"/>
+          <circle cx="210" cy="75" r="44" stroke-opacity=".5"/>
+          <circle cx="210" cy="75" r="20" stroke-opacity=".35"/>
+          <path d="M96 40v70M96 40c-8 0-12 5-12 12s4 12 12 12M96 40c8 0 12 5 12 12s-4 12-12 12"/>
+          <path d="M324 40v70M313 40v26c0 6 4 10 11 10M335 40v26c0 6-4 10-11 10"/>
+        </g>
+        <g stroke="#C9A227" stroke-width="1" opacity=".45">
+          <path d="M18 75h44M358 75h44"/>
+        </g>
+      </svg>
+      <p class="eyebrow" data-i18n="hero.eyebrow">Kuchnia polska, spokojne tempo</p>
+      <h1 id="heroTitle">RELAX<span class="thin" data-i18n="hero.bistro">Bistro</span></h1>
+      <p class="hero__lead" data-i18n="hero.lead">Mała kuchnia na rogu ulicy Przykładowej. Śniadania od siódmej, obiady z jednego garnka, ciasto z pieca codziennie rano. Dwanaście stolików i nikt się nie spieszy.</p>
+      <div class="hero__cta">
+        <a class="btn btn--gold" href="#rezerwacja"><span data-i18n="hero.cta1">Zarezerwuj stolik</span></a>
+        <a class="btn btn--light" href="#menu"><span data-i18n="hero.cta2">Zobacz menu</span></a>
+      </div>
+      <ul class="hero__strip">
+        <li><strong data-i18n="hero.s1v">7:00</strong><span data-i18n="hero.s1l">Otwieramy codziennie</span></li>
+        <li><strong data-i18n="hero.s2v">21:15</strong><span data-i18n="hero.s2l">Ostatnie zamówienie</span></li>
+        <li><strong data-i18n="hero.s3v">12</strong><span data-i18n="hero.s3l">Stolików w środku</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="sec sec--cream" id="o-nas" aria-labelledby="aboutTitle">
+    <div class="wrap about">
+      <div class="about__art reveal">
+        <img class="photo" src="img/stolik.webp" width="1000" height="1250" loading="lazy" alt="Stolik przy oknie z kawą i szarlotką" aria-label="Stolik przy oknie z kawą i szarlotką" data-i18n-aria="aria.aboutArt">
+        <p class="about__cap" data-i18n="about.cap">Stolik przy oknie, około dziewiątej rano.</p>
+      </div>
+
+      <div class="about__body reveal d1">
+        <p class="eyebrow" data-i18n="about.eyebrow">O miejscu</p>
+        <h2 id="aboutTitle" data-i18n="about.h2">Dwanaście stolików i jedna ulica</h2>
+        <span class="rule"></span>
+        <p class="drop" data-i18n="about.p1">Zaczęliśmy w 2016 roku od dwóch stolików i jednego pieca. Dziś mamy dwanaście miejsc, ale zasady zostały te same: gotujemy z tego, co przyniósł targ, pieczemy chleb na miejscu i nie podajemy niczego, czego sami nie zjedlibyśmy na kolację.</p>
+        <p data-i18n="about.p2">Menu zmienia się co kilka tygodni. Zimą częściej są zupy i pieczone warzywa, latem sałatki i owoce z okolicznych sadów. Kawa pochodzi z małej palarni, wino wybieramy krótko, ale z sensem. Jeśli masz alergię, powiedz przy stoliku, kuchnia coś wymyśli.</p>
+
+        <ul class="facts">
+          <li><b>2016</b><span data-i18n="about.f1">rok, w którym otworzyliśmy pierwsze okno na ulicę</span></li>
+          <li><b>4</b><span data-i18n="about.f2">osoby w kuchni, w tym jedna tylko od pieczywa</span></li>
+          <li><b>12</b><span data-i18n="about.f3">stolików, osiem w środku i cztery na zewnątrz</span></li>
+        </ul>
+
+        <blockquote class="quote">
+          <p data-i18n="about.q">„Przychodzę tu na śniadania od dwóch lat. Zawsze to samo: jajka, chleb, kawa. I zawsze tak samo dobre.”</p>
+          <footer><span>Marta J.</span><span data-i18n="about.qmeta">stała bywalczyni</span><span class="tag" data-i18n="about.qtag">Przykładowa opinia</span></footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section class="sec sec--dark" id="menu" aria-labelledby="menuTitle">
+    <div class="wrap">
+      <div class="sec__head sec__head--center reveal">
+        <p class="eyebrow eyebrow--light" data-i18n="menu.eyebrow">Karta</p>
+        <h2 id="menuTitle" data-i18n="menu.h2">Co dziś gotujemy</h2>
+        <p class="lead" data-i18n="menu.lead">Kuchnia pracuje do 21:15. Część dań zmienia się co kilka tygodni, więc to, co widzisz, może się różnić o jedną pozycję. Dania wegetariańskie oznaczamy listkiem.</p>
+      </div>
+
+      <div class="menu reveal">
+        <div class="tabs" role="tablist" aria-label="Menu" data-i18n-aria="aria.menuTabs">
+          <button class="tab" id="tab-sniadania" role="tab" aria-selected="true" aria-controls="p-sniadania" data-tab="sniadania">
+            <span data-i18n="menu.tab1">Śniadania</span><span class="tab__time" data-i18n="menu.tab1time">7:00 - 12:00</span>
+          </button>
+          <button class="tab" id="tab-lunch" role="tab" aria-selected="false" aria-controls="p-lunch" data-tab="lunch" tabindex="-1">
+            <span data-i18n="menu.tab2">Lunch</span><span class="tab__time" data-i18n="menu.tab2time">12:00 - 21:15</span>
+          </button>
+          <button class="tab" id="tab-desery" role="tab" aria-selected="false" aria-controls="p-desery" data-tab="desery" tabindex="-1">
+            <span data-i18n="menu.tab3">Desery</span><span class="tab__time" data-i18n="menu.tab3time">cały dzień</span>
+          </button>
+          <button class="tab" id="tab-napoje" role="tab" aria-selected="false" aria-controls="p-napoje" data-tab="napoje" tabindex="-1">
+            <span data-i18n="menu.tab4">Napoje</span><span class="tab__time" data-i18n="menu.tab4time">od 7:00</span>
+          </button>
+        </div>
+
+        <div class="panel active" id="p-sniadania" role="tabpanel" aria-labelledby="tab-sniadania" tabindex="0">
+          <div class="dishes">
+          <div class="dish">
+            <h3 class="dish__name"><span data-i18n="m1n">Jajka na miękko z chlebem na zakwasie</span></h3>
+            <span class="dish__price">22 zł</span>
+            <p class="dish__desc" data-i18n="m1d">Masło z solą morską, szczypiorek, dwa kawałki chleba z pieca.</p>
+          </div>
+          <div class="dish">
+            <h3 class="dish__name dish--veg"><span data-i18n="m2n">Omlet z kurkami i tymiankiem</span></h3>
+            <span class="dish__price">32 zł</span>
+            <p class="dish__desc" data-i18n="m2d">Na maśle, z surówką z rukoli i kromką razowca.</p>
+          </div>
+          <div class="dish">
+            <h3 class="dish__name"><span data-i18n="m3n">Kasza manna z konfiturą z wiśni</span></h3>
+            <span class="dish__price">18 zł</span>
+            <p class="dish__desc" data-i18n="m3d">Na mleku, z cynamonem i łyżką masła. Tak, jak w domu.</p>
+          </div>
+          <div class="dish">
+            <h3 class="dish__name"><span data-i18n="m4n">Twarożek z rzodkiewką</span></h3>
+            <span class="dish__price">24 zł</span>
+            <p class="dish__desc" data-i18n="m4d">Szczypiorek, oliwa, pieczywo razowe, masło.</p>
+          </div>
+          <div class="dish">
+            <h3 class="dish__name"><span data-i18n="m5n">Kanapka z wędzonym pstrągiem</span></h3>
+            <span class="dish__price">27 zł</span>
+            <p class="dish__desc" data-i18n="m5d">Pasta z pstrąga, ogórek kiszony, koperek, chleb żytni.</p>
+          </div>
+          <div class="dish">
+            <h3 class="dish__name"><span data-i18n="m6n">Bułka drożdżowa z konfiturą</span></h3>
+            <span class="dish__price">12 zł</span>
+            <p class="dish__desc" data-i18n="m6d">Z masłem, ciepła, prosto z pieca. Konfitura zależy od sezonu.</p>
+          </div>
+          </div>
+        </div>
+
+        <div class="panel" id="p-lunch" role="tabpanel" aria-labelledby="tab-lunch" tabindex="0" hidden>
+          <div class="dishes">
+          <div class="dish">
+            <h3 class="dish__name"><span data-i18n="l1n">Rosół z makaronem</span></h3>
+            <span class="dish__price">19 zł</span>
+            <p class="dish__desc" data-i18n="l1d">Na wołowinie i korzeniach, z marchewką i natką.</p>
+          </div>
+          <div class="dish">
+            <h3 class="dish__name"><span data-i18n="l2n">Kotlet schabowy z puree</span></h3>
+            <span class="dish__price">39 zł</span>
+            <p class="dish__desc" data-i18n="l2d">W cienkiej panierce, z mizerią i puree na maśle.</p>
+          </div>
+          <div class="dish">
+            <h3 class="dish__name dish--veg"><span data-i18n="l3n">Pierogi z kapustą i grzybami</span></h3>
+            <span class="dish__price">34 zł</span>
+            <p class="dish__desc" data-i18n="l3d">Osiem sztuk, okrasa cebulowa, śmietana obok.</p>
+          </div>
+          <div class="dish">
+            <h3 class="dish__name"><span data-i18n="l4n">Łosoś pieczony z kaszą</span></h3>
+            <span class="dish__price">46 zł</span>
+            <p class="dish__desc" data-i18n="l4d">Kasza gryczana, buraki z pieca, sos chrzanowy.</p>
+          </div>
+          <div class="dish">
+            <h3 class="dish__name dish--veg"><span data-i18n="l5n">Placki ziemniaczane</span></h3>
+            <span class="dish__price">29 zł</span>
+            <p class="dish__desc" data-i18n="l5d">Trzy sztuki, śmietana, szczypiorek. Na chrupiąco.</p>
+          </div>
+          <div class="dish">
+            <h3 class="dish__name"><span data-i18n="l6n">Gulasz wołowy z kluskami</span></h3>
+            <span class="dish__price">44 zł</span>
+            <p class="dish__desc" data-i18n="l6d">Duszony trzy godziny, kluski śląskie, ogórek kiszony.</p>
+          </div>
+          </div>
+        </div>
+
+        <div class="panel" id="p-desery" role="tabpanel" aria-labelledby="tab-desery" tabindex="0" hidden>
+          <div class="dishes">
+          <div class="dish">
+            <h3 class="dish__name"><span data-i18n="d1n">Szarlotka ciepła z lodami</span></h3>
+            <span class="dish__price">18 zł</span>
+            <p class="dish__desc" data-i18n="d1d">Kruche ciasto, jabłka z cynamonem, lody waniliowe.</p>
+          </div>
+          <div class="dish">
+            <h3 class="dish__name"><span data-i18n="d2n">Sernik wiedeński</span></h3>
+            <span class="dish__price">16 zł</span>
+            <p class="dish__desc" data-i18n="d2d">Z rodzynkami, bez spodu, pieczony na parze.</p>
+          </div>
+          <div class="dish">
+            <h3 class="dish__name"><span data-i18n="d3n">Fondant czekoladowy</span></h3>
+            <span class="dish__price">22 zł</span>
+            <p class="dish__desc" data-i18n="d3d">Płynny środek, sos malinowy, szczypta soli.</p>
+          </div>
+          <div class="dish">
+            <h3 class="dish__name"><span data-i18n="d4n">Panna cotta z porzeczką</span></h3>
+            <span class="dish__price">20 zł</span>
+            <p class="dish__desc" data-i18n="d4d">Na śmietanie, z musem z czarnej porzeczki.</p>
+          </div>
+          <div class="dish">
+            <h3 class="dish__name"><span data-i18n="d5n">Tarta cytrynowa z bezą</span></h3>
+            <span class="dish__price">19 zł</span>
+            <p class="dish__desc" data-i18n="d5d">Kwaśna, jak trzeba, beza opalona palnikiem.</p>
+          </div>
+          <div class="dish">
+            <h3 class="dish__name"><span data-i18n="d6n">Lody rzemieślnicze</span></h3>
+            <span class="dish__price">12 zł</span>
+            <p class="dish__desc" data-i18n="d6d">Dwie gałki, smaki zmieniają się co tydzień.</p>
+          </div>
+          </div>
+        </div>
+
+        <div class="panel" id="p-napoje" role="tabpanel" aria-labelledby="tab-napoje" tabindex="0" hidden>
+          <div class="dishes">
+          <div class="dish">
+            <h3 class="dish__name"><span data-i18n="n1n">Kawa z ekspresu</span></h3>
+            <span class="dish__price">9 / 11 zł</span>
+            <p class="dish__desc" data-i18n="n1d">Espresso 9 zł, americano 11 zł. Ziarno z palarni w Krakowie.</p>
+          </div>
+          <div class="dish">
+            <h3 class="dish__name"><span data-i18n="n2n">Flat white</span></h3>
+            <span class="dish__price">14 zł</span>
+            <p class="dish__desc" data-i18n="n2d">Podwójne espresso, mleko spienione na jedwab.</p>
+          </div>
+          <div class="dish">
+            <h3 class="dish__name"><span data-i18n="n3n">Herbata liściasta</span></h3>
+            <span class="dish__price">16 zł</span>
+            <p class="dish__desc" data-i18n="n3d">Dzbanek na dwie filiżanki. Earl grey, jaśmin albo rooibos.</p>
+          </div>
+          <div class="dish">
+            <h3 class="dish__name"><span data-i18n="n4n">Domowa lemonada z miętą</span></h3>
+            <span class="dish__price">14 zł</span>
+            <p class="dish__desc" data-i18n="n4d">Cytryna, mięta, odrobina miodu, dużo lodu.</p>
+          </div>
+          <div class="dish">
+            <h3 class="dish__name"><span data-i18n="n5n">Kompot z rabarbaru</span></h3>
+            <span class="dish__price">10 zł</span>
+            <p class="dish__desc" data-i18n="n5d">Gotowany u nas, bez cukru na zapas.</p>
+          </div>
+          <div class="dish">
+            <h3 class="dish__name"><span data-i18n="n6n">Wino na kieliszek</span></h3>
+            <span class="dish__price">18 zł</span>
+            <p class="dish__desc" data-i18n="n6d">Dwie etykiety: czerwona i biała. Butelka od 68 zł.</p>
+          </div>
+          </div>
+        </div>
+
+        <div class="menu__foot">
+          <p data-i18n="menu.foot1">Do każdego dania podajemy wodę z cytryną. Chleb i masło 6 zł, dokładka 3 zł.</p>
+          <p class="vegkey"><svg aria-hidden="true"><use href="#b-leaf"/></svg><span data-i18n="menu.vegkey">Listek oznacza danie wegetariańskie. O alergenach powiemy przy stoliku.</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOURS -->
+  <section class="sec sec--cream" id="godziny" aria-labelledby="hoursTitle">
+    <div class="wrap">
+      <div class="hours">
+        <div class="reveal">
+          <p class="eyebrow" data-i18n="hours.eyebrow">Godziny</p>
+          <h2 id="hoursTitle" data-i18n="hours.h2">Kiedy nas zastaniesz</h2>
+          <span class="rule"></span>
+          <dl class="hours__list">
+            <div class="hours__row"><dt data-i18n="hours.d1">Poniedziałek - czwartek</dt><dd>7:00 - 22:00</dd></div>
+            <div class="hours__row"><dt data-i18n="hours.d2">Piątek</dt><dd>7:00 - 23:00</dd></div>
+            <div class="hours__row"><dt data-i18n="hours.d3">Sobota</dt><dd>9:00 - 23:00</dd></div>
+            <div class="hours__row"><dt data-i18n="hours.d4">Niedziela</dt><dd>9:00 - 20:00</dd></div>
+          </dl>
+          <ul class="hours__note">
+            <li><span class="dot" aria-hidden="true"></span><span data-i18n="hours.n1">Kuchnia przyjmuje ostatnie zamówienia 45 minut przed zamknięciem.</span></li>
+            <li><span class="dot" aria-hidden="true"></span><span data-i18n="hours.n2">Śniadania podajemy do 12:00, także w weekendy.</span></li>
+          </ul>
+        </div>
+
+        <aside class="hours__card reveal d1">
+          <h3 data-i18n="hours.cardTitle">Wpadnij bez rezerwacji</h3>
+          <p data-i18n="hours.cardText">Zwykle mamy wolny stolik. W piątek i sobotę po 18:00 lepiej zadzwoń, wtedy nie będzie czekania przy drzwiach.</p>
+          <a class="btn btn--dark" href="tel:+48000000000"><span data-i18n="hours.cardCta">Zadzwoń do nas</span></a>
+          <a class="tel" href="tel:+48000000000">+48 000 000 000</a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="sec sec--cream2" id="galeria" aria-labelledby="galTitle">
+    <div class="wrap">
+      <div class="sec__head reveal">
+        <p class="eyebrow" data-i18n="gal.eyebrow">Galeria</p>
+        <h2 id="galTitle" data-i18n="gal.h2">Z kuchni i ze stolika</h2>
+        <p class="lead" data-i18n="gal.lead">Poranny piec, niedzielny rosół i kieliszek wina na koniec dnia. Tak wygląda u nas zwykły tydzień.</p>
+      </div>
+
+      <div class="gallery reveal">
+        <figure class="gal">
+          <img src="img/chleb.webp" width="900" height="900" loading="lazy" alt="Chleb na zakwasie">
+          <figcaption data-i18n="gal.c1">Chleb na zakwasie</figcaption>
+        </figure>
+        <figure class="gal">
+          <img src="img/kawa.webp" width="900" height="900" loading="lazy" alt="Kawa z mlekiem">
+          <figcaption data-i18n="gal.c2">Kawa z małej palarni</figcaption>
+        </figure>
+        <figure class="gal">
+          <img src="img/szarlotka.webp" width="900" height="900" loading="lazy" alt="Szarlotka">
+          <figcaption data-i18n="gal.c3">Szarlotka z kruszonką</figcaption>
+        </figure>
+        <figure class="gal">
+          <img src="img/pierogi.webp" width="900" height="900" loading="lazy" alt="Pierogi">
+          <figcaption data-i18n="gal.c4">Pierogi z kapustą</figcaption>
+        </figure>
+        <figure class="gal">
+          <img src="img/rosol.webp" width="900" height="900" loading="lazy" alt="Rosół">
+          <figcaption data-i18n="gal.c5">Rosół w niedzielę</figcaption>
+        </figure>
+        <figure class="gal">
+          <img src="img/wino.webp" width="900" height="900" loading="lazy" alt="Kieliszek wina">
+          <figcaption data-i18n="gal.c6">Wino na kieliszek</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESERVATION -->
+  <section class="sec sec--dark" id="rezerwacja" aria-labelledby="resTitle">
+    <div class="wrap">
+      <div class="reserve">
+        <div class="reveal">
+          <p class="eyebrow eyebrow--light" data-i18n="res.eyebrow">Rezerwacja</p>
+          <h2 id="resTitle" data-i18n="res.h2">Zarezerwuj stolik</h2>
+          <span class="rule" style="background:var(--gold)"></span>
+          <p class="lead" data-i18n="res.lead">Stoliki przyjmujemy na dwa tygodnie do przodu. Na grupy powyżej ośmiu osób zadzwoń, ustawimy stoły inaczej niż zwykle.</p>
+
+          <div class="resform reveal d1" style="margin-top:26px">
+            <div id="resWrap">
+              <h3 data-i18n="res.formTitle">Twoja rezerwacja</h3>
+              <p class="resform__sub" data-i18n="res.formSub">Wypełnij pola, a my potwierdzimy telefonicznie. Pola z gwiazdką są wymagane.</p>
+              <form id="resForm" novalidate>
+                <div class="row2">
+                  <div class="field">
+                    <label for="r-name"><span data-i18n="res.name">Imię i nazwisko</span> <span class="req" aria-hidden="true">*</span></label>
+                    <input id="r-name" name="name" type="text" autocomplete="name" required data-i18n-ph="res.namePh" placeholder="Np. Kasia Nowak">
+                  </div>
+                  <div class="field">
+                    <label for="r-phone"><span data-i18n="res.phone">Telefon</span> <span class="req" aria-hidden="true">*</span></label>
+                    <input id="r-phone" name="phone" type="tel" autocomplete="tel" required data-i18n-ph="res.phonePh" placeholder="600 000 000">
+                  </div>
+                </div>
+                <div class="row2">
+                  <div class="field">
+                    <label for="r-date"><span data-i18n="res.date">Data</span> <span class="req" aria-hidden="true">*</span></label>
+                    <input id="r-date" name="date" type="date" required>
+                  </div>
+                  <div class="field">
+                    <label for="r-time"><span data-i18n="res.time">Godzina</span> <span class="req" aria-hidden="true">*</span></label>
+                    <select id="r-time" name="time" required>
+                      <option value="09:00">09:00</option>
+                      <option value="11:00">11:00</option>
+                      <option value="13:00">13:00</option>
+                      <option value="15:00">15:00</option>
+                      <option value="17:00">17:00</option>
+                      <option value="18:30">18:30</option>
+                      <option value="20:00">20:00</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="row2">
+                  <div class="field">
+                    <label for="r-people"><span data-i18n="res.people">Liczba osób</span> <span class="req" aria-hidden="true">*</span></label>
+                    <select id="r-people" name="people" required>
+                      <option data-i18n="res.p1">1 osoba</option>
+                      <option data-i18n="res.p2" selected>2 osoby</option>
+                      <option data-i18n="res.p3">3 osoby</option>
+                      <option data-i18n="res.p4">4 osoby</option>
+                      <option data-i18n="res.p5">5 osób</option>
+                      <option data-i18n="res.p6">6 osób</option>
+                      <option data-i18n="res.p7">7 osób</option>
+                      <option data-i18n="res.p8">8 osób</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="r-note" data-i18n="res.noteLabel">Uwagi</label>
+                    <input id="r-note" name="note" type="text" data-i18n-ph="res.notePh" placeholder="Wózek, urodziny, alergia">
+                  </div>
+                </div>
+                <button class="btn btn--gold btn--full" type="submit"><span data-i18n="res.submit">Zarezerwuj stolik</span></button>
+                <p class="resform__note" data-i18n="res.note">Formularz demonstracyjny. Rezerwacja nigdzie nie trafia.</p>
+              </form>
+            </div>
+            <div class="resok" id="resOk" role="status">
+              <span class="resok__mark"><svg class="ico" aria-hidden="true" style="width:26px;height:26px"><use href="#b-check"/></svg></span>
+              <h4 data-i18n="res.okTitle">Dziękujemy! (demo)</h4>
+              <p data-i18n="res.okText">To strona demonstracyjna, więc stolik nie został zarezerwowany. W prawdziwym bistro oddzwonilibyśmy w ciągu godziny.</p>
+              <button class="btn btn--dark" type="button" id="resReset"><span data-i18n="res.okBack">Wypełnij jeszcze raz</span></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="reserve__info reveal d1" id="kontakt">
+          <h3 data-i18n="res.findTitle">Jak nas znaleźć</h3>
+          <p data-i18n="res.findText">Dwa przystanki od rynku, po tej samej stronie co księgarnia. Wejście od podwórza, po prawej stronie bramy, pod zieloną lampą.</p>
+          <ul class="contact-list">
+            <li><svg class="ico" aria-hidden="true"><use href="#b-pin"/></svg><div><span data-i18n="contact.addr">ul. Przykładowa 1, 00-000 Miasto</span><small data-i18n="contact.addrNote">parter, wejście od podwórza</small></div></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#b-phone"/></svg><div><a href="tel:+48000000000">+48 000 000 000</a><small data-i18n="contact.phoneNote">Odbieramy w godzinach otwarcia</small></div></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#b-mail"/></svg><div><a href="mailto:kontakt@przyklad.pl">kontakt@przyklad.pl</a><small data-i18n="contact.mailNote">Na maile odpowiadamy wieczorem</small></div></li>
+          </ul>
+
+          <div class="mapbox">
+            <svg viewBox="0 0 460 260" role="img" aria-labelledby="mapTitle">
+              <title id="mapTitle" data-i18n="aria.mapTitle">Mapa poglądowa: ulica Przykładowa</title>
+              <rect width="460" height="260" fill="#241F1A"/>
+              <g stroke="#3A332B" stroke-width="1">
+                <path d="M0 70h460M0 150h460M0 215h460M90 0v260M200 0v260M320 0v260M400 0v260"/>
+              </g>
+              <path d="M0 150h460" stroke="#4A4136" stroke-width="14"/>
+              <path d="M200 0v260" stroke="#4A4136" stroke-width="14"/>
+              <path d="M0 70h460" stroke="#332C25" stroke-width="7"/>
+              <path d="M320 0v260" stroke="#332C25" stroke-width="7"/>
+              <g fill="#2A241E">
+                <rect x="18" y="16" width="56" height="38"/>
+                <rect x="110" y="16" width="74" height="38"/>
+                <rect x="228" y="16" width="76" height="38"/>
+                <rect x="340" y="16" width="52" height="38"/>
+                <rect x="18" y="176" width="56" height="30"/>
+                <rect x="110" y="168" width="74" height="38"/>
+                <rect x="228" y="168" width="76" height="38"/>
+              </g>
+              <g>
+                <circle cx="284" cy="150" r="26" fill="#C9A227" opacity=".12"/>
+                <circle cx="284" cy="150" r="17" fill="#C9A227" opacity=".2"/>
+                <circle cx="284" cy="150" r="7" fill="#C9A227"/>
+              </g>
+              <text x="284" y="196" text-anchor="middle" font-family="Karla, sans-serif" font-size="10" letter-spacing="2.4" fill="#D9CFC0">RELAX BISTRO</text>
+              <text x="8" y="142" font-family="Karla, sans-serif" font-size="9" letter-spacing="2" fill="#8C8172">UL. PRZYKŁADOWA</text>
+            </svg>
+            <p data-i18n="res.mapNote">Mapa poglądowa (demo)</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTAGRAM -->
+  <section class="sec sec--cream" id="instagram" aria-labelledby="instaTitle">
+    <div class="wrap">
+      <div class="insta">
+      <div class="insta__head reveal">
+        <p class="eyebrow" data-i18n="insta.eyebrow">Instagram</p>
+        <h2 id="instaTitle" data-i18n="insta.h2">Zaglądajcie do nas</h2>
+        <p class="lead" data-i18n="insta.lead">Codziennie rano wrzucamy, co wyszło z pieca i co jest dziś na lunch.</p>
+        <span class="insta__handle">@relaxbistro</span>
+        <p class="insta__note" data-i18n="insta.note">Zdjęcia na tej stronie są poglądowe.</p>
+      </div>
+
+      <div class="insta__grid reveal" aria-hidden="true">
+        <div class="cell"><img src="img/kawa.webp" loading="lazy" alt=""></div>
+        <div class="cell"><img src="img/pierogi.webp" loading="lazy" alt=""></div>
+        <div class="cell"><img src="img/wnetrze.webp" loading="lazy" alt=""></div>
+        <div class="cell"><img src="img/szarlotka.webp" loading="lazy" alt=""></div>
+        <div class="cell"><img src="img/wino.webp" loading="lazy" alt=""></div>
+        <div class="cell"><img src="img/chleb.webp" loading="lazy" alt=""></div>
+        <div class="cell"><img src="img/rosol.webp" loading="lazy" alt=""></div>
+        <div class="cell"><img src="img/stolik.webp" loading="lazy" alt=""></div>
+        <div class="cell"><img src="img/szarlotka.webp" loading="lazy" alt=""></div>
+      </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <div>
+        <a class="brand" href="#top" aria-label="RELAX Bistro">
+          <span class="brand__mark" aria-hidden="true"><span>R</span></span>
+          <span class="brand__txt"><strong>RELAX</strong><em data-i18n="brand.sub">Bistro</em></span>
+        </a>
+        <p style="margin-top:14px;max-width:34ch" data-i18n="footer.about">Mała kuchnia przy ulicy Przykładowej. Śniadania, lunch, ciasto z pieca i kawa z małej palarni.</p>
+      </div>
+      <div>
+        <h4 data-i18n="footer.navTitle">Na stronie</h4>
+        <ul>
+          <li><a href="#o-nas" data-i18n="nav.about">O nas</a></li>
+          <li><a href="#menu" data-i18n="nav.menu">Menu</a></li>
+          <li><a href="#godziny" data-i18n="nav.hours">Godziny</a></li>
+          <li><a href="#rezerwacja" data-i18n="nav.book">Rezerwacja</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="footer.contactTitle">Kontakt</h4>
+        <ul>
+          <li data-i18n="contact.addr">ul. Przykładowa 1, 00-000 Miasto</li>
+          <li><a href="tel:+48000000000">+48 000 000 000</a></li>
+          <li><a href="mailto:kontakt@przyklad.pl">kontakt@przyklad.pl</a></li>
+          <li data-i18n="footer.hours">Poniedziałek - czwartek 7:00 - 22:00</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p class="footer__demo" data-i18n="footer.demo">Strona demonstracyjna – projekt portfolio RELAX</p>
+      <p data-i18n="footer.rights">Wszystkie dane kontaktowe są fikcyjne. © 2026 RELAX Bistro</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var EN = {
+    "meta.title": "RELAX Bistro | Breakfast, lunch and coffee in Miasto",
+    "meta.desc": "RELAX Bistro on Przykładowa Street. Breakfast from seven, lunch from one pot, cake from the oven every morning. Twelve tables, a slow pace, online reservations.",
+    "aria.mainNav": "Main menu",
+    "aria.lang": "Site language",
+    "aria.openMenu": "Open menu",
+    "aria.menuTabs": "Menu sections",
+    "aria.aboutArt": "A table by the window with coffee and apple pie",
+    "aria.mapTitle": "Illustrative map: Przykładowa Street",
+
+    "brand.sub": "Bistro",
+    "nav.about": "About",
+    "nav.menu": "Menu",
+    "nav.hours": "Hours",
+    "nav.gallery": "Gallery",
+    "nav.book": "Reservations",
+    "nav.contact": "Find us",
+    "nav.bookShort": "Book a table",
+    "mobile.hours": "Monday to Thursday 7:00 to 22:00",
+
+    "hero.eyebrow": "Polish cooking, unhurried",
+    "hero.bistro": "Bistro",
+    "hero.lead": "A small kitchen on the corner of Przykładowa Street. Breakfast from seven, lunches from one pot, cake out of the oven every morning. Twelve tables and nobody in a hurry.",
+    "hero.cta1": "Book a table",
+    "hero.cta2": "See the menu",
+    "hero.s1v": "7:00",
+    "hero.s1l": "Open every day",
+    "hero.s2v": "21:15",
+    "hero.s2l": "Last orders",
+    "hero.s3v": "12",
+    "hero.s3l": "Tables inside",
+
+    "about.eyebrow": "The place",
+    "about.h2": "Twelve tables and one street",
+    "about.cap": "The table by the window, around nine in the morning.",
+    "about.p1": "We started in 2016 with two tables and one oven. Today there are twelve seats, but the rules have not changed: we cook with whatever the market brought, bake the bread ourselves and serve nothing we would not happily eat for supper.",
+    "about.p2": "The menu changes every few weeks. In winter there are more soups and roasted vegetables, in summer salads and fruit from the orchards around town. The coffee comes from a small roastery, the wine list is short but sensible. If you have an allergy, tell your waiter and the kitchen will work something out.",
+    "about.f1": "the year we opened our first window onto the street",
+    "about.f2": "people in the kitchen, one of them only on bread",
+    "about.f3": "tables, eight inside and four out front",
+    "about.q": "“I have been coming here for breakfast for two years. Always the same: eggs, bread, coffee. And always just as good.”",
+    "about.qmeta": "a regular",
+    "about.qtag": "Sample review",
+
+    "menu.eyebrow": "The menu",
+    "menu.h2": "What we are cooking today",
+    "menu.lead": "The kitchen runs until 21:15. Some dishes change every few weeks, so what you see here may differ by an item or two. Vegetarian dishes are marked with a leaf.",
+    "menu.tab1": "Breakfast",
+    "menu.tab1time": "7:00 to 12:00",
+    "menu.tab2": "Lunch",
+    "menu.tab2time": "12:00 to 21:15",
+    "menu.tab3": "Desserts",
+    "menu.tab3time": "all day",
+    "menu.tab4": "Drinks",
+    "menu.tab4time": "from 7:00",
+    "menu.foot1": "Every dish comes with water and lemon. Bread and butter 6 zł, extra slice 3 zł.",
+    "menu.vegkey": "The leaf marks a vegetarian dish. Ask at the table about allergens.",
+
+    "m1n": "Soft-boiled eggs with sourdough", "m1d": "Sea-salt butter, chives, two slices from the oven.",
+    "m2n": "Omelette with chanterelles and thyme", "m2d": "In butter, with rocket salad and a slice of rye.",
+    "m3n": "Semolina with cherry jam", "m3d": "On milk, with cinnamon and a spoon of butter. Just like home.",
+    "m4n": "Curd cheese with radish", "m4d": "Chives, olive oil, rye bread, butter.",
+    "m5n": "Smoked trout sandwich", "m5d": "Trout pâté, pickled cucumber, dill, rye bread.",
+    "m6n": "Sweet bun with jam", "m6d": "With butter, warm, straight from the oven. The jam depends on the season.",
+
+    "l1n": "Beef broth with noodles", "l1d": "Beef and root vegetables, carrot, parsley.",
+    "l2n": "Breaded pork cutlet with mash", "l2d": "In a thin crumb, with cucumber salad and buttery mash.",
+    "l3n": "Dumplings with cabbage and mushrooms", "l3d": "Eight pieces, fried onion, sour cream on the side.",
+    "l4n": "Roast salmon with buckwheat", "l4d": "Buckwheat, oven-baked beetroot, horseradish sauce.",
+    "l5n": "Potato pancakes", "l5d": "Three of them, sour cream, chives. Crisp at the edges.",
+    "l6n": "Beef stew with Silesian dumplings", "l6d": "Braised for three hours, potato dumplings, pickled cucumber.",
+
+    "d1n": "Warm apple pie with ice cream", "d1d": "Shortcrust, apples and cinnamon, vanilla ice cream.",
+    "d2n": "Viennese cheesecake", "d2d": "With raisins, no base, baked in a water bath.",
+    "d3n": "Chocolate fondant", "d3d": "Molten centre, raspberry sauce, a pinch of salt.",
+    "d4n": "Panna cotta with blackcurrant", "d4d": "Made with cream, blackcurrant purée.",
+    "d5n": "Lemon tart with meringue", "d5d": "Properly sharp, meringue blowtorched.",
+    "d6n": "Craft ice cream", "d6d": "Two scoops, flavours change weekly.",
+
+    "n1n": "Espresso machine coffee", "n1d": "Espresso 9 zł, americano 11 zł. Beans roasted in Kraków.",
+    "n2n": "Flat white", "n2d": "Double espresso, milk steamed silky.",
+    "n3n": "Loose leaf tea", "n3d": "A pot for two cups. Earl grey, jasmine or rooibos.",
+    "n4n": "Homemade lemonade with mint", "n4d": "Lemon, mint, a little honey, plenty of ice.",
+    "n5n": "Rhubarb compote", "n5d": "Made here, not too sweet.",
+    "n6n": "Wine by the glass", "n6d": "Two labels: red and white. Bottles from 68 zł.",
+
+    "hours.eyebrow": "Hours",
+    "hours.h2": "When to find us",
+    "hours.d1": "Monday to Thursday", "hours.d2": "Friday", "hours.d3": "Saturday", "hours.d4": "Sunday",
+    "hours.n1": "The kitchen takes its last order 45 minutes before closing.",
+    "hours.n2": "Breakfast is served until noon, weekends included.",
+    "hours.cardTitle": "Just walk in",
+    "hours.cardText": "There is usually a free table. On Friday and Saturday after six it is worth calling ahead, so you are not waiting by the door.",
+    "hours.cardCta": "Give us a ring",
+
+    "gal.eyebrow": "Gallery",
+    "gal.h2": "From the kitchen and the table",
+    "gal.lead": "The morning bake, Sunday broth and a glass of wine to end the day. That is an ordinary week here.",
+    "gal.c1": "Sourdough bread",
+    "gal.c2": "Coffee from a small roastery",
+    "gal.c3": "Apple crumble pie",
+    "gal.c4": "Cabbage and mushroom dumplings",
+    "gal.c5": "Sunday broth",
+    "gal.c6": "Wine by the glass",
+
+    "res.eyebrow": "Reservations",
+    "res.h2": "Book a table",
+    "res.lead": "We take bookings up to two weeks ahead. For groups over eight, please call and we will rearrange the tables.",
+    "res.formTitle": "Your reservation",
+    "res.formSub": "Fill in the fields and we will confirm by phone. Fields marked with an asterisk are required.",
+    "res.name": "Full name",
+    "res.namePh": "e.g. Kate Nowak",
+    "res.phone": "Phone",
+    "res.phonePh": "600 000 000",
+    "res.date": "Date",
+    "res.time": "Time",
+    "res.people": "Guests",
+    "res.p1": "1 guest", "res.p2": "2 guests", "res.p3": "3 guests", "res.p4": "4 guests",
+    "res.p5": "5 guests", "res.p6": "6 guests", "res.p7": "7 guests", "res.p8": "8 guests",
+    "res.noteLabel": "Notes",
+    "res.notePh": "Pushchair, birthday, allergy",
+    "res.submit": "Book a table",
+    "res.note": "Demo form. The reservation goes nowhere.",
+    "res.okTitle": "Thank you! (demo)",
+    "res.okText": "This is a demo site, so no table has been booked. In a real bistro we would call you back within the hour.",
+    "res.okBack": "Fill it in again",
+    "res.findTitle": "How to find us",
+    "res.findText": "Two stops from the market square, on the same side as the bookshop. The door is off the courtyard, to the right of the gate, under the green lamp.",
+    "res.mapNote": "Illustrative map (demo)",
+
+    "contact.addr": "ul. Przykładowa 1, 00-000 Miasto",
+    "contact.addrNote": "ground floor, entrance from the courtyard",
+    "contact.phoneNote": "We answer during opening hours",
+    "contact.mailNote": "Emails answered in the evening",
+
+    "insta.eyebrow": "Instagram",
+    "insta.h2": "Come and look",
+    "insta.lead": "Every morning we post whatever came out of the oven and what is on for lunch.",
+    "insta.note": "Photos on this site are for illustration only.",
+
+    "footer.about": "A small kitchen on Przykładowa Street. Breakfast, lunch, cake from the oven and coffee from a small roastery.",
+    "footer.navTitle": "On this site",
+    "footer.contactTitle": "Contact",
+    "footer.hours": "Monday to Thursday 7:00 to 22:00",
+    "footer.demo": "Demo website – RELAX portfolio project",
+    "footer.rights": "All contact details are fictional. © 2026 RELAX Bistro"
+  };
+
+  /* ---------- i18n ---------- */
+  var nodes = Array.prototype.slice.call(document.querySelectorAll('[data-i18n],[data-i18n-html],[data-i18n-ph],[data-i18n-aria]'));
+  var PL_TITLE = document.title;
+  var PL_DESC = (document.querySelector('meta[name="description"]')||{}).content || '';
+
+  nodes.forEach(function(el){
+    if(el.hasAttribute('data-i18n') || el.hasAttribute('data-i18n-html')){ el.setAttribute('data-pl-html', el.innerHTML); }
+    if(el.hasAttribute('data-i18n-ph')){ el.setAttribute('data-pl-ph', el.getAttribute('placeholder') || ''); }
+    if(el.hasAttribute('data-i18n-aria')){ el.setAttribute('data-pl-aria', el.getAttribute('aria-label') || ''); }
+  });
+
+  function setLang(lang){
+    var en = lang === 'en';
+    nodes.forEach(function(el){
+      var k = el.getAttribute('data-i18n') || el.getAttribute('data-i18n-html');
+      if(k){
+        var val = en ? EN[k] : el.getAttribute('data-pl-html');
+        if(val != null){ el.innerHTML = val; }
+      }
+      if(el.hasAttribute('data-i18n-ph')){
+        var ph = en ? EN[el.getAttribute('data-i18n-ph')] : el.getAttribute('data-pl-ph');
+        if(ph != null){ el.setAttribute('placeholder', ph); }
+      }
+      if(el.hasAttribute('data-i18n-aria')){
+        var ar = en ? EN[el.getAttribute('data-i18n-aria')] : el.getAttribute('data-pl-aria');
+        if(ar != null){ el.setAttribute('aria-label', ar); }
+      }
+    });
+    document.documentElement.lang = en ? 'en' : 'pl';
+    document.title = en ? EN['meta.title'] : PL_TITLE;
+    var md = document.querySelector('meta[name="description"]');
+    if(md){ md.setAttribute('content', en ? EN['meta.desc'] : PL_DESC); }
+    document.querySelectorAll('.lang button').forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === (en ? 'en' : 'pl')));
+    });
+    var burger = document.querySelector('.burger');
+    if(burger){
+      var open = burger.getAttribute('aria-expanded') === 'true';
+      burger.setAttribute('aria-label', open ? (en ? 'Close menu' : 'Zamknij menu') : (en ? 'Open menu' : 'Otwórz menu'));
+    }
+    try{ localStorage.setItem('relax-lang', en ? 'en' : 'pl'); }catch(e){}
+  }
+
+  document.querySelectorAll('.lang button').forEach(function(b){
+    b.addEventListener('click', function(){ setLang(b.getAttribute('data-lang')); });
+  });
+  var saved = 'pl';
+  try{ saved = localStorage.getItem('relax-lang') || 'pl'; }catch(e){}
+  if(saved === 'en'){ setLang('en'); }
+
+  /* ---------- mobile menu ---------- */
+  var burger = document.querySelector('.burger');
+  var mnav = document.getElementById('mobileNav');
+  function closeMenu(){
+    mnav.classList.remove('open');
+    burger.setAttribute('aria-expanded','false');
+    document.body.classList.remove('menu-open');
+    burger.setAttribute('aria-label', document.documentElement.lang === 'en' ? 'Open menu' : 'Otwórz menu');
+  }
+  function openMenu(){
+    mnav.classList.add('open');
+    burger.setAttribute('aria-expanded','true');
+    document.body.classList.add('menu-open');
+    burger.setAttribute('aria-label', document.documentElement.lang === 'en' ? 'Close menu' : 'Zamknij menu');
+  }
+  burger.addEventListener('click', function(){
+    if(burger.getAttribute('aria-expanded') === 'true'){ closeMenu(); } else { openMenu(); }
+  });
+  mnav.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', closeMenu); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape'){ closeMenu(); } });
+  window.addEventListener('resize', function(){ if(window.innerWidth >= 1000){ closeMenu(); } });
+
+  /* ---------- menu tabs ---------- */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  function selectTab(tab){
+    tabs.forEach(function(t){
+      var on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      var panel = document.getElementById(t.getAttribute('aria-controls'));
+      if(panel){
+        panel.classList.toggle('active', on);
+        if(on){ panel.removeAttribute('hidden'); } else { panel.setAttribute('hidden',''); }
+      }
+    });
+  }
+  tabs.forEach(function(tab, i){
+    tab.addEventListener('click', function(){ selectTab(tab); });
+    tab.addEventListener('keydown', function(e){
+      var dir = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if(!dir) return;
+      e.preventDefault();
+      var next = tabs[(i + dir + tabs.length) % tabs.length];
+      selectTab(next); next.focus();
+    });
+  });
+
+  /* ---------- reveal ---------- */
+  var reveals = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, {rootMargin:'0px 0px -6% 0px', threshold:0.06});
+    reveals.forEach(function(el){ io.observe(el); });
+  } else { reveals.forEach(function(el){ el.classList.add('in'); }); }
+
+  /* ---------- demo reservation ---------- */
+  var form = document.getElementById('resForm');
+  var wrap = document.getElementById('resWrap');
+  var ok = document.getElementById('resOk');
+  var reset = document.getElementById('resReset');
+  if(form){
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      if(!form.checkValidity()){ form.reportValidity(); return; }
+      wrap.style.display = 'none';
+      ok.classList.add('show');
+      ok.scrollIntoView({behavior:'smooth', block:'center'});
+    });
+  }
+  if(reset){
+    reset.addEventListener('click', function(){
+      form.reset(); ok.classList.remove('show'); wrap.style.display = '';
+    });
+  }
+})();
+</script>
+</body>
+</html>

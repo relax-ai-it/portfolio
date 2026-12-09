@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RELAX Hydraulika | Pogotowie hydrauliczne 24/7, Miasto i okolice</title>
+<meta name="description" content="Hydraulik i pogotowie awaryjne w Mieście i okolicach. Awarie 24/7, instalacje wod-kan, ogrzewanie i piece, łazienki pod klucz. Wycena przed pracą, gwarancja 24 miesiące.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230E3557'/%3E%3Cpath d='M16 7c3.6 4.6 6.4 7.6 6.4 10.9a6.4 6.4 0 0 1-12.8 0C9.6 14.6 12.4 11.6 16 7z' fill='%23E8631A'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============ RELAX Hydraulika — design system ============ */
+:root{
+  --blue-900:#0A2540;
+  --blue-800:#0E3557;
+  --blue-700:#124C7A;
+  --blue-600:#1A6394;
+  --blue-100:#D8E7F5;
+  --blue-50:#EEF5FC;
+  --accent:#C9520F;
+  --accent-dark:#A94509;
+  --accent-soft:#FDEEE3;
+  --ink:#0A2540;
+  --ink-2:#2E4358;
+  --muted:#54677A;
+  --line:#DEE8F2;
+  --surface:#FFFFFF;
+  --bg:#F7FAFE;
+  --radius:20px;
+  --radius-sm:12px;
+  --shadow-sm:0 1px 2px rgba(10,37,64,.05), 0 4px 14px rgba(10,37,64,.05);
+  --shadow-md:0 8px 30px rgba(10,37,64,.09);
+  --shadow-lg:0 18px 50px rgba(10,37,64,.14);
+  --font-head:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --max:1180px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:88px}
+body{
+  margin:0;font-family:var(--font-body);font-size:16.5px;line-height:1.65;
+  color:var(--ink-2);background:var(--surface);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+img,svg{max-width:100%}
+h1,h2,h3,h4{font-family:var(--font-head);color:var(--ink);line-height:1.15;margin:0;letter-spacing:-.02em;font-weight:800}
+h1{font-size:clamp(2rem,6.4vw,3.35rem)}
+h2{font-size:clamp(1.62rem,4.6vw,2.5rem)}
+h3{font-size:clamp(1.06rem,2.4vw,1.24rem);font-weight:700;letter-spacing:-.01em}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+ul{margin:0;padding:0;list-style:none}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #1A6394;outline-offset:3px;border-radius:6px}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 20px}
+@media(min-width:768px){.wrap{padding:0 32px}}
+section{scroll-margin-top:88px}
+.ico{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ico--fill{fill:currentColor;stroke:none}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  min-height:52px;padding:14px 24px;border-radius:999px;border:1.5px solid transparent;
+  font-family:var(--font-head);font-weight:700;font-size:15.5px;letter-spacing:-.01em;
+  cursor:pointer;transition:transform .18s ease,background .18s ease,box-shadow .18s ease,color .18s ease,border-color .18s ease;
+  text-align:center;
+}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn--primary{background:var(--accent);color:#fff;box-shadow:0 8px 20px rgba(201,82,15,.26)}
+.btn--primary:hover{background:var(--accent-dark);box-shadow:0 10px 26px rgba(201,82,15,.32)}
+.btn--dark{background:var(--blue-800);color:#fff;box-shadow:0 8px 20px rgba(14,53,87,.22)}
+.btn--dark:hover{background:var(--blue-900)}
+.btn--ghost{background:#fff;color:var(--blue-800);border-color:var(--blue-100)}
+.btn--ghost:hover{border-color:var(--blue-600);background:var(--blue-50)}
+.btn--sm{min-height:44px;padding:11px 18px;font-size:14.5px}
+.btn--block{width:100%}
+
+/* ---------- header ---------- */
+.topstrip{display:none;background:var(--blue-900);color:#D7E6F4;font-size:13px}
+.topstrip .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:38px}
+.topstrip__left{display:flex;align-items:center;gap:8px}
+.topstrip a{display:inline-flex;align-items:center;gap:7px;font-weight:600;color:#fff}
+.dot-live{width:7px;height:7px;border-radius:50%;background:#5FD08A;box-shadow:0 0 0 0 rgba(95,208,138,.7);animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(95,208,138,.6)}70%{box-shadow:0 0 0 7px rgba(95,208,138,0)}100%{box-shadow:0 0 0 0 rgba(95,208,138,0)}}
+.site-header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:10px;min-height:66px}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto;padding:6px 0}
+.brand__mark{width:40px;height:40px;border-radius:12px;background:var(--blue-800);display:grid;place-items:center;flex:none}
+.brand__mark svg{width:22px;height:22px;fill:var(--accent);stroke:none}
+.brand__txt strong{display:block;font-family:var(--font-head);font-size:15.5px;font-weight:800;color:var(--ink);letter-spacing:-.02em;line-height:1.2}
+.brand__txt span{display:block;font-size:11.5px;color:var(--muted);line-height:1.3;margin-top:1px}
+.nav{display:none}
+.header-actions{display:flex;align-items:center;gap:8px}
+.lang{display:flex;align-items:center;border:1px solid var(--line);border-radius:999px;padding:2px;background:#fff}
+.lang button{background:none;border:0;cursor:pointer;padding:6px 9px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--muted);font-family:var(--font-head);transition:background .16s,color .16s}
+.lang button[aria-pressed="true"]{background:var(--blue-800);color:#fff}
+.lang button:hover{color:var(--ink)}
+.lang button[aria-pressed="true"]:hover{color:#fff}
+.hd__call{display:none}
+.burger{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--blue-50);border:1px solid var(--line);cursor:pointer}
+.burger__box{position:relative;width:18px;height:12px}
+.burger__box span{position:absolute;left:0;width:18px;height:2px;border-radius:2px;background:var(--blue-800);transition:transform .26s ease,opacity .2s ease,top .26s ease}
+.burger__box span:nth-child(1){top:0}
+.burger__box span:nth-child(2){top:5px}
+.burger__box span:nth-child(3){top:10px}
+.burger[aria-expanded="true"] .burger__box span:nth-child(1){top:5px;transform:rotate(45deg)}
+.burger[aria-expanded="true"] .burger__box span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] .burger__box span:nth-child(3){top:5px;transform:rotate(-45deg)}
+
+/* mobile panel */
+.mobile-nav{position:absolute;top:100%;left:0;right:0;height:calc(100dvh - 66px);z-index:99;background:#fff;border-bottom:1px solid var(--line);box-shadow:var(--shadow-md);
+  transform:translateY(-12px);opacity:0;visibility:hidden;transition:opacity .22s ease,transform .22s ease,visibility .22s;overflow-y:auto;overscroll-behavior:contain}
+.mobile-nav.open{transform:none;opacity:1;visibility:visible}
+.mobile-nav ul{padding:12px 20px 22px;display:grid;gap:2px}
+.mobile-nav ul a{display:flex;align-items:center;justify-content:space-between;padding:13px 6px;font-family:var(--font-head);font-weight:600;font-size:16px;color:var(--ink);border-bottom:1px solid #EEF3F8}
+.mobile-nav ul a .ico{width:18px;height:18px;color:var(--blue-600)}
+.mobile-nav .mobile-cta{margin-top:14px;display:grid;gap:10px}
+body.menu-open .callbar{display:none}
+@media(min-width:1000px){
+  .nav{display:flex;align-items:center;gap:2px;margin:0 12px}
+  .nav a{padding:9px 12px;border-radius:10px;font-size:14.5px;font-weight:600;color:var(--ink-2);transition:color .16s,background .16s;white-space:nowrap}
+  .nav a:hover{color:var(--blue-800);background:var(--blue-50)}
+  .hd__call{display:inline-flex}
+  .burger{display:none}
+  .mobile-nav{display:none}
+  .topstrip{display:block}
+}
+@media(min-width:1140px){
+  .nav a{padding:9px 14px;font-size:15px}
+}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;background:
+  radial-gradient(900px 480px at 82% -10%,#E4F0FB 0%,rgba(228,240,251,0) 62%),
+  radial-gradient(700px 420px at 0% 100%,#FDF1E8 0%,rgba(253,241,232,0) 55%),
+  linear-gradient(180deg,#EFF6FD 0%,#F8FBFF 70%,#fff 100%)}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(to right,rgba(18,76,122,.055) 1px,transparent 1px),linear-gradient(to bottom,rgba(18,76,122,.055) 1px,transparent 1px);
+  background-size:44px 44px;
+  mask-image:radial-gradient(700px 400px at 60% 20%,#000 0%,transparent 78%);
+  -webkit-mask-image:radial-gradient(700px 400px at 60% 20%,#000 0%,transparent 78%)}
+.hero__in{position:relative;z-index:1;display:grid;gap:34px;padding-top:34px;padding-bottom:44px}
+.hero__badge{display:inline-flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--blue-100);color:var(--blue-800);
+  padding:8px 15px 8px 12px;border-radius:999px;font-size:12.5px;font-weight:700;letter-spacing:.02em;box-shadow:var(--shadow-sm);font-family:var(--font-head)}
+.hero h1{margin:18px 0 16px;max-width:19ch}
+.hero h1 em{font-style:normal;color:var(--accent);position:relative;white-space:nowrap}
+.hero__lead{font-size:clamp(1rem,2.4vw,1.12rem);color:var(--ink-2);max-width:52ch}
+.hero__cta{display:grid;gap:10px;margin-top:26px}
+.hero__cta .btn{width:100%}
+.hero__note{display:flex;align-items:center;gap:8px;margin-top:16px;font-size:13.5px;color:var(--muted)}
+.hero__trust{display:grid;gap:12px;margin-top:30px;padding-top:24px;border-top:1px solid var(--blue-100)}
+.hero__trust li{display:flex;align-items:flex-start;gap:10px;font-size:14.5px;color:var(--ink-2);line-height:1.45}
+.hero__trust .ico{width:20px;height:20px;margin-top:1px;color:var(--blue-600)}
+.hero__trust strong{color:var(--ink);font-weight:600}
+.hero__art{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px}
+.hero__art-inner{position:relative;width:100%;max-width:540px}
+.hero__art svg{width:100%;height:auto;display:block;filter:drop-shadow(0 18px 40px rgba(10,37,64,.10))}
+.floatcard{position:absolute;background:#fff;border-radius:16px;box-shadow:var(--shadow-md);border:1px solid #EAF1F8;padding:11px 14px;display:flex;align-items:center;gap:10px}
+.floatcard strong{display:block;font-family:var(--font-head);font-size:14px;color:var(--ink);line-height:1.25}
+.floatcard span{display:block;font-size:11.5px;color:var(--muted);line-height:1.3}
+.floatcard .icobub{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none}
+.floatcard--a{left:0;bottom:13%;transform:rotate(-2deg)}
+.floatcard--a .icobub{background:var(--accent-soft);color:var(--accent)}
+.floatcard--b{right:0;top:7%;transform:rotate(2deg)}
+.hero__stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+.hero__stats div{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:var(--shadow-sm)}
+.hero__stats .icobub{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:none;background:var(--accent-soft);color:var(--accent)}
+.hero__stats div:last-child .icobub{background:#E6F5EC;color:#1E7A52}
+.hero__stats .ico{width:16px;height:16px}
+.hero__stats strong{display:block;font-family:var(--font-head);font-size:12.5px;color:var(--ink);line-height:1.25}
+.hero__stats span{display:block;font-size:10.5px;color:var(--muted);line-height:1.25}
+@media(max-width:559px){.floatcard{display:none}.hero__art{margin-top:2px}}
+@media(min-width:560px){.hero__stats{display:none}}
+.floatcard--b .icobub{background:#E6F5EC;color:#1E7A52}
+@media(min-width:560px){
+  .hero__cta{grid-auto-flow:column;justify-content:start}
+  .hero__cta .btn{width:auto}
+  .hero__trust{grid-template-columns:1fr 1fr;gap:10px 18px}
+}
+@media(min-width:960px){
+  .hero__in{grid-template-columns:1.04fr .96fr;align-items:center;gap:30px;padding-top:56px;padding-bottom:76px}
+  .hero__art{align-items:flex-end}
+  .hero__trust{grid-template-columns:1fr}
+}
+@media(min-width:1100px){.hero__trust{grid-template-columns:1fr 1fr}}
+
+/* ---------- section furniture ---------- */
+.sec{padding:clamp(52px,7.5vw,96px) 0}
+.sec--tint{background:var(--bg);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sec__head{max-width:640px}
+.sec__head--center{margin:0 auto;text-align:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-head);font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--blue-600);margin-bottom:12px}
+.eyebrow::before{content:"";width:22px;height:2px;border-radius:2px;background:var(--accent)}
+.sec__head--center .eyebrow::before{display:none}
+.sec h2 + p{margin-top:14px;color:var(--muted);font-size:clamp(1rem,2.2vw,1.06rem)}
+.sec__head + .grid, .sec__head + .pricetable, .sec__head + .steps, .sec__head + .faq, .sec__head + .area, .sec__head + .contact__in{margin-top:clamp(30px,4.5vw,48px)}
+
+/* ---------- services ---------- */
+.grid{display:grid;gap:16px}
+.grid--2{grid-template-columns:1fr}
+.svc{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px 22px 26px;box-shadow:var(--shadow-sm);position:relative;overflow:hidden;transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease}
+.svc::after{content:"";position:absolute;inset:auto -30% -60% auto;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(26,99,148,.07),transparent 70%);opacity:0;transition:opacity .3s}
+.svc:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);border-color:var(--blue-100)}
+.svc:hover::after{opacity:1}
+.svc__ico{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;background:var(--blue-50);color:var(--blue-700);margin-bottom:16px;border:1px solid #E3EEF8}
+.svc__ico .ico{width:25px;height:25px}
+.svc h3{margin-bottom:8px}
+.svc p{font-size:14.8px;color:var(--muted);line-height:1.62}
+.svc__tag{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-size:12.5px;font-weight:700;color:var(--accent);font-family:var(--font-head)}
+.svc--urgent{background:linear-gradient(170deg,#0E3557,#0A2540);border-color:#0A2540;color:#DCE9F5}
+.svc--urgent h3{color:#fff}
+.svc--urgent p{color:#BFD5E8}
+.svc--urgent .svc__ico{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.16);color:#FFB27C}
+.svc--urgent .svc__tag{color:#FFB27C}
+@media(min-width:640px){.grid--2{grid-template-columns:1fr 1fr}}
+@media(min-width:1024px){.grid--2{grid-template-columns:repeat(4,1fr)}.svc{padding:26px 22px 28px}}
+
+/* ---------- price list ---------- */
+.pricetable{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);overflow:hidden}
+.pricehead{display:none}
+.pricerow{display:grid;grid-template-columns:1fr auto;gap:6px 18px;padding:17px 20px;border-bottom:1px dashed #E3EBF4;align-items:baseline}
+.pricerow:last-child{border-bottom:0}
+.pricerow__name{font-family:var(--font-head);font-weight:600;font-size:15px;color:var(--ink);line-height:1.4}
+.pricerow__name small{display:block;font-family:var(--font-body);font-weight:400;font-size:12.8px;color:var(--muted);margin-top:3px;line-height:1.45}
+.pricerow__price{font-family:var(--font-head);font-weight:800;font-size:16.5px;color:var(--blue-800);white-space:nowrap;letter-spacing:-.01em}
+.pricerow__price em{font-style:normal;font-weight:600;font-size:11.5px;color:var(--muted);letter-spacing:.03em;margin-right:4px}
+.pricerow--free .pricerow__price{color:#1E7A52}
+.pricenote{margin-top:18px;display:flex;gap:12px;padding:16px 18px;background:var(--blue-50);border:1px solid #DCEAF7;border-radius:var(--radius-sm);font-size:14px;color:var(--ink-2);line-height:1.55}
+.pricenote .ico{color:var(--blue-600);width:20px;height:20px;margin-top:2px}
+.pricenote strong{color:var(--ink)}
+.pricecta{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px}
+@media(min-width:900px){
+  .pricetable{display:grid;grid-template-columns:1fr 1fr;column-gap:0}
+  .pricerow:nth-child(odd){border-right:1px dashed #E3EBF4}
+  .pricerow{padding:18px 26px}
+  .pricerow:last-child{border-bottom:0}
+  .pricerow:nth-last-child(2){border-bottom:0}
+}
+
+/* ---------- area ---------- */
+.area{display:grid;gap:26px}
+.area__chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:13.5px;font-weight:500;color:var(--ink-2)}
+.chip .ico{width:14px;height:14px;color:var(--blue-600)}
+.area__note{display:flex;gap:11px;margin-top:22px;font-size:14.3px;color:var(--muted);line-height:1.6}
+.area__note .ico{color:var(--accent);width:19px;height:19px;margin-top:2px}
+.area__map{background:linear-gradient(180deg,#EAF3FB,#DEEBF7);border:1px solid var(--blue-100);border-radius:var(--radius);padding:10px;box-shadow:var(--shadow-sm)}
+.area__map svg{display:block;width:100%;height:auto;border-radius:14px}
+.area__caption{font-size:12px;color:var(--muted);text-align:center;padding:8px 4px 2px}
+@media(min-width:900px){.area{grid-template-columns:1fr 1fr;gap:44px;align-items:center}}
+
+/* ---------- steps ---------- */
+.steps{display:grid;gap:14px;counter-reset:s}
+.step{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow-sm)}
+.step__num{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--blue-800);color:#fff;font-family:var(--font-head);font-weight:800;font-size:16px;margin-bottom:14px;box-shadow:0 6px 14px rgba(14,53,87,.2)}
+.step h3{margin-bottom:7px;font-size:1.08rem}
+.step p{font-size:14.6px;color:var(--muted)}
+.step__line{display:none}
+@media(min-width:820px){
+  .steps{grid-template-columns:repeat(3,1fr);gap:20px}
+  .step{padding:26px 24px}
+  .step__line{display:block;position:absolute;top:42px;right:-20px;width:20px;height:2px;background:var(--blue-100)}
+  .step:last-child .step__line{display:none}
+}
+.how__foot{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:26px;padding:16px 20px;border-radius:var(--radius-sm);background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-sm);font-size:14.4px;color:var(--ink-2)}
+.how__foot .ico{color:var(--blue-600);width:20px;height:20px;flex:none}
+.how__foot strong{color:var(--ink)}
+
+/* ---------- reviews ---------- */
+.reviews{display:grid;gap:16px}
+.review{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px 22px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column}
+.stars{display:flex;gap:3px;color:#E3A008;margin-bottom:14px}
+.stars .ico{width:16px;height:16px}
+.review__quote{font-size:15.2px;color:var(--ink-2);line-height:1.68;flex:1}
+.review__foot{display:flex;align-items:center;gap:11px;margin-top:20px;padding-top:16px;border-top:1px solid #EDF2F7}
+.avatar{width:38px;height:38px;border-radius:50%;background:var(--blue-50);color:var(--blue-700);display:grid;place-items:center;font-family:var(--font-head);font-weight:800;font-size:13px;flex:none;border:1px solid #DCEAF7}
+.review__who strong{display:block;font-family:var(--font-head);font-size:14.3px;color:var(--ink);line-height:1.3}
+.review__who span{font-size:12.5px;color:var(--muted)}
+.review__top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.review__top .stars{margin-bottom:0}
+.review__tag{font-size:9.8px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#54677A;background:#F2F6FA;border:1px solid #E4EBF2;padding:4px 7px;border-radius:6px;white-space:nowrap}
+@media(min-width:780px){.reviews{grid-template-columns:repeat(3,1fr);gap:18px}}
+
+/* ---------- faq ---------- */
+.faq{border:1px solid var(--line);border-radius:var(--radius);background:#fff;box-shadow:var(--shadow-sm);overflow:hidden}
+.faq__item + .faq__item{border-top:1px solid #EDF2F7}
+.faq__q{width:100%;display:flex;align-items:flex-start;justify-content:space-between;gap:16px;text-align:left;background:none;border:0;padding:19px 20px;cursor:pointer;font-family:var(--font-head);font-weight:700;font-size:15.6px;color:var(--ink);line-height:1.4;transition:background .16s}
+.faq__q:hover{background:#FAFCFE}
+.faq__ico{position:relative;width:26px;height:26px;border-radius:50%;background:var(--blue-50);border:1px solid #DCEAF7;flex:none;transition:background .2s,transform .2s;margin-top:-1px}
+.faq__ico::before,.faq__ico::after{content:"";position:absolute;left:50%;top:50%;background:var(--blue-800);border-radius:2px;transition:transform .24s ease,background .2s}
+.faq__ico::before{width:11px;height:2px;transform:translate(-50%,-50%)}
+.faq__ico::after{width:2px;height:11px;transform:translate(-50%,-50%)}
+.faq__q[aria-expanded="true"] .faq__ico{background:var(--blue-800);border-color:var(--blue-800)}
+.faq__q[aria-expanded="true"] .faq__ico::before,.faq__q[aria-expanded="true"] .faq__ico::after{background:#fff}
+.faq__q[aria-expanded="true"] .faq__ico::after{transform:translate(-50%,-50%) rotate(90deg)}
+.faq__a{overflow:hidden;height:0;transition:height .28s ease}
+.faq__a > div{padding:0 20px 20px;font-size:14.8px;color:var(--muted);line-height:1.68;max-width:72ch}
+
+/* ---------- contact ---------- */
+.contact{background:
+  radial-gradient(740px 420px at 88% 0%,#154C77 0%,rgba(21,76,119,0) 60%),
+  linear-gradient(165deg,#0E3557 0%,#0A2540 100%);color:#C9DCEB;position:relative;overflow:hidden}
+.contact::before{content:"";position:absolute;inset:0;opacity:.35;background-image:linear-gradient(to right,rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.06) 1px,transparent 1px);background-size:52px 52px;mask-image:radial-gradient(600px 400px at 20% 10%,#000,transparent 75%);-webkit-mask-image:radial-gradient(600px 400px at 20% 10%,#000,transparent 75%)}
+.contact .wrap{position:relative;z-index:1}
+.contact h2{color:#fff}
+.contact .eyebrow{color:#8FC4E8}
+.contact .sec__head p{color:#A9C4DA}
+.contact__in{display:grid;gap:28px}
+.contact__info{display:grid;gap:14px;align-content:start}
+.cinfo{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:14px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.1)}
+.cinfo .icobub{width:40px;height:40px;border-radius:11px;background:rgba(255,255,255,.09);display:grid;place-items:center;color:#9FD0F0;flex:none;border:1px solid rgba(255,255,255,.1)}
+.cinfo .ico{width:20px;height:20px}
+.cinfo span{display:block;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:#8FAEC7;font-weight:700;font-family:var(--font-head)}
+.cinfo strong,.cinfo a{display:block;font-family:var(--font-head);font-size:16.5px;font-weight:700;color:#fff;margin-top:3px;line-height:1.35;letter-spacing:-.01em}
+.cinfo a:hover{color:#FFB27C}
+.cinfo small{display:block;font-size:13px;color:#9FB9CE;margin-top:2px;line-height:1.45}
+.contact__urgent{display:flex;gap:12px;align-items:flex-start;padding:16px 18px;border-radius:14px;background:rgba(232,99,26,.14);border:1px solid rgba(255,178,124,.32);font-size:14px;color:#FFD9BF;line-height:1.55}
+.contact__urgent .ico{color:#FFB27C;flex:none;margin-top:1px}
+.contact__urgent strong{color:#fff}
+.formcard{background:#fff;border-radius:var(--radius);padding:22px 20px;box-shadow:var(--shadow-lg);color:var(--ink-2)}
+.formcard h3{font-size:1.2rem;margin-bottom:6px}
+.formcard__sub{font-size:13.8px;color:var(--muted);margin-bottom:18px}
+.field{margin-bottom:14px}
+.field label{display:block;font-family:var(--font-head);font-size:13px;font-weight:700;color:var(--ink);margin-bottom:6px;letter-spacing:.01em}
+.field label .req{color:var(--accent)}
+.field input,.field select,.field textarea{
+  width:100%;padding:12px 13px;border-radius:10px;border:1.5px solid #DCE6EF;background:#FBFDFF;
+  font-family:var(--font-body);font-size:15px;color:var(--ink);transition:border-color .16s,box-shadow .16s,background .16s;
+}
+.field input::placeholder,.field textarea::placeholder{color:#8A9BAC}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--blue-600);box-shadow:0 0 0 3px rgba(26,99,148,.13);background:#fff}
+.field textarea{min-height:92px;resize:vertical}
+.field select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2354677A' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:17px;padding-right:38px}
+.field--row{display:grid;gap:14px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:12.8px;color:var(--muted);line-height:1.5;margin:6px 0 16px}
+.check input{width:17px;height:17px;margin:1px 0 0;flex:none;accent-color:var(--blue-700)}
+.formcard .btn{width:100%}
+.formnote{margin-top:11px;font-size:11.8px;color:#5E7183;text-align:center;line-height:1.45}
+.formok{display:none;text-align:center;padding:26px 8px 14px}
+.formok.show{display:block;animation:fadeUp .4s ease both}
+.formok__ico{width:60px;height:60px;border-radius:50%;background:#E6F5EC;color:#1E7A52;display:grid;place-items:center;margin:0 auto 16px}
+.formok__ico .ico{width:30px;height:30px;stroke-width:2.2}
+.formok h4{font-family:var(--font-head);font-size:1.25rem;color:var(--ink);margin:0 0 8px}
+.formok p{font-size:14px;color:var(--muted);max-width:36ch;margin:0 auto;line-height:1.6}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(min-width:560px){.field--row{grid-template-columns:1fr 1fr}}
+@media(min-width:900px){
+  .contact__in{grid-template-columns:.92fr 1.08fr;gap:40px;align-items:start}
+  .formcard{padding:28px 28px 26px}
+}
+
+/* ---------- footer ---------- */
+.footer{background:#081B2E;color:#9DB4C8;font-size:14px;padding:40px 0 26px}
+.footer__top{display:grid;gap:28px}
+.footer .brand__txt strong{color:#fff}
+.footer .brand__txt span{color:#8FA8BD}
+.footer__about{margin-top:14px;max-width:38ch;line-height:1.65;font-size:13.6px}
+.footer h4{font-family:var(--font-head);font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:#fff;margin:0 0 12px;font-weight:800}
+.footer ul{display:grid;gap:8px}
+.footer a{color:#A9C0D4;transition:color .15s}
+.footer a:hover{color:#fff}
+.footer__bottom{margin-top:32px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1);display:grid;gap:10px;font-size:12.6px;line-height:1.55}
+.footer__demo{color:#D8B08A}
+@media(min-width:700px){
+  .footer__top{grid-template-columns:1.4fr 1fr 1fr;gap:32px}
+  .footer__bottom{grid-template-columns:1fr auto;align-items:center}
+}
+
+/* ---------- sticky call bar (mobile) ---------- */
+.callbar{position:fixed;left:0;right:0;bottom:0;z-index:95;display:grid;grid-template-columns:1fr 1fr;gap:9px;
+  padding:9px 14px calc(9px + env(safe-area-inset-bottom));
+  background:rgba(255,255,255,.97);backdrop-filter:blur(10px);border-top:1px solid var(--line);
+  box-shadow:0 -6px 22px rgba(10,37,64,.1)}
+.callbar .btn{min-height:48px;font-size:14.5px;padding:11px 12px;gap:8px}
+.callbar .btn .ico{width:18px;height:18px}
+body{padding-bottom:74px}
+@media(min-width:768px){.callbar{display:none}body{padding-bottom:0}}
+
+/* ---------- reveal ---------- */
+.js .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s cubic-bezier(.22,.61,.36,1),transform .6s cubic-bezier(.22,.61,.36,1)}
+.js .reveal.in{opacity:1;transform:none}
+.js .reveal.d1{transition-delay:.07s}
+.js .reveal.d2{transition-delay:.14s}
+.js .reveal.d3{transition-delay:.21s}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  .js .reveal{opacity:1;transform:none}
+}
+
+/* ---------- photos (pro) ---------- */
+.hero__photo{display:block;width:100%;height:auto;aspect-ratio:520/470;object-fit:cover;border-radius:var(--radius);box-shadow:0 22px 50px -24px rgba(10,37,64,.35)}
+.works{margin-top:clamp(36px,5vw,56px)}
+.works__head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;margin-bottom:16px}
+.works__head h3{font-family:var(--font-head);font-size:clamp(1.15rem,2.4vw,1.35rem);color:var(--ink)}
+.works__head p{font-size:13px;color:var(--muted)}
+.works__grid{display:grid;gap:14px}
+.work{position:relative;margin:0;border-radius:var(--radius);overflow:hidden;background:#EAF1F8;aspect-ratio:16/10}
+.work img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.work:hover img{transform:scale(1.03)}
+.work figcaption{position:absolute;left:12px;bottom:12px;background:#fff;color:var(--ink);font-family:var(--font-head);font-weight:700;font-size:13px;padding:8px 12px;border-radius:12px;box-shadow:var(--shadow-md)}
+@media(min-width:760px){.works__grid{grid-template-columns:1.45fr 1fr}.work{aspect-ratio:auto;min-height:340px}}
+@media (prefers-reduced-motion:reduce){.work img{transition:none}.work:hover img{transform:none}}
+</style>
+</head>
+<body>
+
+<!-- SVG sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 3.5h2.8l1.7 4.1-2.1 1.6a12.3 12.3 0 0 0 5.8 5.8l1.6-2.1 4.1 1.7v2.8a2.1 2.1 0 0 1-2.3 2.1C10.6 18.6 5.4 13.4 4.5 5.8A2.1 2.1 0 0 1 6.6 3.5Z"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3.4c3.1 4.1 5.8 6.9 5.8 10a5.8 5.8 0 0 1-11.6 0c0-3.1 2.7-5.9 5.8-10Z"/></symbol>
+  <symbol id="i-pipe" viewBox="0 0 24 24"><path d="M3.5 7.5h6a2 2 0 0 1 2 2v5a2 2 0 0 0 2 2h7"/><path d="M3.5 4.5v6M20.5 13.5v6"/><rect x="8.5" y="9.5" width="4" height="3.5" rx="1"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 2.8c3.1 3.9 5.6 5.6 5.6 9.1a5.6 5.6 0 0 1-11.2 0c0-2.1 1-3.4 2.1-4.4.4 2 1.4 2.6 2.1 2.7.2-2.6.7-5.1 1.4-7.4Z"/><path d="M12 20.8v-2.6"/></symbol>
+  <symbol id="i-bath" viewBox="0 0 24 24"><path d="M3.5 12.5h17v2.9a3.6 3.6 0 0 1-3.6 3.6H7.1a3.6 3.6 0 0 1-3.6-3.6v-2.9Z"/><path d="M6.6 12.5V6.2a2.1 2.1 0 0 1 3.9-1.1"/><path d="M6.5 19.6l-.9 1.6M17.5 19.6l.9 1.6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5 9.3 17.3 19.5 7"/></symbol>
+  <symbol id="i-checkcircle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.2 11 15.2 16.2 9.5"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.9l2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.4l6.1-.9L12 2.9Z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.4V12l3.2 2"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21.4s7-6.1 7-11a7 7 0 0 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10.2" r="2.6"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.8 4.8 5.6v6c0 4.6 3 8.1 7.2 9.6 4.2-1.5 7.2-5 7.2-9.6v-6L12 2.8Z"/><path d="M8.9 11.9l2.2 2.2 4-4.2"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M15.6 8.4a4.2 4.2 0 0 1-5.4 5.4L5.6 18.4a2 2 0 0 1-2.8-2.8l4.6-4.6a4.2 4.2 0 0 1 5.4-5.4l-2.4 2.4 1.9 1.9 2.4-2.4c.5.7.9 1.5.9 2.5Z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4.8 12h14M13.2 6.4 18.8 12l-5.6 5.6"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.2" y="5.4" width="17.6" height="13.2" rx="2.4"/><path d="m4.4 7.4 7.6 5.4 7.6-5.4"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13.4 2.6 5.6 13.4h4.9l-1.1 8 8-11h-5.1l1.1-7.8Z"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.2M12 7.9v.1"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 14.6h3"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+</svg>
+
+<div class="topstrip">
+  <div class="wrap">
+    <div class="topstrip__left"><span class="dot-live" aria-hidden="true"></span><span data-i18n="strip.live">Pogotowie czynne teraz, także w niedziele i święta</span></div>
+    <a href="tel:+48000000000"><svg class="ico" style="width:15px;height:15px"><use href="#i-phone"/></svg><span>+48 000 000 000</span></a>
+  </div>
+</div>
+
+<header class="site-header" id="top">
+  <div class="wrap hd">
+    <a class="brand" href="#top" aria-label="RELAX Hydraulika">
+      <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.4c3.1 4.1 5.8 6.9 5.8 10a5.8 5.8 0 0 1-11.6 0c0-3.1 2.7-5.9 5.8-10Z"/></svg></span>
+      <span class="brand__txt">
+        <strong>RELAX Hydraulika</strong>
+        <span data-i18n="brand.sub">Miasto i okolice, od 2009 roku</span>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="Menu główne" data-i18n-aria="aria.mainNav">
+      <a href="#uslugi" data-i18n="nav.services">Usługi</a>
+      <a href="#cennik" data-i18n="nav.prices">Cennik</a>
+      <a href="#dojazd" data-i18n="nav.area">Dojazd</a>
+      <a href="#jak" data-i18n="nav.how">Jak działamy</a>
+      <a href="#opinie" data-i18n="nav.reviews">Opinie</a>
+      <a href="#faq" data-i18n="nav.faq">FAQ</a>
+      <a href="#kontakt" data-i18n="nav.contact">Kontakt</a>
+    </nav>
+
+    <div class="header-actions">
+      <div class="lang" role="group" aria-label="Język strony" data-i18n-aria="aria.lang">
+        <button type="button" data-lang="pl" aria-pressed="true" lang="pl">PL</button>
+        <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+      </div>
+      <a class="btn btn--primary btn--sm hd__call" href="tel:+48000000000">
+        <svg class="ico" style="width:17px;height:17px"><use href="#i-phone"/></svg>
+        <span data-i18n="header.call">Zadzwoń teraz</span>
+      </a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Otwórz menu" data-i18n-aria="aria.openMenu">
+        <span class="burger__box" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-nav" id="mobileNav">
+    <ul>
+      <li><a href="#uslugi"><span data-i18n="nav.services">Usługi</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a href="#cennik"><span data-i18n="nav.prices">Cennik</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a href="#dojazd"><span data-i18n="nav.area">Dojazd</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a href="#jak"><span data-i18n="nav.how">Jak działamy</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a href="#opinie"><span data-i18n="nav.reviews">Opinie</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a href="#faq"><span data-i18n="nav.faq">FAQ</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a href="#kontakt"><span data-i18n="nav.contact">Kontakt</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+    </ul>
+    <div class="mobile-cta" style="padding:0 20px 22px">
+      <a class="btn btn--primary btn--block" href="tel:+48000000000">
+        <svg class="ico" style="width:18px;height:18px"><use href="#i-phone"/></svg>
+        <span>+48 000 000 000</span>
+      </a>
+      <p style="font-size:12.5px;color:var(--muted);text-align:center;margin:0" data-i18n="header.mobileNote">Telefon działa całą dobę, także w święta.</p>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero__in">
+      <div class="hero__copy">
+        <p class="hero__badge"><span class="dot-live" aria-hidden="true"></span><span data-i18n="hero.badge">Pogotowie 24/7 w Mieście i okolicach</span></p>
+        <h1 id="heroTitle" data-i18n-html="hero.h1">Awaria? Jesteśmy u Ciebie zwykle w ciągu godziny.</h1>
+        <p class="hero__lead" data-i18n="hero.lead">Naprawiamy przecieki, udrażniamy rury, serwisujemy piece i montujemy łazienki. Dzwonisz, mówisz co się dzieje, a my przyjeżdżamy z częściami i narzędziami do roboty.</p>
+
+        <div class="hero__cta">
+          <a class="btn btn--primary" href="tel:+48000000000">
+            <svg class="ico" style="width:19px;height:19px"><use href="#i-phone"/></svg>
+            <span data-i18n="hero.cta1">Zadzwoń: +48 000 000 000</span>
+          </a>
+          <a class="btn btn--ghost" href="#cennik">
+            <span data-i18n="hero.cta2">Zobacz cennik</span>
+            <svg class="ico" style="width:17px;height:17px"><use href="#i-arrow"/></svg>
+          </a>
+        </div>
+        <p class="hero__note"><svg class="ico" style="width:16px;height:16px;color:#1E7A52"><use href="#i-shield"/></svg><span data-i18n="hero.note">Cenę znasz przed rozpoczęciem pracy. Gwarancja 24 miesiące na piśmie.</span></p>
+
+        <ul class="hero__trust">
+          <li><svg class="ico" aria-hidden="true"><use href="#i-checkcircle"/></svg><span data-i18n-html="hero.trust1"><strong>Dojazd średnio 47 minut</strong> w granicach miasta</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-checkcircle"/></svg><span data-i18n-html="hero.trust2"><strong>Wycena przed pracą</strong>, bez dopłat po fakcie</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-checkcircle"/></svg><span data-i18n-html="hero.trust3"><strong>Faktura i karta</strong> na miejscu, bez biegania</span></li>
+        </ul>
+      </div>
+
+      <div class="hero__art">
+        <div class="hero__art-inner">
+          <img class="hero__photo" src="img/praca.webp" width="1040" height="940" alt="Hydraulik dokręca syfon pod umywalką" aria-label="Hydraulik dokręca syfon pod umywalką" data-i18n-aria="aria.heroSvg">
+
+          <div class="floatcard floatcard--a" aria-hidden="true">
+            <span class="icobub"><svg class="ico" style="width:18px;height:18px"><use href="#i-bolt"/></svg></span>
+            <div><strong data-i18n="hero.cardA1">Średnio 47 min</strong><span data-i18n="hero.cardA2">od telefonu do drzwi</span></div>
+          </div>
+          <div class="floatcard floatcard--b" aria-hidden="true">
+            <span class="icobub"><svg class="ico" style="width:18px;height:18px"><use href="#i-shield"/></svg></span>
+            <div><strong data-i18n="hero.cardB1">Gwarancja 24 mies.</strong><span data-i18n="hero.cardB2">na pracę i części</span></div>
+          </div>
+        </div>
+
+        <div class="hero__stats">
+          <div>
+            <span class="icobub"><svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg></span>
+            <span><strong data-i18n="hero.cardA1">Średnio 47 min</strong><span data-i18n="hero.cardA2">od telefonu do drzwi</span></span>
+          </div>
+          <div>
+            <span class="icobub"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg></span>
+            <span><strong data-i18n="hero.cardB1">Gwarancja 24 mies.</strong><span data-i18n="hero.cardB2">na pracę i części</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="sec" id="uslugi" aria-labelledby="svcTitle">
+    <div class="wrap">
+      <div class="sec__head reveal">
+        <p class="eyebrow" data-i18n="svc.eyebrow">Czym się zajmujemy</p>
+        <h2 id="svcTitle" data-i18n="svc.h2">Cztery rzeczy robimy dobrze i bez pośpiechu</h2>
+        <p data-i18n="svc.lead">Nie bierzemy zleceń, do których nie mamy sprzętu. Jeśli sprawa wymaga kogoś innego, powiemy to od razu przez telefon i podpowiemy, do kogo zadzwonić.</p>
+      </div>
+
+      <div class="grid grid--2">
+        <article class="svc svc--urgent reveal">
+          <span class="svc__ico"><svg class="ico"><use href="#i-bolt"/></svg></span>
+          <h3 data-i18n="svc1.t">Awarie 24/7</h3>
+          <p data-i18n="svc1.d">Zalana łazienka, cieknący zawór, cofająca się kanalizacja. Odbieramy telefon o trzeciej w nocy i w Boże Narodzenie. Przyjeżdżamy z kamerą inspekcyjną i sprzętem do udrażniania.</p>
+          <span class="svc__tag" data-i18n="svc1.tag">Dyżur całą dobę</span>
+        </article>
+
+        <article class="svc reveal d1">
+          <span class="svc__ico"><svg class="ico"><use href="#i-pipe"/></svg></span>
+          <h3 data-i18n="svc2.t">Instalacje wod-kan</h3>
+          <p data-i18n="svc2.d">Nowe instalacje w domach i mieszkaniach, przeróbki przy remoncie, wymiana starych rur stalowych i ołowianych. Pracujemy czysto i zostawiamy dokumentację powykonawczą.</p>
+          <span class="svc__tag" data-i18n="svc2.tag">Wycena bezpłatna</span>
+        </article>
+
+        <article class="svc reveal d2">
+          <span class="svc__ico"><svg class="ico"><use href="#i-flame"/></svg></span>
+          <h3 data-i18n="svc3.t">Ogrzewanie i piece</h3>
+          <p data-i18n="svc3.d">Serwis i naprawa kotłów gazowych, wymiana starych pieców, odpowietrzanie i regulacja grzejników. Do przeglądu dostajesz protokół, który przyjmie wspólnota i ubezpieczyciel.</p>
+          <span class="svc__tag" data-i18n="svc3.tag">Uprawnienia gazowe</span>
+        </article>
+
+        <article class="svc reveal d3">
+          <span class="svc__ico"><svg class="ico"><use href="#i-bath"/></svg></span>
+          <h3 data-i18n="svc4.t">Łazienki pod klucz</h3>
+          <p data-i18n="svc4.d">Od skucia starych płytek do podłączenia pralki. Hydraulika, biały montaż, poprawki po innych fachowcach. Jeden termin, jedna osoba do kontaktu, jedna faktura.</p>
+          <span class="svc__tag" data-i18n="svc4.tag">Projekt i montaż</span>
+        </article>
+      </div>
+
+      <div class="works reveal">
+        <div class="works__head">
+          <h3 data-i18n="works.h">Z ostatnich zleceń</h3>
+          <p data-i18n="works.note">Zdjęcia poglądowe na stronie demo</p>
+        </div>
+        <div class="works__grid">
+          <figure class="work"><img src="img/lazienka.webp" width="1600" height="1000" loading="lazy" alt="Łazienka po remoncie z prysznicem walk-in"><figcaption data-i18n="works.c1">Łazienka pod klucz</figcaption></figure>
+          <figure class="work"><img src="img/kociol.webp" width="1200" height="1000" loading="lazy" alt="Kocioł gazowy z nową instalacją"><figcaption data-i18n="works.c2">Wymiana kotła i instalacji</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICES -->
+  <section class="sec sec--tint" id="cennik" aria-labelledby="priceTitle">
+    <div class="wrap">
+      <div class="sec__head reveal">
+        <p class="eyebrow" data-i18n="price.eyebrow">Cennik</p>
+        <h2 id="priceTitle" data-i18n="price.h2">Ceny od, żebyś wiedział, na co się piszesz</h2>
+        <p data-i18n="price.lead">Dokładną kwotę podajemy po obejrzeniu usterki i trzymamy się jej do końca. Poniższe stawki są punktem wyjścia dla typowych prac w mieszkaniu.</p>
+      </div>
+
+      <div class="pricetable reveal">
+        <div class="pricerow pricerow--free">
+          <div class="pricerow__name"><span data-i18n="price.r1n">Dojazd i diagnoza w Mieście</span><small data-i18n="price.r1d">Bezpłatnie, jeśli zlecasz naprawę</small></div>
+          <div class="pricerow__price">0 zł</div>
+        </div>
+        <div class="pricerow">
+          <div class="pricerow__name"><span data-i18n="price.r2n">Udrożnienie zlewu, umywalki, wanny</span><small data-i18n="price.r2d">Mechanicznie lub sprężyną</small></div>
+          <div class="pricerow__price"><em data-i18n="price.from">od</em>120 zł</div>
+        </div>
+        <div class="pricerow">
+          <div class="pricerow__name"><span data-i18n="price.r3n">Udrożnienie kanalizacji ciśnieniowo</span><small data-i18n="price.r3d">Z kamerą i wyciągiem osadów</small></div>
+          <div class="pricerow__price"><em data-i18n="price.from">od</em>250 zł</div>
+        </div>
+        <div class="pricerow">
+          <div class="pricerow__name"><span data-i18n="price.r4n">Wymiana baterii lub zaworu</span><small data-i18n="price.r4d">Cena bez materiału</small></div>
+          <div class="pricerow__price"><em data-i18n="price.from">od</em>140 zł</div>
+        </div>
+        <div class="pricerow">
+          <div class="pricerow__name"><span data-i18n="price.r5n">Naprawa spłuczki, wymiana zestawu</span><small data-i18n="price.r5d">Większość modeli na miejscu</small></div>
+          <div class="pricerow__price"><em data-i18n="price.from">od</em>130 zł</div>
+        </div>
+        <div class="pricerow">
+          <div class="pricerow__name"><span data-i18n="price.r6n">Przegląd kotła gazowego</span><small data-i18n="price.r6d">Z protokołem i czyszczeniem</small></div>
+          <div class="pricerow__price"><em data-i18n="price.from">od</em>220 zł</div>
+        </div>
+        <div class="pricerow">
+          <div class="pricerow__name"><span data-i18n="price.r7n">Montaż pralki lub zmywarki</span><small data-i18n="price.r7d">Podłączenie i próba szczelności</small></div>
+          <div class="pricerow__price"><em data-i18n="price.from">od</em>150 zł</div>
+        </div>
+        <div class="pricerow pricerow--free">
+          <div class="pricerow__name"><span data-i18n="price.r8n">Wycena łazienki pod klucz</span><small data-i18n="price.r8d">Pomiar, zakres prac, kosztorys</small></div>
+          <div class="pricerow__price">0 zł</div>
+        </div>
+      </div>
+
+      <div class="pricenote reveal">
+        <svg class="ico" aria-hidden="true"><use href="#i-info"/></svg>
+        <p data-i18n-html="price.note"><strong>Wszystkie ceny są brutto</strong> i zawierają dojazd w granicach miasta. Za pracę w nocy i w święta doliczamy 30 procent do stawki. Płatność kartą, BLIK-iem lub gotówką, faktura od razu na miejscu.</p>
+      </div>
+
+      <div class="pricecta reveal">
+        <a class="btn btn--dark" href="tel:+48000000000">
+          <svg class="ico" style="width:18px;height:18px"><use href="#i-phone"/></svg>
+          <span data-i18n="price.cta1">Zapytaj o swoją naprawę</span>
+        </a>
+        <a class="btn btn--ghost" href="#kontakt"><span data-i18n="price.cta2">Napisz do nas</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- AREA -->
+  <section class="sec" id="dojazd" aria-labelledby="areaTitle">
+    <div class="wrap">
+      <div class="area">
+        <div class="reveal">
+          <p class="eyebrow" data-i18n="area.eyebrow">Obszar działania</p>
+          <h2 id="areaTitle" data-i18n="area.h2">Miasto i trzydzieści kilometrów wokół</h2>
+          <p style="margin-top:14px;color:var(--muted)" data-i18n="area.lead">Mamy dwa samochody i stałe punkty po obu stronach miasta, więc nie tracimy czasu na przejazdy przez całe miasto. Poniżej miejsca, w których bywamy najczęściej.</p>
+
+          <ul class="area__chips">
+            <li class="chip"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><span data-i18n="area.c1">Centrum</span></li>
+            <li class="chip"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><span data-i18n="area.c2">Stare Miasto</span></li>
+            <li class="chip"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><span data-i18n="area.c3">Osiedle Kwiatowe</span></li>
+            <li class="chip"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><span data-i18n="area.c4">Przykładowo</span></li>
+            <li class="chip"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><span data-i18n="area.c5">Nowa Wieś</span></li>
+            <li class="chip"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><span data-i18n="area.c6">Grabów</span></li>
+            <li class="chip"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><span data-i18n="area.c7">Zalesie</span></li>
+            <li class="chip"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><span data-i18n="area.c8">Wolica</span></li>
+          </ul>
+
+          <p class="area__note">
+            <svg class="ico" aria-hidden="true"><use href="#i-info"/></svg>
+            <span data-i18n="area.note">Nie widzisz swojej miejscowości? Zadzwoń. Przy większych zleceniach dojeżdżamy dalej, a koszt paliwa ustalamy z góry, żeby nie było niespodzianek na fakturze.</span>
+          </p>
+        </div>
+
+        <div class="area__map reveal d1">
+          <svg viewBox="0 0 560 380" role="img" aria-labelledby="mapTitle">
+            <title id="mapTitle" data-i18n="aria.mapTitle">Mapa poglądowa obszaru działania</title>
+            <rect width="560" height="380" rx="14" fill="#F2F8FD"/>
+            <g stroke="#D5E4F1" stroke-width="1.2" fill="none">
+              <path d="M0 60h560M0 130h560M0 200h560M0 275h560M0 340h560"/>
+              <path d="M70 0v380M160 0v380M250 0v380M340 0v380M430 0v380M510 0v380"/>
+            </g>
+            <path d="M0 200h560" stroke="#BCD5E8" stroke-width="12"/>
+            <path d="M250 0v380" stroke="#BCD5E8" stroke-width="12"/>
+            <path d="M0 60h560" stroke="#DCEAF5" stroke-width="6"/>
+            <path d="M340 0v380" stroke="#DCEAF5" stroke-width="6"/>
+            <g fill="#DCEAF5">
+              <rect x="90" y="80" width="46" height="34" rx="5"/>
+              <rect x="90" y="150" width="46" height="34" rx="5"/>
+              <rect x="176" y="80" width="52" height="34" rx="5"/>
+              <rect x="176" y="230" width="52" height="34" rx="5"/>
+              <rect x="270" y="230" width="52" height="34" rx="5"/>
+              <rect x="356" y="80" width="52" height="34" rx="5"/>
+              <rect x="356" y="290" width="52" height="34" rx="5"/>
+              <rect x="450" y="150" width="52" height="34" rx="5"/>
+              <rect x="90" y="290" width="46" height="34" rx="5"/>
+            </g>
+            <circle cx="250" cy="200" r="150" fill="#1A6394" opacity=".06"/>
+            <circle cx="250" cy="200" r="105" fill="#1A6394" opacity=".07"/>
+            <circle cx="250" cy="200" r="58" fill="#1A6394" opacity=".08"/>
+            <circle cx="250" cy="200" r="150" fill="none" stroke="#1A6394" stroke-opacity=".25" stroke-dasharray="5 7"/>
+            <circle cx="250" cy="200" r="105" fill="none" stroke="#1A6394" stroke-opacity=".3" stroke-dasharray="5 7"/>
+            <g>
+              <circle cx="250" cy="200" r="24" fill="#E8631A" opacity=".18"/>
+              <circle cx="250" cy="200" r="14" fill="#E8631A"/>
+              <circle cx="250" cy="200" r="5" fill="#fff"/>
+            </g>
+            <text x="250" y="248" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700" fill="#0E3557">Miasto</text>
+            <text x="368" y="196" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" fill="#54677A">30 km</text>
+            <text x="132" y="196" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" fill="#54677A">15 km</text>
+            <g font-family="Inter, sans-serif" font-size="11" fill="#7A8FA3">
+              <text x="96" y="52">Przykładowo</text>
+              <text x="446" y="270">Nowa Wieś</text>
+              <text x="356" y="52">Zalesie</text>
+            </g>
+          </svg>
+          <p class="area__caption" data-i18n="area.mapCaption">Mapa poglądowa (demo). W prawdziwej wersji podłączylibyśmy tu Google Maps.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW -->
+  <section class="sec sec--tint" id="jak" aria-labelledby="howTitle">
+    <div class="wrap">
+      <div class="sec__head reveal">
+        <p class="eyebrow" data-i18n="how.eyebrow">Jak działamy</p>
+        <h2 id="howTitle" data-i18n="how.h2">Trzy kroki i po sprawie</h2>
+        <p data-i18n="how.lead">Bez wizyt w biurze i bez czekania na oddzwonienie. Wszystko ustalamy telefonicznie, a potem po prostu robimy swoje.</p>
+      </div>
+
+      <div class="steps">
+        <article class="step reveal">
+          <span class="step__num" aria-hidden="true">1</span>
+          <h3 data-i18n="how.s1t">Dzwonisz i opisujesz</h3>
+          <p data-i18n="how.s1d">Pytamy o kilka szczegółów: gdzie cieknie, jaki masz piec, czy woda odcięta. Dzięki temu zabieramy właściwe części od razu.</p>
+          <span class="step__line" aria-hidden="true"></span>
+        </article>
+        <article class="step reveal d1">
+          <span class="step__num" aria-hidden="true">2</span>
+          <h3 data-i18n="how.s2t">Dostajesz cenę</h3>
+          <p data-i18n="how.s2d">Widełki podajemy przez telefon, a po obejrzeniu usterki ustalamy kwotę na piśmie. Bez dopłat za rzeczy, o których nie było mowy.</p>
+          <span class="step__line" aria-hidden="true"></span>
+        </article>
+        <article class="step reveal d2">
+          <span class="step__num" aria-hidden="true">3</span>
+          <h3 data-i18n="how.s3t">Naprawiamy i sprzątamy</h3>
+          <p data-i18n="how.s3d">Zostawiamy po sobie porządek, kartę gwarancyjną i fakturę. Płacisz kartą, BLIK-iem albo gotówką, jak Ci wygodniej.</p>
+          <span class="step__line" aria-hidden="true"></span>
+        </article>
+      </div>
+
+      <div class="how__foot reveal">
+        <svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg>
+        <p data-i18n-html="how.foot"><strong>Pogotowie:</strong> 24 godziny na dobę, 7 dni w tygodniu. Zwykłe prace planujemy od poniedziałku do soboty, między 7:00 a 19:00.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="sec" id="opinie" aria-labelledby="revTitle">
+    <div class="wrap">
+      <div class="sec__head reveal">
+        <p class="eyebrow" data-i18n="rev.eyebrow">Opinie</p>
+        <h2 id="revTitle" data-i18n="rev.h2">Co mówią klienci</h2>
+        <p data-i18n="rev.lead">Trzy opinie, które najlepiej pokazują, jak wygląda u nas praca. Wszystkie są przykładowe, bo to strona demonstracyjna.</p>
+      </div>
+
+      <div class="reviews">
+        <article class="review reveal">
+          <div class="review__top">
+          <div class="stars" aria-hidden="true">
+            <svg class="ico ico--fill"><use href="#i-star"/></svg><svg class="ico ico--fill"><use href="#i-star"/></svg><svg class="ico ico--fill"><use href="#i-star"/></svg><svg class="ico ico--fill"><use href="#i-star"/></svg><svg class="ico ico--fill"><use href="#i-star"/></svg>
+          </div>
+          <span class="review__tag" data-i18n="rev.sample">Przykładowa opinia</span>
+        </div>
+          <p class="review__quote" data-i18n="rev1.q">Zalana piwnica w niedzielę wieczorem. Pan przyjechał po czterdziestu minutach, znalazł pękniętą złączkę i wymienił ją na miejscu. Zapłaciłam dokładnie tyle, ile ustaliliśmy przez telefon.</p>
+          <div class="review__foot">
+            <span class="avatar" aria-hidden="true">AK</span>
+            <div class="review__who"><strong>Anna K.</strong><span data-i18n="rev1.meta">Miasto, awaria w niedzielę</span></div>
+          </div>
+        </article>
+
+        <article class="review reveal d1">
+          <div class="review__top">
+          <div class="stars" aria-hidden="true">
+            <svg class="ico ico--fill"><use href="#i-star"/></svg><svg class="ico ico--fill"><use href="#i-star"/></svg><svg class="ico ico--fill"><use href="#i-star"/></svg><svg class="ico ico--fill"><use href="#i-star"/></svg><svg class="ico ico--fill"><use href="#i-star"/></svg>
+          </div>
+          <span class="review__tag" data-i18n="rev.sample">Przykładowa opinia</span>
+        </div>
+          <p class="review__quote" data-i18n="rev2.q">Wymiana starej instalacji w kamienicy. Trzy dni pracy, codziennie posprzątane, sąsiedzi nie mieli żadnych uwag. Polecam bez wahania.</p>
+          <div class="review__foot">
+            <span class="avatar" aria-hidden="true">MW</span>
+            <div class="review__who"><strong>Marek W.</strong><span data-i18n="rev2.meta">Przykładowo, wymiana instalacji</span></div>
+          </div>
+        </article>
+
+        <article class="review reveal d2">
+          <div class="review__top">
+          <div class="stars" aria-hidden="true">
+            <svg class="ico ico--fill"><use href="#i-star"/></svg><svg class="ico ico--fill"><use href="#i-star"/></svg><svg class="ico ico--fill"><use href="#i-star"/></svg><svg class="ico ico--fill"><use href="#i-star"/></svg><svg class="ico ico--fill"><use href="#i-star"/></svg>
+          </div>
+          <span class="review__tag" data-i18n="rev.sample">Przykładowa opinia</span>
+        </div>
+          <p class="review__quote" data-i18n="rev3.q">Przegląd pieca i drobna naprawa tego samego dnia. Protokół i fakturę dostałem od razu na miejscu, bez czekania tydzień na dokumenty.</p>
+          <div class="review__foot">
+            <span class="avatar" aria-hidden="true">TR</span>
+            <div class="review__who"><strong>Tomasz R.</strong><span data-i18n="rev3.meta">Zalesie, przegląd kotła</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec sec--tint" id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="sec__head reveal">
+        <p class="eyebrow" data-i18n="faq.eyebrow">Pytania i odpowiedzi</p>
+        <h2 id="faqTitle" data-i18n="faq.h2">O co pytają najczęściej</h2>
+        <p data-i18n="faq.lead">Jeśli czegoś tu brakuje, zadzwoń. Telefon odbieramy także wtedy, gdy nie mamy wolnego terminu, i mówimy to wprost.</p>
+      </div>
+
+      <div class="faq reveal">
+        <div class="faq__item">
+          <button class="faq__q" type="button" aria-expanded="false" aria-controls="faqA1" id="faqB1">
+            <span data-i18n="faq1.q">Czy naprawdę pracujecie w nocy i w święta?</span><span class="faq__ico" aria-hidden="true"></span>
+          </button>
+          <div class="faq__a" id="faqA1" role="region" aria-labelledby="faqB1"><div data-i18n="faq1.a">Tak. Pogotowie działa całą dobę, siedem dni w tygodniu, także w Wigilię i w Wielkanoc. Za pracę między 22:00 a 6:00 oraz w święta doliczamy 30 procent do stawki, o czym mówimy już przy telefonie.</div></div>
+        </div>
+        <div class="faq__item">
+          <button class="faq__q" type="button" aria-expanded="false" aria-controls="faqA2" id="faqB2">
+            <span data-i18n="faq2.q">Ile kosztuje dojazd i czy jest osobno liczony?</span><span class="faq__ico" aria-hidden="true"></span>
+          </button>
+          <div class="faq__a" id="faqA2" role="region" aria-labelledby="faqB2"><div data-i18n="faq2.a">W granicach miasta dojazd jest bezpłatny, jeśli zlecasz naprawę. Poza miastem doliczamy 2 zł za kilometr od ostatniej bramy miasta. Kwotę za dojazd podajemy przez telefon, zanim wyruszymy.</div></div>
+        </div>
+        <div class="faq__item">
+          <button class="faq__q" type="button" aria-expanded="false" aria-controls="faqA3" id="faqB3">
+            <span data-i18n="faq3.q">Czy wystawiacie faktury na firmę?</span><span class="faq__ico" aria-hidden="true"></span>
+          </button>
+          <div class="faq__a" id="faqA3" role="region" aria-labelledby="faqB3"><div data-i18n="faq3.a">Tak, na firmę i na osobę prywatną. Fakturę dostajesz od razu po zakończeniu pracy, w wersji papierowej albo mailem. Przy stałej współpracy rozliczamy się raz w miesiącu.</div></div>
+        </div>
+        <div class="faq__item">
+          <button class="faq__q" type="button" aria-expanded="false" aria-controls="faqA4" id="faqB4">
+            <span data-i18n="faq4.q">Jak wygląda gwarancja na naprawę?</span><span class="faq__ico" aria-hidden="true"></span>
+          </button>
+          <div class="faq__a" id="faqA4" role="region" aria-labelledby="faqB4"><div data-i18n="faq4.a">Na wykonaną pracę dajemy 24 miesiące gwarancji, na części tyle, ile daje producent. Karta gwarancyjna jest na piśmie, bez drobnego druku. Jeśli coś wróci, przyjeżdżamy bez dodatkowej opłaty za dojazd.</div></div>
+        </div>
+        <div class="faq__item">
+          <button class="faq__q" type="button" aria-expanded="false" aria-controls="faqA5" id="faqB5">
+            <span data-i18n="faq5.q">Czy mogę zapłacić kartą?</span><span class="faq__ico" aria-hidden="true"></span>
+          </button>
+          <div class="faq__a" id="faqA5" role="region" aria-labelledby="faqB5"><div data-i18n="faq5.a">Tak, terminal mamy przy sobie w każdym samochodzie. Przyjmujemy też BLIK i przelew, jeśli wolisz zapłacić po otrzymaniu faktury. Gotówka również wchodzi w grę.</div></div>
+        </div>
+        <div class="faq__item">
+          <button class="faq__q" type="button" aria-expanded="false" aria-controls="faqA6" id="faqB6">
+            <span data-i18n="faq6.q">Obsługujecie wspólnoty i firmy?</span><span class="faq__ico" aria-hidden="true"></span>
+          </button>
+          <div class="faq__a" id="faqA6" role="region" aria-labelledby="faqB6"><div data-i18n="faq6.a">Tak. Robimy mieszkania, domy, lokale gastronomiczne i całe wspólnoty. Przy większych zleceniach przygotowujemy ofertę na piśmie z harmonogramem, a przy stałej obsłudze wyznaczamy jedną osobę do kontaktu.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact sec" id="kontakt" aria-labelledby="contactTitle">
+    <div class="wrap">
+      <div class="sec__head reveal">
+        <p class="eyebrow" data-i18n="contact.eyebrow">Kontakt</p>
+        <h2 id="contactTitle" data-i18n="contact.h2">Powiedz, co się dzieje. Resztą zajmiemy się my.</h2>
+        <p data-i18n="contact.lead">Najszybciej będzie przez telefon. Jeśli wolisz napisać, zostaw numer i krótki opis, oddzwonimy w ciągu godziny w godzinach pracy.</p>
+      </div>
+
+      <div class="contact__in">
+        <div class="contact__info reveal">
+          <div class="cinfo">
+            <span class="icobub"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg></span>
+            <div>
+              <span data-i18n="contact.phoneLabel">Telefon, całą dobę</span>
+              <a href="tel:+48000000000">+48 000 000 000</a>
+              <small data-i18n="contact.phoneNote">Awarie, wyceny, umawianie terminów</small>
+            </div>
+          </div>
+          <div class="cinfo">
+            <span class="icobub"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg></span>
+            <div>
+              <span data-i18n="contact.mailLabel">E-mail</span>
+              <a href="mailto:kontakt@przyklad.pl">kontakt@przyklad.pl</a>
+              <small data-i18n="contact.mailNote">Odpowiadamy w ciągu jednego dnia roboczego</small>
+            </div>
+          </div>
+          <div class="cinfo">
+            <span class="icobub"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg></span>
+            <div>
+              <span data-i18n="contact.addrLabel">Adres</span>
+              <strong data-i18n="contact.addr">ul. Przykładowa 1, 00-000 Miasto</strong>
+              <small data-i18n="contact.addrNote">Dojazd do klienta, warsztat po ustaleniu</small>
+            </div>
+          </div>
+          <div class="cinfo">
+            <span class="icobub"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg></span>
+            <div>
+              <span data-i18n="contact.hoursLabel">Godziny</span>
+              <strong data-i18n="contact.hours">Poniedziałek - sobota, 7:00 - 19:00</strong>
+              <small data-i18n="contact.hoursNote">Pogotowie awaryjne: non stop</small>
+            </div>
+          </div>
+
+          <p class="contact__urgent">
+            <svg class="ico" aria-hidden="true" style="width:20px;height:20px"><use href="#i-bolt"/></svg>
+            <span data-i18n-html="contact.urgent"><strong>Woda leje się teraz?</strong> Zakręć główny zawór i dzwoń. Jeśli nie wiesz, gdzie jest, powiemy Ci przez telefon, jak go znaleźć.</span>
+          </p>
+        </div>
+
+        <div class="formcard reveal d1">
+          <div id="formWrap">
+            <h3 data-i18n="form.title">Napisz do nas</h3>
+            <p class="formcard__sub" data-i18n="form.sub">Zostaw namiary, oddzwonimy i ustalimy termin. Pola z gwiazdką są wymagane.</p>
+
+            <form id="contactForm" novalidate>
+              <div class="field--row">
+                <div class="field">
+                  <label for="f-name"><span data-i18n="form.name">Imię</span> <span class="req" aria-hidden="true">*</span></label>
+                  <input id="f-name" name="name" type="text" autocomplete="name" required data-i18n-ph="form.namePh" placeholder="Np. Kasia">
+                </div>
+                <div class="field">
+                  <label for="f-phone"><span data-i18n="form.phone">Telefon</span> <span class="req" aria-hidden="true">*</span></label>
+                  <input id="f-phone" name="phone" type="tel" autocomplete="tel" required data-i18n-ph="form.phonePh" placeholder="600 000 000">
+                </div>
+              </div>
+
+              <div class="field--row">
+                <div class="field">
+                  <label for="f-city"><span data-i18n="form.city">Miejscowość</span> <span class="req" aria-hidden="true">*</span></label>
+                  <input id="f-city" name="city" type="text" autocomplete="address-level2" required data-i18n-ph="form.cityPh" placeholder="Miasto">
+                </div>
+                <div class="field">
+                  <label for="f-topic" data-i18n="form.topic">Czego dotyczy</label>
+                  <select id="f-topic" name="topic">
+                    <option data-i18n="form.topic1">Awaria, pomoc od razu</option>
+                    <option data-i18n="form.topic2">Instalacja wod-kan</option>
+                    <option data-i18n="form.topic3">Ogrzewanie lub piec</option>
+                    <option data-i18n="form.topic4">Łazienka pod klucz</option>
+                    <option data-i18n="form.topic5">Inne, opiszę w wiadomości</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="f-msg" data-i18n="form.msg">Opis sprawy</label>
+                <textarea id="f-msg" name="message" rows="3" data-i18n-ph="form.msgPh" placeholder="Np. cieknie spod pralki, woda zbiera się przy odpływie"></textarea>
+              </div>
+
+              <label class="check" for="f-consent">
+                <input id="f-consent" name="consent" type="checkbox" required>
+                <span data-i18n="form.consent">Zgadzam się na kontakt w sprawie tego zapytania. Formularz jest demonstracyjny, dane nigdzie nie trafiają.</span>
+              </label>
+
+              <button class="btn btn--primary" type="submit">
+                <svg class="ico" style="width:18px;height:18px"><use href="#i-phone"/></svg>
+                <span data-i18n="form.submit">Wyślij i poczekaj na telefon</span>
+              </button>
+              <p class="formnote" data-i18n="form.note">Formularz demonstracyjny. Nic nie wysyłamy, nic nie zapisujemy.</p>
+            </form>
+          </div>
+
+          <div class="formok" id="formOk" role="status">
+            <span class="formok__ico"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>
+            <h4 data-i18n="form.okTitle">Dziękujemy! (demo)</h4>
+            <p data-i18n="form.okText">To strona demonstracyjna, więc wiadomość nigdzie nie poszła. W prawdziwej firmie zadzwonilibyśmy do Ciebie w ciągu godziny.</p>
+            <button class="btn btn--ghost btn--sm" type="button" id="formReset" style="margin-top:18px" data-i18n="form.okBack">Wypełnij jeszcze raz</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <div>
+        <a class="brand" href="#top" aria-label="RELAX Hydraulika">
+          <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="#E8631A"><path d="M12 3.4c3.1 4.1 5.8 6.9 5.8 10a5.8 5.8 0 0 1-11.6 0c0-3.1 2.7-5.9 5.8-10Z"/></svg></span>
+          <span class="brand__txt"><strong>RELAX Hydraulika</strong><span data-i18n="brand.sub">Miasto i okolice, od 2009 roku</span></span>
+        </a>
+        <p class="footer__about" data-i18n="footer.about">Hydraulika dla mieszkań, domów i małych firm. Pogotowie 24/7, instalacje, ogrzewanie i łazienki pod klucz. Mówimy po polsku i po angielsku.</p>
+      </div>
+      <div>
+        <h4 data-i18n="footer.navTitle">Strona</h4>
+        <ul>
+          <li><a href="#uslugi" data-i18n="nav.services">Usługi</a></li>
+          <li><a href="#cennik" data-i18n="nav.prices">Cennik</a></li>
+          <li><a href="#jak" data-i18n="nav.how">Jak działamy</a></li>
+          <li><a href="#opinie" data-i18n="nav.reviews">Opinie</a></li>
+          <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="footer.contactTitle">Kontakt</h4>
+        <ul>
+          <li><a href="tel:+48000000000">+48 000 000 000</a></li>
+          <li><a href="mailto:kontakt@przyklad.pl">kontakt@przyklad.pl</a></li>
+          <li data-i18n="contact.addr">ul. Przykładowa 1, 00-000 Miasto</li>
+          <li data-i18n="footer.hours">Poniedziałek - sobota, 7:00 - 19:00</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p class="footer__demo" data-i18n="footer.demo">Strona demonstracyjna – projekt portfolio RELAX</p>
+      <p data-i18n="footer.rights">Wszystkie dane kontaktowe są fikcyjne. © 2026 RELAX Hydraulika</p>
+    </div>
+  </div>
+</footer>
+
+<div class="callbar" aria-label="Szybki kontakt" data-i18n-aria="aria.callbar">
+  <a class="btn btn--primary" href="tel:+48000000000">
+    <svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>
+    <span data-i18n="callbar.call">Zadzwoń teraz</span>
+  </a>
+  <a class="btn btn--ghost" href="#cennik">
+    <svg class="ico" aria-hidden="true"><use href="#i-card"/></svg>
+    <span data-i18n="callbar.prices">Cennik</span>
+  </a>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- EN dictionary (PL lives in the HTML) ---------- */
+  var EN = {
+    "meta.title": "RELAX Plumbing | 24/7 emergency plumber, Miasto and area",
+    "meta.desc": "Plumber and emergency service in Miasto and the surrounding area. Faults 24/7, water and drainage systems, heating and boilers, complete bathrooms. Fixed quote before we start, 24-month guarantee.",
+    "aria.mainNav": "Main menu",
+    "aria.lang": "Site language",
+    "aria.openMenu": "Open menu",
+    "aria.callbar": "Quick contact",
+    "aria.heroSvg": "A plumber tightening a sink trap",
+    "works.h": "From recent jobs",
+    "works.note": "Illustrative photos on a demo site",
+    "works.c1": "Turnkey bathroom",
+    "works.c2": "New boiler and pipework",
+    "aria.mapTitle": "Illustrative map of the service area",
+
+    "strip.live": "Emergency line open now, including Sundays and holidays",
+    "brand.sub": "Miasto and area, since 2009",
+    "header.call": "Call now",
+    "header.mobileNote": "The phone is answered around the clock, holidays included.",
+
+    "nav.services": "Services",
+    "nav.prices": "Prices",
+    "nav.area": "Service area",
+    "nav.how": "How we work",
+    "nav.reviews": "Reviews",
+    "nav.faq": "FAQ",
+    "nav.contact": "Contact",
+
+    "hero.badge": "24/7 emergency service in Miasto and nearby",
+    "hero.h1": "Something broken? We are usually at your door within the hour.",
+    "hero.lead": "We fix leaks, clear blocked pipes, service boilers and fit bathrooms. You call, you tell us what is happening, and we turn up with the parts and tools to get it done.",
+    "hero.cta1": "Call: +48 000 000 000",
+    "hero.cta2": "See the price list",
+    "hero.note": "You know the price before we start. 24-month guarantee in writing.",
+    "hero.trust1": "<strong>47 minutes average arrival</strong> within the city",
+    "hero.trust2": "<strong>Quote before the work</strong>, no add-ons afterwards",
+    "hero.trust3": "<strong>Invoice and card payment</strong> on the spot",
+    "hero.cardA1": "47 min on average",
+    "hero.cardA2": "from call to doorbell",
+    "hero.cardB1": "24-month guarantee",
+    "hero.cardB2": "on labour and parts",
+
+    "svc.eyebrow": "What we do",
+    "svc.h2": "Four things we do well, without rushing",
+    "svc.lead": "We do not take jobs we have no equipment for. If a problem needs someone else, we say so on the phone and point you to the right person.",
+    "svc1.t": "Emergencies 24/7",
+    "svc1.d": "A flooded bathroom, a dripping valve, sewage backing up. We answer at three in the morning and on Christmas Day. We arrive with a inspection camera and drain-clearing gear.",
+    "svc1.tag": "On call day and night",
+    "svc2.t": "Water and drainage",
+    "svc2.d": "New pipework in houses and flats, changes during renovation, replacement of old steel and lead pipes. We work cleanly and leave you the as-built documentation.",
+    "svc2.tag": "Free quote",
+    "svc3.t": "Heating and boilers",
+    "svc3.d": "Servicing and repair of gas boilers, replacing old stoves, bleeding and balancing radiators. Every service ends with a report your building manager and insurer will accept.",
+    "svc3.tag": "Gas certified",
+    "svc4.t": "Bathrooms, turnkey",
+    "svc4.d": "From stripping the old tiles to connecting the washing machine. Plumbing, fittings, fixing work left by others. One date, one person to call, one invoice.",
+    "svc4.tag": "Design and fitting",
+
+    "price.eyebrow": "Price list",
+    "price.h2": "Starting prices, so you know what you are agreeing to",
+    "price.lead": "We give you the exact figure after looking at the problem and we stick to it. The rates below are a starting point for typical jobs in a flat.",
+    "price.r1n": "Call-out and diagnosis in Miasto",
+    "price.r1d": "Free when you book the repair",
+    "price.free": "free",
+    "price.from": "from",
+    "price.r2n": "Clearing a sink, basin or bath",
+    "price.r3n": "Pressure jetting of drains",
+    "price.r3d": "With camera survey and sludge removal",
+    "price.r2d": "By hand or with a drain snake",
+    "price.r4n": "Replacing a tap or valve",
+    "price.r4d": "Price excludes parts",
+    "price.r5n": "Cistern repair or new flush set",
+    "price.r5d": "Most models done on site",
+    "price.r6n": "Gas boiler service",
+    "price.r6d": "With report and cleaning",
+    "price.r7n": "Washing machine or dishwasher install",
+    "price.r7d": "Connection and leak test",
+    "price.r8n": "Turnkey bathroom quote",
+    "price.r8d": "Measurement, scope of work, cost estimate",
+    "price.note": "<strong>All prices include VAT</strong> and cover travel within the city. Night work and holidays carry a 30 percent surcharge. Pay by card, BLIK or cash, with the invoice handed over on the spot.",
+    "price.cta1": "Ask about your repair",
+    "price.cta2": "Send us a message",
+
+    "area.eyebrow": "Service area",
+    "area.h2": "The city and thirty kilometres around it",
+    "area.lead": "We run two vans and keep fixed bases on both sides of town, so we are not stuck in traffic across the whole city. Here are the places we visit most.",
+    "area.c1": "Centrum",
+    "area.c2": "Stare Miasto",
+    "area.c3": "Osiedle Kwiatowe",
+    "area.c4": "Przykładowo",
+    "area.c5": "Nowa Wieś",
+    "area.c6": "Grabów",
+    "area.c7": "Zalesie",
+    "area.c8": "Wolica",
+    "area.note": "Cannot see your town? Give us a call. For larger jobs we travel further, and we agree the fuel cost up front so there are no surprises on the invoice.",
+    "area.mapCaption": "Illustrative map (demo). On a live site we would embed Google Maps here.",
+
+    "how.eyebrow": "How we work",
+    "how.h2": "Three steps and it is done",
+    "how.lead": "No office visits and no waiting for a call back. We agree everything on the phone and then simply get on with it.",
+    "how.s1t": "You call and describe it",
+    "how.s1d": "We ask a few questions: where the leak is, what boiler you have, whether the water is shut off. That way we bring the right parts first time.",
+    "how.s2t": "You get a price",
+    "how.s2d": "We give you a range on the phone and confirm the figure in writing once we have seen the problem. No charges for things that were never mentioned.",
+    "how.s3t": "We fix it and tidy up",
+    "how.s3d": "We leave the place clean, plus a guarantee card and an invoice. Pay by card, BLIK or cash, whichever suits you.",
+    "how.foot": "<strong>Emergency line:</strong> 24 hours a day, 7 days a week. Regular work is booked Monday to Saturday, 7:00 to 19:00.",
+
+    "rev.eyebrow": "Reviews",
+    "rev.h2": "What customers say",
+    "rev.lead": "Three reviews that show what a job with us looks like. All of them are samples, because this is a demo site.",
+    "rev.sample": "Sample review",
+    "rev1.q": "A flooded basement on Sunday evening. He arrived after forty minutes, found a cracked connector and replaced it on the spot. I paid exactly what we agreed on the phone.",
+    "rev1.meta": "Miasto, Sunday emergency",
+    "rev2.q": "Replacing the old pipework in a tenement flat. Three days of work, cleaned up every evening, and the neighbours had no complaints. I recommend them without hesitation.",
+    "rev2.meta": "Przykładowo, full re-pipe",
+    "rev3.q": "A boiler service and a small repair the same day. I got the report and the invoice straight away instead of waiting a week for the paperwork.",
+    "rev3.meta": "Zalesie, boiler service",
+
+    "faq.eyebrow": "Questions and answers",
+    "faq.h2": "What people ask most",
+    "faq.lead": "If your question is missing, call us. We answer the phone even when we have no free slot, and we tell you straight.",
+    "faq1.q": "Do you really work at night and on holidays?",
+    "faq1.a": "Yes. The emergency line runs around the clock, seven days a week, including Christmas Eve and Easter. Work between 22:00 and 6:00 and on holidays carries a 30 percent surcharge, which we tell you about when you call.",
+    "faq2.q": "How much is the call-out, and is it charged separately?",
+    "faq2.a": "Within the city the call-out is free when you book the repair. Outside the city we charge 2 zł per kilometre from the last city boundary. We give you that figure on the phone before we set off.",
+    "faq3.q": "Can you invoice a company?",
+    "faq3.a": "Yes, to a company or a private customer. You get the invoice as soon as the job is finished, on paper or by email. For regular work we settle up once a month.",
+    "faq4.q": "What does the guarantee cover?",
+    "faq4.a": "24 months on our labour, and on parts whatever the manufacturer offers. The guarantee card is in writing, with no small print. If something comes back, we return with no extra call-out charge.",
+    "faq5.q": "Can I pay by card?",
+    "faq5.a": "Yes, there is a card terminal in every van. We also take BLIK and bank transfer if you prefer to pay after the invoice arrives. Cash is fine too.",
+    "faq6.q": "Do you work with housing associations and businesses?",
+    "faq6.a": "Yes. We cover flats, houses, restaurant premises and whole housing associations. For bigger jobs we prepare a written offer with a schedule, and for ongoing work we name one person for you to contact.",
+
+    "contact.eyebrow": "Contact",
+    "contact.h2": "Tell us what is wrong. We will take it from there.",
+    "contact.lead": "The phone is quickest. If you would rather write, leave your number and a short description and we will call back within the hour during working hours.",
+    "contact.phoneLabel": "Phone, day and night",
+    "contact.phoneNote": "Emergencies, quotes, booking a slot",
+    "contact.mailLabel": "Email",
+    "contact.mailNote": "We reply within one working day",
+    "contact.addrLabel": "Address",
+    "contact.addr": "ul. Przykładowa 1, 00-000 Miasto",
+    "contact.addrNote": "We come to you, workshop by arrangement",
+    "contact.hoursLabel": "Hours",
+    "contact.hours": "Monday to Saturday, 7:00 to 19:00",
+    "contact.hoursNote": "Emergency line: around the clock",
+    "contact.urgent": "<strong>Water pouring right now?</strong> Close the main valve and call. If you cannot find it, we will talk you through it on the phone.",
+
+    "form.title": "Write to us",
+    "form.sub": "Leave your details and we will call back to arrange a time. Fields marked with an asterisk are required.",
+    "form.name": "First name",
+    "form.namePh": "e.g. Kate",
+    "form.phone": "Phone",
+    "form.phonePh": "600 000 000",
+    "form.city": "Town",
+    "form.cityPh": "Miasto",
+    "form.topic": "What is it about",
+    "form.topic1": "Emergency, I need help now",
+    "form.topic2": "Water and drainage",
+    "form.topic3": "Heating or boiler",
+    "form.topic4": "Turnkey bathroom",
+    "form.topic5": "Something else, I will explain",
+    "form.msg": "Describe the problem",
+    "form.msgPh": "e.g. water under the washing machine, pooling near the drain",
+    "form.consent": "I agree to be contacted about this enquiry. This form is a demo, so nothing is sent anywhere.",
+    "form.submit": "Send and wait for our call",
+    "form.note": "Demo form. Nothing is sent, nothing is stored.",
+    "form.okTitle": "Thank you! (demo)",
+    "form.okText": "This is a demo site, so your message went nowhere. In a real company we would call you back within the hour.",
+    "form.okBack": "Fill it in again",
+
+    "footer.about": "Plumbing for flats, houses and small businesses. Emergency call-outs 24/7, installations, heating and turnkey bathrooms. We work in Polish and English.",
+    "footer.navTitle": "Site",
+    "footer.contactTitle": "Contact",
+    "footer.hours": "Monday to Saturday, 7:00 to 19:00",
+    "footer.demo": "Demo website – RELAX portfolio project",
+    "footer.rights": "All contact details are fictional. © 2026 RELAX Plumbing",
+
+    "callbar.call": "Call now",
+    "callbar.prices": "Prices"
+  };
+
+  /* ---------- i18n engine ---------- */
+  var nodes = Array.prototype.slice.call(document.querySelectorAll('[data-i18n],[data-i18n-html],[data-i18n-ph],[data-i18n-aria],[data-i18n-content]'));
+  var PL_TITLE = document.title;
+  var PL_DESC = (document.querySelector('meta[name="description"]')||{}).content || '';
+
+  nodes.forEach(function(el){
+    if(el.hasAttribute('data-i18n') || el.hasAttribute('data-i18n-html')){
+      el.setAttribute('data-pl-html', el.innerHTML);
+    }
+    if(el.hasAttribute('data-i18n-ph')){ el.setAttribute('data-pl-ph', el.getAttribute('placeholder') || ''); }
+    if(el.hasAttribute('data-i18n-aria')){ el.setAttribute('data-pl-aria', el.getAttribute('aria-label') || ''); }
+    if(el.hasAttribute('data-i18n-content')){ el.setAttribute('data-pl-content', el.getAttribute('content') || ''); }
+  });
+
+  function keyOf(el){
+    return el.getAttribute('data-i18n') || el.getAttribute('data-i18n-html');
+  }
+
+  function setLang(lang){
+    var en = lang === 'en';
+    nodes.forEach(function(el){
+      var k = keyOf(el);
+      if(k){
+        var val = en ? EN[k] : el.getAttribute('data-pl-html');
+        if(val != null){ el.innerHTML = val; }
+      }
+      if(el.hasAttribute('data-i18n-ph')){
+        var ph = en ? EN[el.getAttribute('data-i18n-ph')] : el.getAttribute('data-pl-ph');
+        if(ph != null){ el.setAttribute('placeholder', ph); }
+      }
+      if(el.hasAttribute('data-i18n-aria')){
+        var ar = en ? EN[el.getAttribute('data-i18n-aria')] : el.getAttribute('data-pl-aria');
+        if(ar != null){ el.setAttribute('aria-label', ar); }
+      }
+      if(el.hasAttribute('data-i18n-content')){
+        var ct = en ? EN[el.getAttribute('data-i18n-content')] : el.getAttribute('data-pl-content');
+        if(ct != null){ el.setAttribute('content', ct); }
+      }
+    });
+
+    document.documentElement.lang = en ? 'en' : 'pl';
+    document.title = en ? EN['meta.title'] : PL_TITLE;
+    var md = document.querySelector('meta[name="description"]');
+    if(md){ md.setAttribute('content', en ? EN['meta.desc'] : PL_DESC); }
+    document.querySelectorAll('.lang button').forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === (en ? 'en' : 'pl')));
+    });
+    var ob = document.querySelector('[aria-controls="mobileNav"]');
+    if(ob){
+      var open = ob.getAttribute('aria-expanded') === 'true';
+      ob.setAttribute('aria-label', open ? (en ? 'Close menu' : 'Zamknij menu') : (en ? 'Open menu' : 'Otwórz menu'));
+    }
+    try{ localStorage.setItem('relax-lang', en ? 'en' : 'pl'); }catch(e){}
+  }
+
+  document.querySelectorAll('.lang button').forEach(function(b){
+    b.addEventListener('click', function(){ setLang(b.getAttribute('data-lang')); });
+  });
+
+  var saved = 'pl';
+  try{ saved = localStorage.getItem('relax-lang') || 'pl'; }catch(e){}
+  if(saved === 'en'){ setLang('en'); }
+  window.RELAX_setLang = setLang;
+
+  /* ---------- mobile menu ---------- */
+  var burger = document.querySelector('.burger');
+  var mnav = document.getElementById('mobileNav');
+  function closeMenu(){
+    mnav.classList.remove('open');
+    document.body.classList.remove('menu-open');
+    burger.setAttribute('aria-expanded','false');
+    document.body.style.overflow = '';
+    burger.setAttribute('aria-label', document.documentElement.lang === 'en' ? 'Open menu' : 'Otwórz menu');
+  }
+  function openMenu(){
+    mnav.classList.add('open');
+    document.body.classList.add('menu-open');
+    burger.setAttribute('aria-expanded','true');
+    document.body.style.overflow = 'hidden';
+    burger.setAttribute('aria-label', document.documentElement.lang === 'en' ? 'Close menu' : 'Zamknij menu');
+  }
+  burger.addEventListener('click', function(){
+    if(burger.getAttribute('aria-expanded') === 'true'){ closeMenu(); } else { openMenu(); }
+  });
+  mnav.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', closeMenu); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape'){ closeMenu(); } });
+  window.addEventListener('resize', function(){ if(window.innerWidth >= 1000){ closeMenu(); } });
+
+  /* ---------- reveal on scroll ---------- */
+  var reveals = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, {rootMargin:'0px 0px -6% 0px', threshold:0.06});
+    reveals.forEach(function(el){ io.observe(el); });
+  } else {
+    reveals.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* ---------- FAQ accordion ---------- */
+  document.querySelectorAll('.faq__q').forEach(function(btn){
+    var panel = document.getElementById(btn.getAttribute('aria-controls'));
+    btn.addEventListener('click', function(){
+      var open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!open));
+      if(open){ panel.style.height = panel.scrollHeight + 'px'; requestAnimationFrame(function(){ panel.style.height = '0px'; }); }
+      else { panel.style.height = panel.scrollHeight + 'px'; panel.addEventListener('transitionend', function te(e){ if(e.propertyName === 'height'){ panel.style.height = 'auto'; panel.removeEventListener('transitionend', te); } }); }
+    });
+  });
+
+  /* ---------- demo form ---------- */
+  var form = document.getElementById('contactForm');
+  var wrap = document.getElementById('formWrap');
+  var ok = document.getElementById('formOk');
+  var reset = document.getElementById('formReset');
+  if(form){
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      if(!form.checkValidity()){ form.reportValidity(); return; }
+      wrap.style.display = 'none';
+      ok.classList.add('show');
+      ok.scrollIntoView({behavior:'smooth', block:'center'});
+    });
+  }
+  if(reset){
+    reset.addEventListener('click', function(){
+      form.reset();
+      ok.classList.remove('show');
+      wrap.style.display = '';
+    });
+  }
+})();
+</script>
+</body>
+</html>

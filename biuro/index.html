@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RELAX Biuro Rachunkowe | Księgowość, kadry i KSeF, Miasto</title>
+<meta name="description" content="Biuro rachunkowe w Mieście. KPiR, pełna księgowość, kadry i płace, KSeF i e-faktury, doradztwo. Stałe stawki, jedna księgowa, odpowiedź w ciągu jednego dnia roboczego.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230F2740'/%3E%3Cpath d='M10 23V9h7a5 5 0 0 1 0 10h-7' fill='none' stroke='%232E9E6B' stroke-width='3'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============ RELAX Biuro Rachunkowe — design system ============ */
+:root{
+  --navy:#0F2740;
+  --navy-2:#16334F;
+  --navy-3:#20415F;
+  --green:#1E7A52;
+  --green-bright:#2E9E6B;
+  --green-soft:#E9F4EE;
+  --white:#FFFFFF;
+  --paper:#F5F8FA;
+  --paper-2:#EDF2F6;
+  --ink:#0F2740;
+  --text:#37474F;
+  --muted:#5D7284;
+  --line:#DCE5EC;
+  --line-strong:#C3D1DC;
+  --font-head:"Space Grotesk",system-ui,-apple-system,sans-serif;
+  --font-body:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --max:1180px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--white);color:var(--text);font-family:var(--font-body);font-size:17px;line-height:1.68;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{max-width:100%}
+h1,h2,h3,h4{font-family:var(--font-head);color:var(--ink);margin:0;line-height:1.16;letter-spacing:-.02em;font-weight:600}
+h1{font-size:clamp(2rem,5.6vw,3.5rem);letter-spacing:-.03em;font-weight:700}
+h2{font-size:clamp(1.65rem,3.9vw,2.4rem);letter-spacing:-.025em}
+h3{font-size:clamp(1.02rem,2.2vw,1.16rem);font-weight:600;letter-spacing:-.01em}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+ul{margin:0;padding:0;list-style:none}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 20px}
+@media(min-width:768px){.wrap{padding:0 32px}}
+section{scroll-margin-top:76px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.ico{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:13px 22px;border:1px solid var(--navy);background:var(--navy);
+  color:#fff;font-family:var(--font-head);font-size:14.5px;font-weight:600;letter-spacing:-.01em;cursor:pointer;
+  transition:background .18s ease,border-color .18s ease,color .18s ease}
+.btn:hover{background:var(--navy-3);border-color:var(--navy-3)}
+.btn--green{background:var(--green);border-color:var(--green)}
+.btn--green:hover{background:#176240;border-color:#176240}
+.btn--ghost{background:transparent;color:var(--navy);border-color:var(--line-strong)}
+.btn--ghost:hover{background:var(--paper);border-color:var(--navy)}
+.btn--light{background:#fff;color:var(--navy);border-color:#fff}
+.btn--light:hover{background:var(--green-soft);border-color:var(--green-soft);color:var(--navy)}
+.btn--sm{min-height:44px;padding:10px 16px;font-size:13.5px}
+.btn--block{width:100%}
+
+/* ---------- header ---------- */
+.site-header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:10px;min-height:68px}
+.brand{display:flex;align-items:center;gap:11px;margin-right:auto}
+.brand__mark{width:38px;height:38px;background:var(--navy);display:grid;place-items:center;flex:none}
+.brand__mark svg{width:20px;height:20px}
+.brand__init{font-family:var(--font-head);font-weight:700;font-size:18px;line-height:1;color:#8FD3B0}
+.footer .brand__init{color:var(--navy)}
+.brand__txt strong{display:block;font-family:var(--font-head);font-size:15px;font-weight:700;letter-spacing:-.02em;color:var(--ink);line-height:1.2}
+.brand__txt span{display:block;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+.nav{display:none}
+.header-actions{display:flex;align-items:center;gap:8px}
+.lang{display:flex;border:1px solid var(--line);background:var(--paper)}
+.lang button{background:none;border:0;cursor:pointer;padding:7px 9px;font-family:var(--font-head);font-size:11.5px;font-weight:600;letter-spacing:.04em;color:var(--muted);transition:background .16s,color .16s}
+.lang button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.hd__cta{display:none}
+.burger{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line-strong);background:#fff;cursor:pointer}
+.burger i{display:block;width:18px;height:12px;position:relative}
+.burger i::before,.burger i::after{content:"";position:absolute;left:0;width:18px;height:2px;background:var(--navy);transition:transform .25s ease,top .25s ease}
+.burger i::before{top:0}
+.burger i::after{top:10px}
+.burger[aria-expanded="true"] i::before{top:5px;transform:rotate(45deg)}
+.burger[aria-expanded="true"] i::after{top:5px;transform:rotate(-45deg)}
+@media(min-width:1024px){
+  .nav{display:flex;align-items:center;gap:2px;margin:0 14px}
+  .nav a{padding:10px 12px;font-size:14.5px;font-weight:500;color:var(--text);border-bottom:2px solid transparent;transition:color .16s,border-color .16s}
+  .nav a:hover{color:var(--navy);border-bottom-color:var(--green-bright)}
+  .hd__cta{display:inline-flex}
+  .burger{display:none}
+}
+/* mobile panel */
+.mobile-nav{position:absolute;top:100%;left:0;right:0;height:calc(100dvh - 68px);overflow-y:auto;z-index:99;background:#fff;border-bottom:1px solid var(--line);
+  opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .22s,transform .22s,visibility .22s}
+.mobile-nav.open{opacity:1;visibility:visible;transform:none}
+.mobile-nav ul{padding:8px 20px}
+.mobile-nav ul a{display:flex;align-items:center;justify-content:space-between;padding:16px 4px;border-bottom:1px solid var(--line);font-family:var(--font-head);font-size:16px;font-weight:500;color:var(--ink)}
+.mobile-nav ul a .ico{width:16px;height:16px;color:var(--green)}
+.mobile-nav__foot{padding:20px;display:grid;gap:12px;border-top:1px solid var(--line)}
+.mobile-nav__foot p{font-size:12.5px;color:var(--muted);text-align:center}
+body.menu-open{overflow:hidden}
+
+/* ---------- hero ---------- */
+.hero{position:relative;background:#fff;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(to right,rgba(15,39,64,.045) 1px,transparent 1px),linear-gradient(to bottom,rgba(15,39,64,.045) 1px,transparent 1px);
+  background-size:64px 64px;
+  mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.35) 70%,transparent 100%);
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.35) 70%,transparent 100%)}
+.hero__in{position:relative;display:grid;gap:36px;padding-top:40px;padding-bottom:44px}
+.hero__label{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-head);font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--green);margin-bottom:16px}
+.hero__label::before{content:"";width:24px;height:1px;background:var(--green)}
+.hero h1{max-width:22ch}
+.hero__lead{margin-top:18px;font-size:clamp(1rem,2.2vw,1.1rem);color:var(--muted);max-width:52ch;line-height:1.72}
+.hero__cta{display:grid;gap:10px;margin-top:26px}
+.hero__cta .btn{width:100%}
+.hero__note{margin-top:14px;font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:flex-start}
+.hero__note .ico{width:16px;height:16px;color:var(--green);margin-top:2px}
+.trust{display:grid;grid-template-columns:1fr;border-top:1px solid var(--line);border-left:1px solid var(--line);margin-top:32px}
+.trust li{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 15px}
+.trust strong{display:block;font-family:var(--font-head);font-size:clamp(1.12rem,4.6vw,1.32rem);font-weight:600;color:var(--ink);letter-spacing:-.02em;line-height:1.2}
+.trust span{display:block;font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.45}
+.hero__art{position:relative}
+.hero__art svg{display:block;width:100%;height:auto}
+.hero__badge{position:static;margin-top:14px;background:#fff;border:1px solid var(--line);padding:10px 14px;display:inline-flex;gap:10px;align-items:center;box-shadow:0 10px 30px rgba(15,39,64,.06)}
+.hero__badge .ico{width:18px;height:18px;color:var(--green)}
+.hero__badge strong{display:block;font-family:var(--font-head);font-size:12.5px;color:var(--ink);line-height:1.3}
+.hero__badge span{display:block;font-size:11px;color:var(--muted)}
+@media(min-width:400px){.trust{grid-template-columns:1fr 1fr}}
+
+@media(min-width:560px){
+  .trust{grid-template-columns:1fr 1fr}
+  .hero__cta{grid-auto-flow:column;justify-content:start}
+  .hero__cta .btn{width:auto}
+}
+@media(min-width:600px) and (max-width:959px){.hero__art{max-width:560px;margin:6px auto 0}}
+@media(min-width:960px){
+  .hero__in{grid-template-columns:1.08fr .92fr;gap:48px;align-items:center;padding-top:56px;padding-bottom:64px}
+  .trust{grid-template-columns:1fr 1fr}
+  .hero__art{justify-self:end;width:100%;max-width:470px}
+}
+
+/* ---------- section shell ---------- */
+.sec{padding:clamp(52px,7vw,92px) 0}
+.sec--paper{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sec--navy{background:var(--navy);color:#C7D6E2;border-top:1px solid var(--navy);border-bottom:1px solid var(--navy)}
+.sec--navy h2,.sec--navy h3{color:#fff}
+.sec__head{max-width:660px}
+.sec__head--split{display:grid;gap:14px;max-width:none}
+.sec__num{display:inline-block;font-family:var(--font-head);font-size:11px;font-weight:600;letter-spacing:.16em;color:var(--green);margin-bottom:12px;text-transform:uppercase}
+.sec--navy .sec__num{color:var(--green-bright)}
+.sec__head h2 + p{margin-top:14px;color:var(--muted);font-size:clamp(1rem,2vw,1.05rem)}
+.sec--navy .sec__head h2 + p{color:#A9BECF}
+.sec__head + .cards, .sec__head + .pricing, .sec__head + .steps, .sec__head + .faq, .sec__head + .contact__in, .sec__head + .why{margin-top:clamp(28px,4vw,44px)}
+@media(min-width:900px){
+  .sec__head--split{grid-template-columns:1fr 1fr;gap:64px;align-items:end}
+  .sec__head--split .sec__head-r{justify-self:end}
+}
+
+/* ---------- services grid ---------- */
+.cards{display:grid;gap:0;background:var(--line);border:1px solid var(--line)}
+.card{background:#fff;padding:26px 22px 28px;position:relative;transition:background .2s ease}
+.card::after{content:"";position:absolute;left:0;top:0;height:100%;width:2px;background:var(--green);transform:scaleY(0);transform-origin:top;transition:transform .28s ease}
+.card:hover{background:#FBFDFE}
+.card:hover::after{transform:scaleY(1)}
+.card__top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.card__ico{width:38px;height:38px;display:grid;place-items:center;background:var(--green-soft);color:var(--green);flex:none}
+.card__ico .ico{width:19px;height:19px}
+.card__k{font-family:var(--font-head);font-size:10.5px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.card h3{margin-bottom:8px}
+.card p{font-size:14.6px;color:var(--muted);line-height:1.66}
+@media(min-width:640px){.cards{grid-template-columns:1fr 1fr}}
+@media(min-width:1024px){
+  .cards{grid-template-columns:repeat(3,1fr)}
+  .card--wide{grid-column:span 2}
+}
+
+/* ---------- pricing ---------- */
+.pricing{display:grid;gap:16px;align-items:stretch}
+.plan{border:1px solid var(--line);background:#fff;display:flex;flex-direction:column;padding:24px 20px;position:relative}
+.plan--featured{border-color:var(--navy);border-top:3px solid var(--green)}
+.plan__tag{position:absolute;top:-1px;right:16px;transform:translateY(-50%);background:var(--green);color:#fff;font-family:var(--font-head);font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:4px 8px}
+.plan--featured .plan__tag{top:0;transform:translateY(-50%)}
+.plan h3{font-size:1.22rem;margin-bottom:2px}
+.plan__for{font-size:12.8px;color:var(--muted);min-height:38px;line-height:1.45}
+.plan__price{display:flex;align-items:baseline;gap:6px;margin:14px 0 4px;padding-top:14px;border-top:1px solid var(--line)}
+.plan__price strong{font-family:var(--font-head);font-size:2.1rem;font-weight:600;letter-spacing:-.03em;color:var(--ink);line-height:1}
+.plan__price span{font-size:12.5px;color:var(--muted)}
+.plan__vat{font-size:11.5px;color:var(--muted);margin-bottom:16px}
+.plan ul{display:grid;gap:9px;margin-bottom:22px;flex:1}
+.plan li{display:flex;gap:9px;align-items:flex-start;font-size:13.8px;color:var(--text);line-height:1.5}
+.plan li .ico{width:15px;height:15px;color:var(--green);margin-top:3px}
+.plan .btn{width:100%}
+.pricing__note{margin-top:20px;padding:16px 18px;border:1px solid var(--line);background:#fff;font-size:13.6px;color:var(--muted);line-height:1.65;display:flex;gap:11px}
+.pricing__note .ico{width:18px;height:18px;color:var(--green);margin-top:2px;flex:none}
+.pricing__note strong{color:var(--ink)}
+@media(min-width:860px){
+  .pricing{grid-template-columns:repeat(3,1fr);gap:0}
+  .plan{padding:26px 22px}
+  .plan + .plan{border-left:0}
+  .plan--featured{border-left:1px solid var(--navy)!important}
+}
+
+/* ---------- steps ---------- */
+.steps{display:grid;gap:0;border-top:1px solid var(--line)}
+.step{display:grid;grid-template-columns:auto 1fr;gap:16px;padding:22px 0;border-bottom:1px solid var(--line)}
+.step__n{font-family:var(--font-head);font-size:12px;font-weight:600;color:var(--green);letter-spacing:.1em;padding-top:3px;min-width:34px}
+.step h3{margin-bottom:6px}
+.step p{font-size:14.6px;color:var(--muted);line-height:1.66;max-width:60ch}
+@media(min-width:820px){
+  .steps{grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+  .step{grid-template-columns:1fr;gap:10px;padding:24px 22px 26px;border-bottom:0;border-right:1px solid var(--line)}
+  .step:first-child{padding-left:0}
+  .step:last-child{border-right:0;padding-right:0}
+}
+
+/* ---------- why (navy) ---------- */
+.why{display:grid;gap:20px}
+.why__item{border-top:1px solid rgba(255,255,255,.18);padding-top:16px}
+.why__item h3{font-size:1.06rem;margin-bottom:7px}
+.why__item p{font-size:14.3px;color:#A9BECF;line-height:1.65}
+.why__num{font-family:var(--font-head);font-size:11px;letter-spacing:.14em;color:var(--green-bright);margin-bottom:6px}
+.stats{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid rgba(255,255,255,.18);border-left:1px solid rgba(255,255,255,.18);margin-top:34px}
+.stats li{border-right:1px solid rgba(255,255,255,.18);border-bottom:1px solid rgba(255,255,255,.18);padding:18px 16px}
+.stats strong{display:block;font-family:var(--font-head);font-size:1.6rem;font-weight:600;color:#fff;letter-spacing:-.02em;line-height:1.1}
+.stats span{display:block;font-size:12px;color:#9DB3C6;margin-top:4px;line-height:1.4}
+@media(min-width:700px){
+  .why{grid-template-columns:1fr 1fr;gap:0 40px}
+  .stats{grid-template-columns:repeat(4,1fr)}
+}
+
+/* ---------- faq ---------- */
+.faq{background:#fff;border:1px solid var(--line)}
+.faq__item + .faq__item{border-top:1px solid var(--line)}
+.faq__q{width:100%;display:flex;align-items:flex-start;justify-content:space-between;gap:18px;text-align:left;background:none;border:0;padding:18px 20px;cursor:pointer;
+  font-family:var(--font-head);font-size:15.2px;font-weight:600;color:var(--ink);line-height:1.42;transition:background .16s}
+.faq__q:hover{background:#FAFCFD}
+.faq__ico{position:relative;width:22px;height:22px;flex:none;margin-top:1px}
+.faq__ico::before,.faq__ico::after{content:"";position:absolute;background:var(--green);transition:transform .24s ease,opacity .24s}
+.faq__ico::before{left:0;top:10px;width:22px;height:2px}
+.faq__ico::after{left:10px;top:0;width:2px;height:22px}
+.faq__q[aria-expanded="true"] .faq__ico::after{transform:rotate(90deg);opacity:0}
+.faq__a{height:0;overflow:hidden;transition:height .26s ease}
+.faq__a > div{padding:0 20px 20px;font-size:14.8px;color:var(--muted);line-height:1.7;max-width:74ch}
+
+/* ---------- contact ---------- */
+.contact{background:var(--paper);border-top:1px solid var(--line)}
+.contact__in{display:grid;gap:28px}
+.contact__info{display:grid;gap:0;border-top:1px solid var(--line);align-content:start}
+.cinfo{display:grid;grid-template-columns:auto 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.cinfo__i{width:38px;height:38px;border:1px solid var(--line-strong);display:grid;place-items:center;color:var(--navy);flex:none;background:#fff}
+.cinfo__i .ico{width:17px;height:17px}
+.cinfo span.k{display:block;font-family:var(--font-head);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.cinfo strong,.cinfo a{display:block;font-family:var(--font-head);font-size:15.5px;font-weight:600;color:var(--ink);margin-top:3px;letter-spacing:-.01em;line-height:1.35}
+.cinfo a:hover{color:var(--green)}
+.cinfo small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.formbox{background:#fff;border:1px solid var(--line);padding:22px 20px 24px}
+.formbox h3{font-size:1.16rem}
+.formbox__sub{font-size:13.5px;color:var(--muted);margin:6px 0 18px;line-height:1.6}
+.field{margin-bottom:13px}
+.field label{display:block;font-family:var(--font-head);font-size:10.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--ink);margin-bottom:6px}
+.field label .req{color:#B4470F}
+.field input,.field select,.field textarea{width:100%;padding:11px 12px;border:1px solid var(--line-strong);background:#fff;font-family:var(--font-body);font-size:15px;color:var(--ink);border-radius:0;transition:border-color .16s,box-shadow .16s}
+.field input::placeholder,.field textarea::placeholder{color:#8FA0AE}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(46,158,107,.14)}
+.field textarea{min-height:86px;resize:vertical}
+.field select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230F2740' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;background-size:16px;padding-right:34px}
+.row2{display:grid;gap:13px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;color:var(--muted);line-height:1.5;margin:4px 0 15px}
+.check input{width:16px;height:16px;margin:2px 0 0;flex:none;accent-color:var(--green)}
+.formbox .btn{width:100%}
+.formnote{margin-top:10px;font-size:11.5px;color:#5E7183;text-align:center;line-height:1.5}
+.formok{display:none;padding:26px 6px 12px;text-align:center}
+.formok.show{display:block;animation:fadeUp .4s ease both}
+.formok__i{width:54px;height:54px;background:var(--green-soft);color:var(--green);display:grid;place-items:center;margin:0 auto 16px}
+.formok__i .ico{width:26px;height:26px;stroke-width:2}
+.formok h4{font-family:var(--font-head);font-size:1.2rem;color:var(--ink);margin-bottom:8px}
+.formok p{font-size:13.5px;color:var(--muted);line-height:1.65;max-width:36ch;margin:0 auto}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(min-width:560px){.row2{grid-template-columns:1fr 1fr}}
+@media(min-width:900px){
+  .contact__in{grid-template-columns:.85fr 1.15fr;gap:44px;align-items:start}
+  .formbox{padding:28px 26px 26px}
+}
+
+/* ---------- footer ---------- */
+.footer{background:var(--navy);color:#9DB3C6;font-size:14px;padding:40px 0 24px}
+.footer__top{display:grid;gap:28px}
+.footer .brand__mark{background:#fff}
+.footer .brand__txt strong{color:#fff}
+.footer .brand__txt span{color:#8FA8BD}
+.footer p{font-size:13.2px;line-height:1.7;margin-top:14px;max-width:36ch}
+.footer h4{font-family:var(--font-head);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#fff;margin:0 0 12px;font-weight:600}
+.footer ul{display:grid;gap:8px;font-size:13.5px}
+.footer a:hover{color:#fff}
+.footer__bottom{margin-top:32px;padding-top:18px;border-top:1px solid rgba(255,255,255,.14);display:grid;gap:8px;font-size:12px;line-height:1.6}
+.footer__demo{color:#8FD3B0}
+@media(min-width:700px){
+  .footer__top{grid-template-columns:1.6fr 1fr 1fr;gap:36px}
+  .footer__bottom{grid-template-columns:1fr auto;align-items:center}
+}
+
+/* ---------- reveal ---------- */
+.js .reveal{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
+.js .reveal.in{opacity:1;transform:none}
+.js .reveal.d1{transition-delay:.06s}
+.js .reveal.d2{transition-delay:.12s}
+.js .reveal.d3{transition-delay:.18s}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}
+  .js .reveal{opacity:1;transform:none}
+}
+
+/* ---------- photos (pro) ---------- */
+.office{margin-top:clamp(40px,5vw,60px);border-top:1px solid var(--line);padding-top:24px}
+.office__head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;margin-bottom:18px}
+.office__head h3{font-size:clamp(1.15rem,2.4vw,1.4rem)}
+.office__head p{font-size:13px;color:var(--muted)}
+.office__grid{display:grid;gap:1px;background:var(--line);border:1px solid var(--line)}
+.shot{margin:0;background:#fff}
+.shot__img{position:relative;aspect-ratio:4/3;overflow:hidden;background:#F5F8FA}
+.shot__img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.shot:hover .shot__img img{transform:scale(1.03)}
+.shot figcaption{padding:14px 16px;font-family:var(--font-head);font-weight:600;font-size:14.5px;color:var(--ink);display:flex;gap:10px;align-items:baseline}
+.shot figcaption span{font-size:12px;color:var(--green);letter-spacing:.06em}
+@media(min-width:760px){.office__grid{grid-template-columns:repeat(3,1fr)}}
+@media (prefers-reduced-motion:reduce){.shot__img img{transition:none}.shot:hover .shot__img img{transform:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4.5h7a3 3 0 0 1 3 3v12a2.5 2.5 0 0 0-2.5-2.5H4z"/><path d="M20 4.5h-3a3 3 0 0 0-3 3v12a2.5 2.5 0 0 1 2.5-2.5H20z"/></symbol>
+  <symbol id="i-balance" viewBox="0 0 24 24"><path d="M12 3.5v17M6 20.5h12M4 8.5h16"/><path d="M7 8.5 4 15h6zM17 8.5 14 15h6z"/></symbol>
+  <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.2 20c0-3.2 2.6-5.6 5.8-5.6s5.8 2.4 5.8 5.6"/><path d="M16.5 5.2a3.2 3.2 0 0 1 0 6M18 14.8c2 .7 3.3 2.5 3.3 5"/></symbol>
+  <symbol id="i-invoice" viewBox="0 0 24 24"><path d="M6 3.5h9l4 4v13H6z"/><path d="M15 3.5v4h4M9 12h6M9 15.5h6M9 8.5h2"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12.5 16V8M17 16v-6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></symbol>
+  <symbol id="i-checkcircle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.2 11 15.2 16 9.4"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4.5 12h14M13 6.5 18.5 12 13 17.5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.5 3.6h2.8l1.7 4.1-2.1 1.6a12.2 12.2 0 0 0 5.8 5.8l1.6-2.1 4.1 1.7v2.8a2.1 2.1 0 0 1-2.3 2.1C10.6 18.6 5.4 13.4 4.4 5.8a2.1 2.1 0 0 1 2.1-2.2Z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="1"/><path d="m4 7 8 5.6L20 7"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s6.6-6 6.6-10.6a6.6 6.6 0 0 0-13.2 0C5.4 15 12 21 12 21Z"/><circle cx="12" cy="10.3" r="2.4"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.4V12l3.2 1.9"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 5.7v5.8c0 4.4 2.9 7.8 7 9.2 4.1-1.4 7-4.8 7-9.2V5.7L12 3Z"/><path d="M9 11.8l2.1 2.1 3.9-4"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.2M12 7.9v.1"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6.5 3.5h7l4 4v13h-11z"/><path d="M13.5 3.5v4h4"/></symbol>
+</svg>
+
+<header class="site-header">
+  <div class="wrap hd">
+    <a class="brand" href="#top" aria-label="RELAX Biuro Rachunkowe">
+      <span class="brand__mark" aria-hidden="true"><span class="brand__init">R</span></span>
+      <span class="brand__txt"><strong>RELAX</strong><span data-i18n="brand.sub">Biuro rachunkowe</span></span>
+    </a>
+    <nav class="nav" aria-label="Menu główne" data-i18n-aria="aria.mainNav">
+      <a href="#uslugi" data-i18n="nav.services">Usługi</a>
+      <a href="#cennik" data-i18n="nav.prices">Cennik</a>
+      <a href="#wspolpraca" data-i18n="nav.process">Współpraca</a>
+      <a href="#dlaczego" data-i18n="nav.why">Dlaczego my</a>
+      <a href="#faq" data-i18n="nav.faq">FAQ</a>
+      <a href="#kontakt" data-i18n="nav.contact">Kontakt</a>
+    </nav>
+    <div class="header-actions">
+      <div class="lang" role="group" aria-label="Język strony" data-i18n-aria="aria.lang">
+        <button type="button" data-lang="pl" aria-pressed="true" lang="pl">PL</button>
+        <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+      </div>
+      <a class="btn btn--green btn--sm hd__cta" href="#kontakt"><span data-i18n="nav.cta">Umów rozmowę</span></a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Otwórz menu" data-i18n-aria="aria.openMenu"><i aria-hidden="true"></i></button>
+    </div>
+  </div>
+
+  <div class="mobile-nav" id="mobileNav">
+    <ul>
+      <li><a href="#uslugi"><span data-i18n="nav.services">Usługi</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a href="#cennik"><span data-i18n="nav.prices">Cennik</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a href="#wspolpraca"><span data-i18n="nav.process">Współpraca</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a href="#dlaczego"><span data-i18n="nav.why">Dlaczego my</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a href="#faq"><span data-i18n="nav.faq">FAQ</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a href="#kontakt"><span data-i18n="nav.contact">Kontakt</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+    </ul>
+    <div class="mobile-nav__foot">
+      <a class="btn btn--green btn--block" href="#kontakt"><span data-i18n="nav.cta">Umów rozmowę</span></a>
+      <p>+48 000 000 000 · kontakt@przyklad.pl</p>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero__in">
+      <div>
+        <p class="hero__label" data-i18n="hero.label">Biuro rachunkowe w Mieście, od 15 lat</p>
+        <h1 id="heroTitle" data-i18n="hero.h1">Księgowość prowadzona spokojnie, terminowo i bez niespodzianek.</h1>
+        <p class="hero__lead" data-i18n="hero.lead">Obsługujemy jednoosobowe działalności, spółki i firmy, które zatrudniają. Prowadzimy KPiR i pełne księgi, rozliczamy kadry, wysyłamy faktury do KSeF. Jedna księgowa, jeden numer telefonu, jasne stawki.</p>
+
+        <div class="hero__cta">
+          <a class="btn btn--green" href="#kontakt"><span data-i18n="hero.cta1">Umów bezpłatną rozmowę</span><svg class="ico" style="width:17px;height:17px" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn--ghost" href="#cennik"><span data-i18n="hero.cta2">Zobacz cennik</span></a>
+        </div>
+        <p class="hero__note"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg><span data-i18n="hero.note">Pierwsza rozmowa trwa 20 minut i do niczego nie zobowiązuje.</span></p>
+
+        <ul class="trust">
+          <li><strong data-i18n="trust.v1">15 lat</strong><span data-i18n="trust.l1">nieprzerwanej praktyki w księgowości</span></li>
+          <li><strong data-i18n="trust.v2">120+</strong><span data-i18n="trust.l2">firm pod stałą opieką</span></li>
+          <li><strong data-i18n="trust.v3">1 000 000 zł</strong><span data-i18n="trust.l3">polisa OC biura</span></li>
+          <li><strong data-i18n="trust.v4">1 dzień</strong><span data-i18n="trust.l4">czas odpowiedzi na pytania</span></li>
+        </ul>
+      </div>
+
+      <div class="hero__art">
+        <svg viewBox="0 0 480 420" role="img" aria-labelledby="heroArtTitle">
+          <title id="heroArtTitle" data-i18n="aria.heroArt">Ilustracja: raport miesięczny z wykresem i listą rozliczeń</title>
+          <rect x="10" y="10" width="460" height="400" fill="#F5F8FA" stroke="#DCE5EC"/>
+          <g stroke="#DCE5EC"><path d="M10 80h460M10 150h460M10 220h460M10 290h460M10 360h460"/><path d="M100 10v400M190 10v400M280 10v400M370 10v400"/></g>
+
+          <!-- report sheet -->
+          <rect x="52" y="52" width="250" height="316" fill="#FFFFFF" stroke="#C3D1DC"/>
+          <rect x="52" y="52" width="250" height="34" fill="#0F2740"/>
+          <text x="68" y="74" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="600" fill="#FFFFFF" data-i18n="art.report">RAPORT / 12.2026</text>
+          <g fill="#E6EDF3">
+            <rect x="68" y="104" width="120" height="7" rx="0"/>
+            <rect x="68" y="124" width="180" height="7"/>
+            <rect x="68" y="144" width="150" height="7"/>
+            <rect x="68" y="164" width="196" height="7"/>
+            <rect x="68" y="184" width="110" height="7"/>
+          </g>
+          <g stroke="#C3D1DC" stroke-width="1"><path d="M68 204h218M68 230h218M68 256h218"/></g>
+          <g font-family="Source Sans 3, sans-serif" font-size="10" fill="#5D7284">
+            <text x="68" y="222">VAT</text><text x="68" y="248">PIT</text><text x="68" y="274">ZUS</text>
+          </g>
+          <g>
+            <rect x="196" y="214" width="26" height="10" fill="#E9F4EE"/>
+            <rect x="196" y="240" width="26" height="10" fill="#E9F4EE"/>
+            <rect x="196" y="266" width="26" height="10" fill="#E9F4EE"/>
+            <path d="M201 219l3 3 5-6M201 245l3 3 5-6M201 271l3 3 5-6" stroke="#1E7A52" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+          </g>
+          <g>
+            <rect x="244" y="212" width="42" height="14" fill="#F5F8FA"/>
+            <rect x="244" y="238" width="42" height="14" fill="#F5F8FA"/>
+            <rect x="244" y="264" width="42" height="14" fill="#F5F8FA"/>
+            <text x="250" y="223" font-family="Space Grotesk, sans-serif" font-size="9" fill="#0F2740">4 120</text>
+            <text x="250" y="249" font-family="Space Grotesk, sans-serif" font-size="9" fill="#0F2740">1 890</text>
+            <text x="250" y="275" font-family="Space Grotesk, sans-serif" font-size="9" fill="#0F2740">1 245</text>
+          </g>
+          <rect x="68" y="300" width="218" height="1"/>
+          <g>
+            <rect x="68" y="314" width="218" height="34" fill="#0F2740"/>
+            <text x="80" y="336" font-family="Space Grotesk, sans-serif" font-size="10" fill="#8FD3B0" data-i18n="art.due">DO ZAPŁATY</text>
+            <text x="212" y="336" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="600" fill="#FFFFFF">3 065 zł</text>
+          </g>
+
+          <!-- chart card -->
+          <g>
+            <rect x="308" y="176" width="142" height="192" fill="#0F2740"/>
+            <text x="322" y="200" font-family="Space Grotesk, sans-serif" font-size="9" letter-spacing="1.4" fill="#8FA8BD" data-i18n="art.income">PRZYCHODY</text>
+            <text x="322" y="222" font-family="Space Grotesk, sans-serif" font-size="17" font-weight="600" fill="#FFFFFF">+18,4%</text>
+            <g fill="#2E9E6B">
+              <rect x="322" y="300" width="16" height="44"/>
+              <rect x="347" y="284" width="16" height="60"/>
+              <rect x="372" y="300" width="16" height="44"/>
+              <rect x="397" y="252" width="16" height="92" fill="#54C08C"/>
+              <rect x="422" y="272" width="16" height="72"/>
+            </g>
+            <path d="M308 344h142" stroke="#3B5A75" stroke-width="1"/>
+          </g>
+
+          <!-- floating badge -->
+          <g>
+            <rect x="296" y="86" width="154" height="66" fill="#FFFFFF" stroke="#C3D1DC"/>
+            <rect x="310" y="102" width="34" height="34" fill="#E9F4EE"/>
+            <path d="M319 119l4 4 8-9" stroke="#1E7A52" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="352" y="114" font-family="Space Grotesk, sans-serif" font-size="10" fill="#0F2740" data-i18n="art.filings">ROZLICZENIA</text>
+            <text x="352" y="130" font-family="Space Grotesk, sans-serif" font-size="10" font-weight="600" fill="#1E7A52" data-i18n="art.filed">wysłane</text>
+            <text x="310" y="146" font-family="Source Sans 3, sans-serif" font-size="8.5" fill="#5D7284" data-i18n="art.deadline">do 10. dnia miesiąca</text>
+          </g>
+        </svg>
+        <div class="hero__badge">
+          <svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg>
+          <div><strong data-i18n="hero.badgeT">Ubezpieczenie OC</strong><span data-i18n="hero.badgeS">polisa na 1 000 000 zł</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="sec" id="uslugi" aria-labelledby="svcTitle">
+    <div class="wrap">
+      <div class="sec__head sec__head--split reveal">
+        <div>
+          <span class="sec__num" data-i18n="svc.num">01 / Usługi</span>
+          <h2 id="svcTitle" data-i18n="svc.h2">Pięć rzeczy, które bierzemy na siebie</h2>
+        </div>
+        <div class="sec__head-r">
+          <p style="color:var(--muted);font-size:15.5px" data-i18n="svc.lead">Zakres dobieramy do tego, jak naprawdę działa Twoja firma, a nie do gotowego pakietu z cennika. Jeśli czegoś nie prowadzimy, mówimy to od razu.</p>
+        </div>
+      </div>
+
+      <div class="cards">
+        <article class="card reveal">
+          <div class="card__top">
+            <span class="card__ico"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg></span>
+            <span class="card__k">KPiR</span>
+          </div>
+          <h3 data-i18n="svc1.t">Książka przychodów i rozchodów</h3>
+          <p data-i18n="svc1.d">Dla jednoosobowych działalności i spółek cywilnych. Wpisy co miesiąc, przypomnienia o terminach i zestawienie kosztów, zanim podejmiesz decyzję.</p>
+        </article>
+
+        <article class="card reveal d1">
+          <div class="card__top">
+            <span class="card__ico"><svg class="ico" aria-hidden="true"><use href="#i-balance"/></svg></span>
+            <span class="card__k" data-i18n="svc2.k">Pełna księgowość</span>
+          </div>
+          <h3 data-i18n="svc2.t">Księgi handlowe dla spółek</h3>
+          <p data-i18n="svc2.d">Bilans, rachunek wyników, sprawozdanie roczne do KRS, deklaracje CIT i VAT. Współpracujemy z Twoim doradcą podatkowym albo prowadzimy sprawę od początku.</p>
+        </article>
+
+        <article class="card reveal d2">
+          <div class="card__top">
+            <span class="card__ico"><svg class="ico" aria-hidden="true"><use href="#i-people"/></svg></span>
+            <span class="card__k" data-i18n="svc3.k">Kadry i płace</span>
+          </div>
+          <h3 data-i18n="svc3.t">Pracownicy bez papierologii</h3>
+          <p data-i18n="svc3.d">Umowy, listy płac, ZUS, urlopy i zwolnienia. PIT-y wysyłamy pracownikom sami i odpowiadamy na ich pytania, żeby nie trafiały do Ciebie.</p>
+        </article>
+
+        <article class="card reveal">
+          <div class="card__top">
+            <span class="card__ico"><svg class="ico" aria-hidden="true"><use href="#i-invoice"/></svg></span>
+            <span class="card__k">KSeF</span>
+          </div>
+          <h3 data-i18n="svc4.t">E-faktury i KSeF</h3>
+          <p data-i18n="svc4.d">Podłączymy firmę do Krajowego Systemu e-Faktur, ustawimy wysyłkę i odbiór, przeszkolimy zespół. Sprawdzimy, czy faktury zbierają się poprawnie i nic nie ginie.</p>
+        </article>
+
+        <article class="card card--wide reveal d1">
+          <div class="card__top">
+            <span class="card__ico"><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg></span>
+            <span class="card__k" data-i18n="svc5.k">Doradztwo</span>
+          </div>
+          <h3 data-i18n="svc5.t">Rozmowa zamiast szukania w internecie</h3>
+          <p data-i18n="svc5.d">Forma działalności, zmiana zasad rozliczeń, przygotowanie do kontroli. Siadasz z księgową, która zna Twoją firmę, i wychodzisz z konkretną decyzją. Doradztwo jest w każdym pakiecie, różni się tylko liczbą godzin.</p>
+        </article>
+      </div>
+
+      <div class="office reveal">
+        <div class="office__head">
+          <h3 data-i18n="office.h">Tak u nas wygląda zwykły dzień</h3>
+          <p data-i18n="office.note">Zdjęcia poglądowe na stronie demo</p>
+        </div>
+        <div class="office__grid">
+          <figure class="shot"><div class="shot__img"><img src="img/biuro.webp" width="1200" height="900" loading="lazy" alt="Jasne biuro rachunkowe z biurkami i segregatorami"></div><figcaption><span>01</span><b data-i18n="office.c1">Biuro w centrum Miasta</b></figcaption></figure>
+          <figure class="shot"><div class="shot__img"><img src="img/biurko.webp" width="1200" height="900" loading="lazy" alt="Biurko z laptopem, kalkulatorem i fakturami"></div><figcaption><span>02</span><b data-i18n="office.c2">Dokumenty zawsze w porządku</b></figcaption></figure>
+          <figure class="shot"><div class="shot__img"><img src="img/spotkanie.webp" width="1200" height="900" loading="lazy" alt="Spotkanie z klientem nad dokumentami i wykresem"></div><figcaption><span>03</span><b data-i18n="office.c3">Rozmowa przy jednym stole</b></figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="sec sec--paper" id="cennik" aria-labelledby="priceTitle">
+    <div class="wrap">
+      <div class="sec__head reveal">
+        <span class="sec__num" data-i18n="price.num">02 / Cennik</span>
+        <h2 id="priceTitle" data-i18n="price.h2">Trzy pakiety, stała stawka miesięczna</h2>
+        <p data-i18n="price.lead">Cena zależy głównie od liczby dokumentów i tego, czy zatrudniasz. Poniżej typowe zakresy. Kwotę potwierdzamy po przejrzeniu dokumentów, przed podpisaniem umowy.</p>
+      </div>
+
+      <div class="pricing">
+        <div class="plan reveal">
+          <h3 data-i18n="plan1.name">Start</h3>
+          <p class="plan__for" data-i18n="plan1.for">Jednoosobowa działalność na KPiR, bez pracowników</p>
+          <div class="plan__price"><strong>199</strong><span data-i18n="price.perMonth">zł / miesiąc</span></div>
+          <p class="plan__vat" data-i18n="price.vat">netto, do 20 dokumentów</p>
+          <ul>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="plan1.f1">KPiR do 20 dokumentów miesięcznie</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="plan1.f2">Deklaracje VAT i PIT</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="plan1.f3">Wysyłka JPK</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="plan1.f4">Przypomnienia o terminach</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="plan1.f5">Kontakt mailowy</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="plan1.f6">Jedna rozmowa telefoniczna w miesiącu</span></li>
+          </ul>
+          <a class="btn btn--ghost" href="#kontakt"><span data-i18n="plan.cta">Wybierz pakiet</span></a>
+        </div>
+
+        <div class="plan plan--featured reveal d1">
+          <span class="plan__tag" data-i18n="plan2.tag">Najczęściej wybierany</span>
+          <h3 data-i18n="plan2.name">Firma</h3>
+          <p class="plan__for" data-i18n="plan2.for">Działalność z pracownikami, rosnąca liczba faktur</p>
+          <div class="plan__price"><strong>449</strong><span data-i18n="price.perMonth">zł / miesiąc</span></div>
+          <p class="plan__vat" data-i18n="plan2.vat">netto, do 60 dokumentów i 3 pracowników</p>
+          <ul>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="plan2.f1">KPiR do 60 dokumentów miesięcznie</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="plan2.f2">Deklaracje VAT, PIT i ZUS właściciela</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="plan2.f3">Płace do 3 pracowników</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="plan2.f4">KSeF i e-faktury</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="plan2.f5">Kontakt telefoniczny i mailowy</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="plan2.f6">Przegląd finansów raz na kwartał</span></li>
+          </ul>
+          <a class="btn btn--green" href="#kontakt"><span data-i18n="plan.cta">Wybierz pakiet</span></a>
+        </div>
+
+        <div class="plan reveal d2">
+          <h3 data-i18n="plan3.name">Spółka</h3>
+          <p class="plan__for" data-i18n="plan3.for">Spółka z o.o. z pełną księgowością i kadrami</p>
+          <div class="plan__price"><strong>749</strong><span data-i18n="price.perMonth">zł / miesiąc</span></div>
+          <p class="plan__vat" data-i18n="plan3.vat">netto, do 100 dokumentów i 5 pracowników</p>
+          <ul>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="plan3.f1">Pełna księgowość do 100 dokumentów</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="plan3.f2">CIT i VAT</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="plan3.f3">Sprawozdanie roczne do KRS</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="plan3.f4">Kadry i płace do 5 osób</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="plan3.f5">Spotkanie raz w miesiącu</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="plan3.f6">Wsparcie przy kontroli</span></li>
+          </ul>
+          <a class="btn btn--ghost" href="#kontakt"><span data-i18n="plan.cta">Wybierz pakiet</span></a>
+        </div>
+      </div>
+
+      <p class="pricing__note reveal">
+        <svg class="ico" aria-hidden="true"><use href="#i-info"/></svg>
+        <span data-i18n-html="price.note"><strong>Ceny są netto.</strong> Dojazd do klienta w granicach Miasta jest w cenie. Każdą dodatkową pracę, na przykład roczne rozliczenie czy korektę po poprzednim biurze, wyceniamy przed wykonaniem. Umowę można wypowiedzieć z miesięcznym okresem.</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="sec" id="wspolpraca" aria-labelledby="procTitle">
+    <div class="wrap">
+      <div class="sec__head reveal">
+        <span class="sec__num" data-i18n="proc.num">03 / Współpraca</span>
+        <h2 id="procTitle" data-i18n="proc.h2">Od pierwszej rozmowy do pierwszego rozliczenia</h2>
+        <p data-i18n="proc.lead">Przejście z innego biura zajmuje zwykle dwa tygodnie. Dokumenty odbiera nasz pracownik, więc nie musisz nic wozić ani niczego przepisywać.</p>
+      </div>
+
+      <div class="steps">
+        <article class="step reveal">
+          <span class="step__n">01</span>
+          <div>
+            <h3 data-i18n="proc.s1t">Rozmowa</h3>
+            <p data-i18n="proc.s1d">Dwadzieścia minut przez telefon albo u nas w biurze. Pytamy o formę działalności, liczbę dokumentów i to, co dziś sprawia najwięcej kłopotu.</p>
+          </div>
+        </article>
+        <article class="step reveal d1">
+          <span class="step__n">02</span>
+          <div>
+            <h3 data-i18n="proc.s2t">Oferta</h3>
+            <p data-i18n="proc.s2d">W ciągu dwóch dni roboczych dostajesz wycenę: stałą stawkę miesięczną i dokładny zakres, który jest w niej zawarty.</p>
+          </div>
+        </article>
+        <article class="step reveal d2">
+          <span class="step__n">03</span>
+          <div>
+            <h3 data-i18n="proc.s3t">Przeniesienie</h3>
+            <p data-i18n="proc.s3d">Odbieramy dokumenty od poprzedniego biura, sprawdzamy zaległości i ustalamy, jak papiery będą do nas trafiać.</p>
+          </div>
+        </article>
+        <article class="step reveal d3">
+          <span class="step__n">04</span>
+          <div>
+            <h3 data-i18n="proc.s4t">Stała opieka</h3>
+            <p data-i18n="proc.s4d">Masz jedną księgową i jej numer telefonu. Rozliczenia wysyłamy do 10. dnia miesiąca, a finanse podsumowujemy raz na kwartał.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section class="sec sec--navy" id="dlaczego" aria-labelledby="whyTitle">
+    <div class="wrap">
+      <div class="sec__head reveal">
+        <span class="sec__num" data-i18n="why.num">04 / Dlaczego my</span>
+        <h2 id="whyTitle" data-i18n="why.h2">Cztery rzeczy, których nie robimy</h2>
+        <p data-i18n="why.lead">Nie przekazujemy Twoich dokumentów z rąk do rąk, nie dzwonimy w ostatni dzień terminu i nie zmieniamy stawki w środku roku. Poniżej wyjaśnienie, co to znaczy w praktyce.</p>
+      </div>
+
+      <div class="why">
+        <div class="why__item reveal">
+          <p class="why__num">01</p>
+          <h3 data-i18n="why.i1t">Jedna osoba prowadzi Twoją firmę</h3>
+          <p data-i18n="why.i1d">Księgowa, która zaczyna rozliczenia, prowadzi je dalej. Jeśli jest na urlopie, zastępuje ją konkretna druga osoba, a nie przypadkowa kolejka.</p>
+        </div>
+        <div class="why__item reveal d1">
+          <p class="why__num">02</p>
+          <h3 data-i18n="why.i2t">Terminy pilnowane z zapasem</h3>
+          <p data-i18n="why.i2d">Rozliczenia idą do urzędu kilka dni przed terminem. Jeśli dokument dotrze później, składamy korektę i wyjaśniamy sprawę w urzędzie za Ciebie.</p>
+        </div>
+        <div class="why__item reveal d2">
+          <p class="why__num">03</p>
+          <h3 data-i18n="why.i3t">Bez ukrytych opłat</h3>
+          <p data-i18n="why.i3d">Stawka z oferty nie zmienia się, dopóki nie zmieni się zakres. Każdą dodatkową pracę wyceniamy wcześniej i wysyłamy mailem do akceptacji.</p>
+        </div>
+        <div class="why__item reveal d3">
+          <p class="why__num">04</p>
+          <h3 data-i18n="why.i4t">Dokumenty w chmurze i w segregatorze</h3>
+          <p data-i18n="why.i4d">Możesz przywozić papiery albo wrzucać skany do udostępnionego folderu. Starsze dokumenty przechowujemy u siebie przez pięć lat.</p>
+        </div>
+      </div>
+
+      <ul class="stats">
+        <li><strong>120+</strong><span data-i18n="stats.l1">firm pod opieką</span></li>
+        <li><strong>15</strong><span data-i18n="stats.l2">lat na rynku</span></li>
+        <li><strong>4</strong><span data-i18n="stats.l3">księgowe w zespole</span></li>
+        <li><strong>10.</strong><span data-i18n="stats.l4">dzień miesiąca to nasz termin</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec sec--paper" id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="sec__head reveal">
+        <span class="sec__num" data-i18n="faq.num">05 / Pytania</span>
+        <h2 id="faqTitle" data-i18n="faq.h2">Najczęstsze pytania nowych klientów</h2>
+        <p data-i18n="faq.lead">Zebraliśmy pytania, które słyszymy w pierwszej rozmowie. Jeśli Twojego tu nie ma, napisz albo zadzwoń, odpowiemy bez omijania tematu.</p>
+      </div>
+
+      <div class="faq reveal">
+        <div class="faq__item">
+          <button class="faq__q" type="button" aria-expanded="false" aria-controls="fa1" id="fq1">
+            <span data-i18n="faq1.q">Czy muszę przyjeżdżać do biura?</span><span class="faq__ico" aria-hidden="true"></span>
+          </button>
+          <div class="faq__a" id="fa1" role="region" aria-labelledby="fq1"><div data-i18n="faq1.a">Nie. Dokumenty możesz przywieźć, wysłać pocztą albo wrzucić do naszego folderu w chmurze. Większość klientów widzi nas raz w roku, przy podsumowaniu i kawie.</div></div>
+        </div>
+        <div class="faq__item">
+          <button class="faq__q" type="button" aria-expanded="false" aria-controls="fa2" id="fq2">
+            <span data-i18n="faq2.q">Przejmujecie księgowość od innego biura?</span><span class="faq__ico" aria-hidden="true"></span>
+          </button>
+          <div class="faq__a" id="fa2" role="region" aria-labelledby="fq2"><div data-i18n="faq2.a">Tak, robimy to regularnie. Piszemy wypowiedzenie razem z Tobą, odbieramy dokumenty i sprawdzamy, czy poprzednie rozliczenia nie mają braków. Jeśli mają, mówimy o tym od razu, a nie po pół roku.</div></div>
+        </div>
+        <div class="faq__item">
+          <button class="faq__q" type="button" aria-expanded="false" aria-controls="fa3" id="fq3">
+            <span data-i18n="faq3.q">Co się stanie, jeśli spóźnię się z dokumentami?</span><span class="faq__ico" aria-hidden="true"></span>
+          </button>
+          <div class="faq__a" id="fa3" role="region" aria-labelledby="fq3"><div data-i18n="faq3.a">Dzwonimy i przypominamy, zanim minie termin. Jeśli papier dotrze po czasie, składamy korektę i wyjaśniamy sprawę w urzędzie. Nie zostawiamy Cię z tym samemu.</div></div>
+        </div>
+        <div class="faq__item">
+          <button class="faq__q" type="button" aria-expanded="false" aria-controls="fa4" id="fq4">
+            <span data-i18n="faq4.q">Czy pomagacie przy kontroli skarbowej?</span><span class="faq__ico" aria-hidden="true"></span>
+          </button>
+          <div class="faq__a" id="fa4" role="region" aria-labelledby="fq4"><div data-i18n="faq4.a">Tak, w pakietach Firma i Spółka. Przygotowujemy dokumenty, jesteśmy obecni na miejscu i odpowiadamy na pytania inspektora razem z Tobą. Kontrola rzadko kończy się tak, jak się ją zaczyna w wyobraźni.</div></div>
+        </div>
+        <div class="faq__item">
+          <button class="faq__q" type="button" aria-expanded="false" aria-controls="fa5" id="fq5">
+            <span data-i18n="faq5.q">Jak wystawiacie faktury za obsługę?</span><span class="faq__ico" aria-hidden="true"></span>
+          </button>
+          <div class="faq__a" id="fa5" role="region" aria-labelledby="fq5"><div data-i18n="faq5.a">Co miesiąc, przelewem na konto biura albo z konta firmowego. Na życzenie wystawiamy fakturę z góry za cały kwartał. Kwota jest stała, niezależnie od tego, ile maili wymienimy.</div></div>
+        </div>
+        <div class="faq__item">
+          <button class="faq__q" type="button" aria-expanded="false" aria-controls="fa6" id="fq6">
+            <span data-i18n="faq6.q">Obsługujecie spółki od dnia założenia?</span><span class="faq__ico" aria-hidden="true"></span>
+          </button>
+          <div class="faq__a" id="fa6" role="region" aria-labelledby="fq6"><div data-i18n="faq6.a">Tak. Pomagamy wybrać formę działalności, przygotować pierwsze uchwały i zgłosić spółkę do KRS, a potem prowadzimy księgi od pierwszego dokumentu. Nowa spółka nie musi nic robić dwa razy.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="sec contact" id="kontakt" aria-labelledby="contactTitle">
+    <div class="wrap">
+      <div class="sec__head reveal">
+        <span class="sec__num" data-i18n="contact.num">06 / Kontakt</span>
+        <h2 id="contactTitle" data-i18n="contact.h2">Zacznijmy od rozmowy, nie od umowy</h2>
+        <p data-i18n="contact.lead">Zostaw namiary, zadzwonimy w ciągu jednego dnia roboczego. Możesz też przyjść do biura w godzinach przyjęć, bez zapowiedzi.</p>
+      </div>
+
+      <div class="contact__in">
+        <div class="contact__info reveal">
+          <div class="cinfo">
+            <span class="cinfo__i"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg></span>
+            <div><span class="k" data-i18n="contact.phoneK">Telefon</span><a href="tel:+48000000000">+48 000 000 000</a><small data-i18n="contact.phoneS">Poniedziałek - piątek, 8:00 - 16:00</small></div>
+          </div>
+          <div class="cinfo">
+            <span class="cinfo__i"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg></span>
+            <div><span class="k" data-i18n="contact.mailK">E-mail</span><a href="mailto:kontakt@przyklad.pl">kontakt@przyklad.pl</a><small data-i18n="contact.mailS">Odpowiadamy w ciągu jednego dnia roboczego</small></div>
+          </div>
+          <div class="cinfo">
+            <span class="cinfo__i"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg></span>
+            <div><span class="k" data-i18n="contact.addrK">Biuro</span><strong data-i18n="contact.addr">ul. Przykładowa 1, 00-000 Miasto</strong><small data-i18n="contact.addrS">drugie piętro, winda, parking od podwórza</small></div>
+          </div>
+          <div class="cinfo">
+            <span class="cinfo__i"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg></span>
+            <div><span class="k" data-i18n="contact.hoursK">Godziny przyjęć</span><strong data-i18n="contact.hours">Poniedziałek - piątek, 8:00 - 16:00</strong><small data-i18n="contact.hoursS">W inne dni po ustaleniu telefonicznym</small></div>
+          </div>
+        </div>
+
+        <div class="formbox reveal d1">
+          <div id="formWrap">
+            <h3 data-i18n="form.title">Napisz kilka słów o firmie</h3>
+            <p class="formbox__sub" data-i18n="form.sub">Oddzwonimy i ustalimy termin rozmowy. Pola z gwiazdką są wymagane.</p>
+            <form id="contactForm" novalidate>
+              <div class="row2">
+                <div class="field">
+                  <label for="c-name"><span data-i18n="form.name">Imię i nazwisko</span> <span class="req" aria-hidden="true">*</span></label>
+                  <input id="c-name" name="name" type="text" autocomplete="name" required data-i18n-ph="form.namePh" placeholder="Np. Kasia Nowak">
+                </div>
+                <div class="field">
+                  <label for="c-company" data-i18n="form.company">Nazwa firmy</label>
+                  <input id="c-company" name="company" type="text" autocomplete="organization" data-i18n-ph="form.companyPh" placeholder="Np. Nowak Studio">
+                </div>
+              </div>
+              <div class="row2">
+                <div class="field">
+                  <label for="c-mail"><span data-i18n="form.mail">E-mail</span> <span class="req" aria-hidden="true">*</span></label>
+                  <input id="c-mail" name="email" type="email" autocomplete="email" required data-i18n-ph="form.mailPh" placeholder="imie@firma.pl">
+                </div>
+                <div class="field">
+                  <label for="c-phone"><span data-i18n="form.phone">Telefon</span> <span class="req" aria-hidden="true">*</span></label>
+                  <input id="c-phone" name="phone" type="tel" autocomplete="tel" required data-i18n-ph="form.phonePh" placeholder="600 000 000">
+                </div>
+              </div>
+              <div class="row2">
+                <div class="field">
+                  <label for="c-type"><span data-i18n="form.type">Rodzaj działalności</span> <span class="req" aria-hidden="true">*</span></label>
+                  <select id="c-type" name="type" required>
+                    <option value="" disabled selected data-i18n="form.type0">Wybierz z listy</option>
+                    <option data-i18n="form.type1">Jednoosobowa działalność</option>
+                    <option data-i18n="form.type2">Spółka cywilna</option>
+                    <option data-i18n="form.type3">Spółka z o.o.</option>
+                    <option data-i18n="form.type4">Fundacja lub stowarzyszenie</option>
+                    <option data-i18n="form.type5">Dopiero zaczynam</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="c-docs" data-i18n="form.docs">Dokumenty miesięcznie</label>
+                  <select id="c-docs" name="docs">
+                    <option data-i18n="form.docs1">do 20</option>
+                    <option data-i18n="form.docs2" selected>21 - 60</option>
+                    <option data-i18n="form.docs3">61 - 100</option>
+                    <option data-i18n="form.docs4">powyżej 100</option>
+                    <option data-i18n="form.docs5">jeszcze nie wiem</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="c-msg" data-i18n="form.msg">Wiadomość</label>
+                <textarea id="c-msg" name="message" rows="3" data-i18n-ph="form.msgPh" placeholder="Np. prowadzę jednoosobową działalność, mam trzech pracowników i szukam biura od stycznia"></textarea>
+              </div>
+              <label class="check" for="c-consent">
+                <input id="c-consent" name="consent" type="checkbox" required>
+                <span data-i18n="form.consent">Zgadzam się na kontakt w sprawie tego zapytania. Formularz jest demonstracyjny, dane nigdzie nie trafiają.</span>
+              </label>
+              <button class="btn btn--green" type="submit"><span data-i18n="form.submit">Wyślij zapytanie</span><svg class="ico" style="width:16px;height:16px" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+              <p class="formnote" data-i18n="form.note">Formularz demonstracyjny. Nic nie wysyłamy i nic nie zapisujemy.</p>
+            </form>
+          </div>
+          <div class="formok" id="formOk" role="status">
+            <span class="formok__i"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>
+            <h4 data-i18n="form.okTitle">Dziękujemy! (demo)</h4>
+            <p data-i18n="form.okText">To strona demonstracyjna, więc wiadomość nigdzie nie poszła. W prawdziwym biurze odezwalibyśmy się w ciągu jednego dnia roboczego.</p>
+            <button class="btn btn--ghost btn--sm" type="button" id="formReset" style="margin-top:18px"><span data-i18n="form.okBack">Wypełnij jeszcze raz</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <div>
+        <a class="brand" href="#top" aria-label="RELAX Biuro Rachunkowe">
+          <span class="brand__mark" aria-hidden="true"><span class="brand__init">R</span></span>
+          <span class="brand__txt"><strong>RELAX</strong><span data-i18n="brand.sub">Biuro rachunkowe</span></span>
+        </a>
+        <p data-i18n="footer.about">Biuro rachunkowe w Mieście. KPiR, pełna księgowość, kadry i płace, KSeF oraz doradztwo dla firm, które chcą spokojnie pracować.</p>
+      </div>
+      <div>
+        <h4 data-i18n="footer.navTitle">Strona</h4>
+        <ul>
+          <li><a href="#uslugi" data-i18n="nav.services">Usługi</a></li>
+          <li><a href="#cennik" data-i18n="nav.prices">Cennik</a></li>
+          <li><a href="#wspolpraca" data-i18n="nav.process">Współpraca</a></li>
+          <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="footer.contactTitle">Kontakt</h4>
+        <ul>
+          <li><a href="tel:+48000000000">+48 000 000 000</a></li>
+          <li><a href="mailto:kontakt@przyklad.pl">kontakt@przyklad.pl</a></li>
+          <li data-i18n="contact.addr">ul. Przykładowa 1, 00-000 Miasto</li>
+          <li data-i18n="contact.hours">Poniedziałek - piątek, 8:00 - 16:00</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p class="footer__demo" data-i18n="footer.demo">Strona demonstracyjna – projekt portfolio RELAX</p>
+      <p data-i18n="footer.rights">Wszystkie dane kontaktowe są fikcyjne. © 2026 RELAX Biuro Rachunkowe</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var EN = {
+    "meta.title": "RELAX Accounting | Bookkeeping, payroll and e-invoicing, Miasto",
+    "meta.desc": "Accounting office in Miasto. Simple bookkeeping, full accounts, payroll, KSeF e-invoicing and advice. Fixed monthly fees, one accountant, a reply within one working day.",
+    "aria.mainNav": "Main menu",
+    "aria.lang": "Site language",
+    "aria.openMenu": "Open menu",
+    "aria.heroArt": "Illustration: a monthly report with a chart and a list of filings",
+    "art.report": "REPORT / 12.2026",
+    "art.due": "AMOUNT DUE",
+    "art.income": "REVENUE",
+    "art.filings": "FILINGS",
+    "art.filed": "filed",
+    "art.deadline": "by the 10th of the month",
+
+    "brand.sub": "Accounting office",
+    "nav.services": "Services",
+    "nav.prices": "Pricing",
+    "nav.process": "How we start",
+    "nav.why": "Why us",
+    "nav.faq": "FAQ",
+    "nav.contact": "Contact",
+    "nav.cta": "Book a call",
+
+    "hero.label": "Accounting office in Miasto, 15 years in business",
+    "hero.h1": "Bookkeeping that runs quietly, on time and without surprises.",
+    "hero.lead": "We look after sole traders, companies and businesses with staff. We keep simple books and full accounts, run payroll and send invoices through KSeF. One accountant, one phone number, clear fees.",
+    "hero.cta1": "Book a free call",
+    "hero.cta2": "See the pricing",
+    "hero.note": "The first call takes 20 minutes and commits you to nothing.",
+    "hero.badgeT": "Professional indemnity",
+    "hero.badgeS": "cover of 1 000 000 zł",
+
+    "trust.v1": "15 years", "trust.l1": "of uninterrupted accounting practice",
+    "trust.v2": "120+", "trust.l2": "companies under ongoing care",
+    "trust.v3": "1 000 000 zł", "trust.l3": "professional indemnity cover",
+    "trust.v4": "1 day", "trust.l4": "to answer your questions",
+
+    "svc.num": "01 / Services",
+    "svc.h2": "Five things we take off your desk",
+    "svc.lead": "We shape the scope around how your business actually works, not around an off-the-shelf package. If we do not handle something, we say so straight away.",
+    "office.h": "An ordinary day at our office",
+    "office.note": "Illustrative photos on a demo site",
+    "office.c1": "An office in the centre of Miasto",
+    "office.c2": "Paperwork always in order",
+    "office.c3": "Talking it through at one table",
+    "svc1.t": "Simple bookkeeping",
+    "svc1.d": "For sole traders and partnerships. Entries every month, reminders about deadlines and a cost summary before you make a decision.",
+    "svc2.k": "Full accounts",
+    "svc2.t": "Full books for companies",
+    "svc2.d": "Balance sheet, profit and loss, annual report to the register, CIT and VAT returns. We work with your tax adviser or handle it from the start.",
+    "svc3.k": "Payroll",
+    "svc3.t": "Staff without the paperwork",
+    "svc3.d": "Contracts, payslips, social security, holidays and sick leave. We send PIT forms to your staff ourselves and answer their questions so they do not land on you.",
+    "svc4.t": "E-invoicing and KSeF",
+    "svc4.d": "We connect your company to the national e-invoicing system, set up sending and receiving, and train the team. We check that invoices arrive properly and nothing goes missing.",
+    "svc5.k": "Advice",
+    "svc5.t": "A conversation instead of a forum thread",
+    "svc5.d": "Choosing a legal form, changing how you are taxed, preparing for an inspection. You sit down with the accountant who knows your business and leave with a decision. Advice is part of every package, only the hours differ.",
+
+    "price.num": "02 / Pricing",
+    "price.h2": "Three packages, one fixed monthly fee",
+    "price.lead": "The price depends mainly on how many documents you have and whether you employ people. Below are typical ranges. We confirm the figure after looking at your paperwork, before you sign anything.",
+    "price.perMonth": "zł / month",
+    "price.vat": "net, up to 20 documents",
+    "price.note": "<strong>Prices are net.</strong> Travel to clients within Miasto is included. Any extra work, such as a year-end closing or fixing earlier books, is quoted before we do it. The contract can be ended with one month's notice.",
+    "plan.cta": "Choose this package",
+    "plan1.name": "Start",
+    "plan1.for": "Sole trader on simple books, no employees",
+    "plan1.f1": "Up to 20 documents a month",
+    "plan1.f2": "VAT and PIT returns",
+    "plan1.f3": "Standard audit files (JPK)",
+    "plan1.f4": "Deadline reminders",
+    "plan1.f5": "Support by email",
+    "plan1.f6": "One phone call a month",
+    "plan2.name": "Company",
+    "plan2.tag": "Most chosen",
+    "plan2.for": "A business with staff and a growing pile of invoices",
+    "plan2.vat": "net, up to 60 documents and 3 employees",
+    "plan2.f1": "Up to 60 documents a month",
+    "plan2.f2": "VAT, PIT and the owner's social security",
+    "plan2.f3": "Payroll for up to 3 employees",
+    "plan2.f4": "KSeF and e-invoices",
+    "plan2.f5": "Support by phone and email",
+    "plan2.f6": "A financial review every quarter",
+    "plan3.name": "Limited company",
+    "plan3.for": "A limited company with full accounts and payroll",
+    "plan3.vat": "net, up to 100 documents and 5 employees",
+    "plan3.f1": "Full accounts up to 100 documents",
+    "plan3.f2": "CIT and VAT",
+    "plan3.f3": "Annual report to the register",
+    "plan3.f4": "Payroll for up to 5 people",
+    "plan3.f5": "A meeting once a month",
+    "plan3.f6": "Support during an inspection",
+
+    "proc.num": "03 / Getting started",
+    "proc.h2": "From the first call to the first filing",
+    "proc.lead": "Moving from another office usually takes about two weeks. Our own staff collect the documents, so you do not have to carry anything or retype a thing.",
+    "proc.s1t": "The call",
+    "proc.s1d": "Twenty minutes on the phone or at our office. We ask about your legal form, the number of documents and what causes the most trouble today.",
+    "proc.s2t": "The quote",
+    "proc.s2d": "Within two working days you get a written price: a fixed monthly fee and exactly what it covers.",
+    "proc.s3t": "The handover",
+    "proc.s3d": "We collect the documents from your previous office, check for anything outstanding and agree how paperwork will reach us.",
+    "proc.s4t": "Ongoing care",
+    "proc.s4d": "You have one accountant and her phone number. Filings go out by the 10th of the month and we review your numbers every quarter.",
+
+    "why.num": "04 / Why us",
+    "why.h2": "Four things we do not do",
+    "why.lead": "We do not pass your documents from hand to hand, we do not call on the last day of a deadline and we do not change the fee halfway through the year. Here is what that means in practice.",
+    "why.i1t": "One person looks after your company",
+    "why.i1d": "The accountant who starts your books keeps them. When she is on holiday, a named colleague takes over, not whoever happens to be free.",
+    "why.i2t": "Deadlines met with room to spare",
+    "why.i2d": "Returns reach the tax office several days early. If a document turns up late, we file a correction and sort it out with the office for you.",
+    "why.i3t": "No hidden charges",
+    "why.i3d": "The fee in your quote stays the same until the scope changes. Every extra job is priced in advance and sent to you by email for approval.",
+    "why.i4t": "Documents in the cloud and in a folder",
+    "why.i4d": "Bring paper in or drop scans into a shared folder. Older documents stay with us for five years, as the rules require.",
+    "stats.l1": "companies under our care",
+    "stats.l2": "years in business",
+    "stats.l3": "accountants on the team",
+    "stats.l4": "of the month is our deadline",
+
+    "faq.num": "05 / Questions",
+    "faq.h2": "What new clients ask most",
+    "faq.lead": "These are the questions we hear in the first conversation. If yours is not here, write or call and we will answer it plainly.",
+    "faq1.q": "Do I have to come to the office?",
+    "faq1.a": "No. You can bring documents in, post them or drop them into our cloud folder. Most clients see us once a year, for a review and a coffee.",
+    "faq2.q": "Can you take over from another accounting office?",
+    "faq2.a": "Yes, we do it regularly. We write the notice together with you, collect the documents and check whether earlier filings have gaps. If they do, we tell you straight away, not six months later.",
+    "faq3.q": "What if I am late with documents?",
+    "faq3.a": "We call and remind you before the deadline passes. If a document arrives late, we file a correction and explain it at the tax office. You are not left to deal with it alone.",
+    "faq4.q": "Do you help during a tax inspection?",
+    "faq4.a": "Yes, on the Company and Limited company packages. We prepare the documents, sit in on the meeting and answer the inspector's questions with you. Inspections rarely end the way people imagine.",
+    "faq5.q": "How do you invoice for your work?",
+    "faq5.a": "Monthly, by transfer from the company account. If you prefer, we can invoice quarterly in advance. The amount stays the same no matter how many emails we exchange.",
+    "faq6.q": "Do you take on companies from day one?",
+    "faq6.a": "Yes. We help choose the legal form, prepare the first resolutions and register the company, then keep the books from the very first document. A new company does not have to do anything twice.",
+
+    "contact.num": "06 / Contact",
+    "contact.h2": "Let us start with a conversation, not a contract",
+    "contact.lead": "Leave your details and we will call within one working day. You can also drop into the office during opening hours, no appointment needed.",
+    "contact.phoneK": "Phone",
+    "contact.phoneS": "Monday to Friday, 8:00 to 16:00",
+    "contact.mailK": "Email",
+    "contact.mailS": "We reply within one working day",
+    "contact.addrK": "Office",
+    "contact.addr": "ul. Przykładowa 1, 00-000 Miasto",
+    "contact.addrS": "second floor, lift, parking at the back",
+    "contact.hoursK": "Opening hours",
+    "contact.hours": "Monday to Friday, 8:00 to 16:00",
+    "contact.hoursS": "Other times by arrangement",
+
+    "form.title": "Tell us a little about your company",
+    "form.sub": "We will call back and arrange a time to talk. Fields marked with an asterisk are required.",
+    "form.name": "Full name",
+    "form.namePh": "e.g. Kate Nowak",
+    "form.company": "Company name",
+    "form.companyPh": "e.g. Nowak Studio",
+    "form.mail": "Email",
+    "form.mailPh": "name@company.com",
+    "form.phone": "Phone",
+    "form.phonePh": "600 000 000",
+    "form.type": "Type of business",
+    "form.type0": "Choose from the list",
+    "form.type1": "Sole trader",
+    "form.type2": "Partnership",
+    "form.type3": "Limited company",
+    "form.type4": "Foundation or association",
+    "form.type5": "Just starting out",
+    "form.docs": "Documents per month",
+    "form.docs1": "up to 20",
+    "form.docs2": "21 to 60",
+    "form.docs3": "61 to 100",
+    "form.docs4": "over 100",
+    "form.docs5": "not sure yet",
+    "form.msg": "Message",
+    "form.msgPh": "e.g. I run a sole trader business with three employees and I am looking for an office from January",
+    "form.consent": "I agree to be contacted about this enquiry. This form is a demo, so nothing is sent anywhere.",
+    "form.submit": "Send the enquiry",
+    "form.note": "Demo form. Nothing is sent and nothing is stored.",
+    "form.okTitle": "Thank you! (demo)",
+    "form.okText": "This is a demo site, so your message went nowhere. In a real office we would get back to you within one working day.",
+    "form.okBack": "Fill it in again",
+
+    "footer.about": "An accounting office in Miasto. Simple bookkeeping, full accounts, payroll, KSeF and advice for businesses that would rather get on with their work.",
+    "footer.navTitle": "Site",
+    "footer.contactTitle": "Contact",
+    "footer.demo": "Demo website – RELAX portfolio project",
+    "footer.rights": "All contact details are fictional. © 2026 RELAX Accounting"
+  };
+
+  /* ---------- i18n ---------- */
+  var nodes = Array.prototype.slice.call(document.querySelectorAll('[data-i18n],[data-i18n-html],[data-i18n-ph],[data-i18n-aria]'));
+  var PL_TITLE = document.title;
+  var PL_DESC = (document.querySelector('meta[name="description"]')||{}).content || '';
+
+  nodes.forEach(function(el){
+    if(el.hasAttribute('data-i18n') || el.hasAttribute('data-i18n-html')){ el.setAttribute('data-pl-html', el.innerHTML); }
+    if(el.hasAttribute('data-i18n-ph')){ el.setAttribute('data-pl-ph', el.getAttribute('placeholder') || ''); }
+    if(el.hasAttribute('data-i18n-aria')){ el.setAttribute('data-pl-aria', el.getAttribute('aria-label') || ''); }
+  });
+
+  function setLang(lang){
+    var en = lang === 'en';
+    nodes.forEach(function(el){
+      var k = el.getAttribute('data-i18n') || el.getAttribute('data-i18n-html');
+      if(k){
+        var val = en ? EN[k] : el.getAttribute('data-pl-html');
+        if(val != null){ el.innerHTML = val; }
+      }
+      if(el.hasAttribute('data-i18n-ph')){
+        var ph = en ? EN[el.getAttribute('data-i18n-ph')] : el.getAttribute('data-pl-ph');
+        if(ph != null){ el.setAttribute('placeholder', ph); }
+      }
+      if(el.hasAttribute('data-i18n-aria')){
+        var ar = en ? EN[el.getAttribute('data-i18n-aria')] : el.getAttribute('data-pl-aria');
+        if(ar != null){ el.setAttribute('aria-label', ar); }
+      }
+    });
+    document.documentElement.lang = en ? 'en' : 'pl';
+    document.title = en ? EN['meta.title'] : PL_TITLE;
+    var md = document.querySelector('meta[name="description"]');
+    if(md){ md.setAttribute('content', en ? EN['meta.desc'] : PL_DESC); }
+    document.querySelectorAll('.lang button').forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === (en ? 'en' : 'pl')));
+    });
+    var burger = document.querySelector('.burger');
+    if(burger){
+      var open = burger.getAttribute('aria-expanded') === 'true';
+      burger.setAttribute('aria-label', open ? (en ? 'Close menu' : 'Zamknij menu') : (en ? 'Open menu' : 'Otwórz menu'));
+    }
+    try{ localStorage.setItem('relax-lang', en ? 'en' : 'pl'); }catch(e){}
+  }
+
+  document.querySelectorAll('.lang button').forEach(function(b){
+    b.addEventListener('click', function(){ setLang(b.getAttribute('data-lang')); });
+  });
+  var saved = 'pl';
+  try{ saved = localStorage.getItem('relax-lang') || 'pl'; }catch(e){}
+  if(saved === 'en'){ setLang('en'); }
+
+  /* ---------- mobile menu ---------- */
+  var burger = document.querySelector('.burger');
+  var mnav = document.getElementById('mobileNav');
+  function closeMenu(){
+    mnav.classList.remove('open');
+    burger.setAttribute('aria-expanded','false');
+    document.body.classList.remove('menu-open');
+    burger.setAttribute('aria-label', document.documentElement.lang === 'en' ? 'Open menu' : 'Otwórz menu');
+  }
+  function openMenu(){
+    mnav.classList.add('open');
+    burger.setAttribute('aria-expanded','true');
+    document.body.classList.add('menu-open');
+    burger.setAttribute('aria-label', document.documentElement.lang === 'en' ? 'Close menu' : 'Zamknij menu');
+  }
+  burger.addEventListener('click', function(){
+    if(burger.getAttribute('aria-expanded') === 'true'){ closeMenu(); } else { openMenu(); }
+  });
+  mnav.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', closeMenu); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape'){ closeMenu(); } });
+  window.addEventListener('resize', function(){ if(window.innerWidth >= 1024){ closeMenu(); } });
+
+  /* ---------- reveal ---------- */
+  var reveals = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, {rootMargin:'0px 0px -6% 0px', threshold:0.06});
+    reveals.forEach(function(el){ io.observe(el); });
+  } else { reveals.forEach(function(el){ el.classList.add('in'); }); }
+
+  /* ---------- FAQ ---------- */
+  document.querySelectorAll('.faq__q').forEach(function(btn){
+    var panel = document.getElementById(btn.getAttribute('aria-controls'));
+    btn.addEventListener('click', function(){
+      var open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!open));
+      if(open){ panel.style.height = panel.scrollHeight + 'px'; requestAnimationFrame(function(){ panel.style.height = '0px'; }); }
+      else {
+        panel.style.height = panel.scrollHeight + 'px';
+        panel.addEventListener('transitionend', function te(e){
+          if(e.propertyName === 'height'){ panel.style.height = 'auto'; panel.removeEventListener('transitionend', te); }
+        });
+      }
+    });
+  });
+
+  /* ---------- form ---------- */
+  var form = document.getElementById('contactForm');
+  var wrap = document.getElementById('formWrap');
+  var ok = document.getElementById('formOk');
+  var reset = document.getElementById('formReset');
+  if(form){
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      if(!form.checkValidity()){ form.reportValidity(); return; }
+      wrap.style.display = 'none';
+      ok.classList.add('show');
+      ok.scrollIntoView({behavior:'smooth', block:'center'});
+    });
+  }
+  if(reset){
+    reset.addEventListener('click', function(){ form.reset(); ok.classList.remove('show'); wrap.style.display = ''; });
+  }
+})();
+</script>
+</body>
+</html>

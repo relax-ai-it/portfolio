@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RELAX AI &amp; Tech | Portfolio stron internetowych</title>
+<meta name="description" content="Przykładowe strony internetowe dla małych firm: hydraulik, bistro, biuro rachunkowe. Projekty demonstracyjne RELAX AI & Tech.">
+<meta property="og:title" content="RELAX AI & Tech | Portfolio">
+<meta property="og:description" content="Przykładowe strony internetowe dla małych firm.">
+<meta property="og:image" content="img/hydraulika.webp">
+<meta name="theme-color" content="#0b0d10">
+<style>
+  :root {
+    --tlo: #0b0d10; --karta: #14181d; --linia: #232a31; --tekst: #e8ecef; --szary: #9aa4ad;
+    --lime: #a3e635; --lime-ciemny: #84cc16;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--tlo); color: var(--tekst);
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    background-image: radial-gradient(900px 500px at 85% -10%, rgba(163, 230, 53, .10), transparent 60%);
+    min-height: 100vh;
+  }
+  a { color: var(--lime); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  header { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; gap: 16px; }
+  .logo { font-weight: 800; letter-spacing: .04em; font-size: 18px; color: var(--tekst); text-decoration: none; }
+  .logo span { color: var(--lime); text-shadow: 0 0 12px rgba(163, 230, 53, .55); }
+  .jezyk { display: inline-flex; border: 1px solid var(--linia); border-radius: 999px; overflow: hidden; }
+  .jezyk button {
+    background: none; border: 0; color: var(--szary); font: inherit; font-size: 14px; font-weight: 700;
+    padding: 6px 14px; cursor: pointer;
+  }
+  .jezyk button[aria-pressed="true"] { background: var(--lime); color: #0b0d10; }
+  .hero { padding: 48px 0 36px; }
+  .hero h1 { font-size: clamp(30px, 5vw, 52px); line-height: 1.12; margin: 0 0 16px; max-width: 18ch; }
+  .hero h1 em { font-style: normal; color: var(--lime); }
+  .hero p { color: var(--szary); font-size: 18px; max-width: 60ch; margin: 0; }
+  .siatka { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; padding: 18px 0 56px; }
+  .projekt {
+    background: var(--karta); border: 1px solid var(--linia); border-radius: 16px; overflow: hidden;
+    display: flex; flex-direction: column; transition: border-color .2s, transform .2s, box-shadow .2s;
+  }
+  .projekt:hover { border-color: rgba(163, 230, 53, .6); transform: translateY(-3px); box-shadow: 0 12px 36px rgba(163, 230, 53, .08); }
+  .projekt a.miniatura { display: block; aspect-ratio: 16 / 10; background: #0f1215; }
+  .projekt img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+  .opis { padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .opis h2 { font-size: 20px; margin: 0; }
+  .opis p { margin: 0; color: var(--szary); font-size: 15px; }
+  .znacznik { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--lime); }
+  .przycisk {
+    margin-top: auto; align-self: flex-start; text-decoration: none; font-weight: 700; font-size: 15px;
+    color: #0b0d10; background: var(--lime); padding: 10px 18px; border-radius: 10px;
+  }
+  .przycisk:hover { background: var(--lime-ciemny); }
+  .kontakt {
+    border: 1px solid var(--linia); border-radius: 16px; padding: 28px; margin-bottom: 40px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px;
+    background: linear-gradient(120deg, rgba(163, 230, 53, .07), transparent 55%), var(--karta);
+  }
+  .kontakt h2 { margin: 0 0 6px; font-size: 22px; }
+  .kontakt p { margin: 0; color: var(--szary); }
+  .linki { display: flex; flex-wrap: wrap; gap: 12px; }
+  .linki a { text-decoration: none; font-weight: 700; padding: 10px 18px; border-radius: 10px; border: 1px solid var(--lime); }
+  .linki a.glowny { background: var(--lime); color: #0b0d10; }
+  footer { color: var(--szary); font-size: 13px; padding: 0 0 32px; }
+  [data-en] { display: none; }
+  html[lang="en"] [data-pl] { display: none; }
+  html[lang="en"] [data-en] { display: revert; }
+  @media (max-width: 900px) { .siatka { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 620px) {
+    .siatka { grid-template-columns: 1fr; }
+    .hero { padding: 28px 0 24px; }
+    .hero p { font-size: 16px; }
+    .kontakt { padding: 22px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="logo" href="./">RELAX <span>AI &amp; Tech</span></a>
+    <div class="jezyk" role="group" aria-label="Język / Language">
+      <button type="button" data-lang="pl" aria-pressed="true" lang="pl">PL</button>
+      <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>
+      <span data-pl>Strony internetowe dla <em>małych firm</em></span>
+      <span data-en>Websites for <em>small businesses</em></span>
+    </h1>
+    <p data-pl>Trzy przykładowe strony: hydraulik, bistro i biuro rachunkowe. Każda działa na telefonie i komputerze, ładuje się szybko i ma wersję polską oraz angielską. Kliknij i sprawdź, jak wygląda gotowa strona.</p>
+    <p data-en>Three sample websites: a plumber, a bistro and an accounting office. Each one works on phones and desktops, loads fast and comes in Polish and English. Open one and see what a finished site looks like.</p>
+  </section>
+
+  <main class="siatka">
+    <article class="projekt">
+      <a class="miniatura" href="hydraulika/" aria-label="RELAX Hydraulika"><img src="img/hydraulika.webp" width="800" height="500" alt="Strona firmy hydraulicznej – widok główny" loading="lazy"></a>
+      <div class="opis">
+        <span class="znacznik"><span data-pl>Usługi</span><span data-en>Services</span></span>
+        <h2>RELAX Hydraulika</h2>
+        <p data-pl>Pogotowie hydrauliczne i instalacje. Telefon zawsze pod ręką, cennik, opinie klientów i szybki formularz zgłoszenia awarii.</p>
+        <p data-en>Emergency plumbing and installations. Phone number always in reach, price list, customer reviews and a quick call-out form.</p>
+        <a class="przycisk" href="hydraulika/"><span data-pl>Zobacz stronę</span><span data-en>View website</span></a>
+      </div>
+    </article>
+
+    <article class="projekt">
+      <a class="miniatura" href="bistro/" aria-label="RELAX Bistro"><img src="img/bistro.webp" width="800" height="500" alt="Strona bistro – widok główny" loading="lazy"></a>
+      <div class="opis">
+        <span class="znacznik"><span data-pl>Gastronomia</span><span data-en>Food &amp; drink</span></span>
+        <h2>RELAX Bistro</h2>
+        <p data-pl>Kameralne bistro ze śniadaniami i lunchem. Menu ze zdjęciami, godziny otwarcia, dojazd i rezerwacja stolika.</p>
+        <p data-en>A small bistro serving breakfast and lunch. Menu with photos, opening hours, directions and table booking.</p>
+        <a class="przycisk" href="bistro/"><span data-pl>Zobacz stronę</span><span data-en>View website</span></a>
+      </div>
+    </article>
+
+    <article class="projekt">
+      <a class="miniatura" href="biuro/" aria-label="RELAX Biuro Rachunkowe"><img src="img/biuro.webp" width="800" height="500" alt="Strona biura rachunkowego – widok główny" loading="lazy"></a>
+      <div class="opis">
+        <span class="znacznik"><span data-pl>Biuro i finanse</span><span data-en>Office &amp; finance</span></span>
+        <h2>RELAX Biuro Rachunkowe</h2>
+        <p data-pl>Księgowość, kadry i KSeF dla firm. Jasna oferta z cenami, odpowiedzi na częste pytania i prosty kontakt z księgową.</p>
+        <p data-en>Bookkeeping, payroll and e-invoicing for companies. A clear offer with prices, answers to common questions and easy contact with the accountant.</p>
+        <a class="przycisk" href="biuro/"><span data-pl>Zobacz stronę</span><span data-en>View website</span></a>
+      </div>
+    </article>
+  </main>
+
+  <section class="kontakt">
+    <div>
+      <h2><span data-pl>Chcesz podobną stronę dla swojej firmy?</span><span data-en>Want a site like this for your business?</span></h2>
+      <p data-pl>Napisz na Messengerze. Odpowiadam zwykle tego samego dnia.</p>
+      <p data-en>Send me a message on Messenger. I usually reply the same day.</p>
+    </div>
+    <div class="linki">
+      <a class="glowny" href="https://m.me/relaxaitech" target="_blank" rel="noopener">Messenger</a>
+      <a href="https://www.facebook.com/relaxaitech" target="_blank" rel="noopener">Facebook</a>
+    </div>
+  </section>
+
+  <footer>
+    <span data-pl>Projekty demonstracyjne. Firmy, adresy i numery telefonów na stronach są przykładowe.</span>
+    <span data-en>Demo projects. Businesses, addresses and phone numbers on these sites are examples.</span>
+    <br>Demo website – RELAX portfolio project · RELAX AI &amp; Tech
+  </footer>
+</div>
+<script>
+  (function () {
+    var KLUCZ = 'relax-lang';  // ten sam klucz co na stronach projektów – wybór języka przechodzi dalej
+    function ustaw(j) {
+      var en = j === 'en';
+      document.documentElement.lang = en ? 'en' : 'pl';
+      document.title = en ? 'RELAX AI & Tech | Website portfolio' : 'RELAX AI & Tech | Portfolio stron internetowych';
+      document.querySelectorAll('.jezyk button').forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === (en ? 'en' : 'pl')));
+      });
+      try { localStorage.setItem(KLUCZ, en ? 'en' : 'pl'); } catch (e) {}
+    }
+    document.querySelectorAll('.jezyk button').forEach(function (b) {
+      b.addEventListener('click', function () { ustaw(b.getAttribute('data-lang')); });
+    });
+    var start = 'pl';
+    try { start = localStorage.getItem(KLUCZ) || 'pl'; } catch (e) {}  // jak strony projektów: domyślnie polski
+    ustaw(start);
+  })();
+</script>
+</body>
+</html>
