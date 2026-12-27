@@ -10,8 +10,8 @@
 <link rel="icon" href="img/ikona.svg" type="image/svg+xml">
 <link rel="preload" as="image" href="img/auto_bok.webp">
 <script>(function(){var k='';try{k=localStorage.getItem('motion')||''}catch(e){}if(/[?&]motion=on/.test(location.search))k='on';if(k==='on'||(k!=='off'&&!matchMedia('(prefers-reduced-motion: reduce)').matches))document.documentElement.classList.add('film')})()</script>
-  <script type="module" crossorigin src="./assets/index-iUtZVmab.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-Lnv0RT3h.css">
+  <script type="module" crossorigin src="./assets/index-C25Q01Ib.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BlAH-Szg.css">
 </head>
 <body>
 <a class="skip" href="#contact">Skip to contact</a>
@@ -87,7 +87,10 @@
     <label>Make and model<input name="car" autocomplete="off" placeholder="Golf GTD" required></label>
     <label>Year and engine<input name="eng" autocomplete="off" placeholder="2016, 2.0 diesel"></label>
     <fieldset><legend>What does it need?</legend>
-      <label><input type="checkbox" name="s" value="Stage 1 remap">Stage 1</label><label><input type="checkbox" name="s" value="Stage 2 remap">Stage 2</label><label><input type="checkbox" name="s" value="Stage 3 remap">Stage 3</label><label><input type="checkbox" name="s" value="diagnostics">Diagnostics</label><label><input type="checkbox" name="s" value="DPF fault">DPF</label><label><input type="checkbox" name="s" value="EGR fault">EGR</label><label><input type="checkbox" name="s" value="AdBlue fault">AdBlue</label><label><input type="checkbox" name="s" value="fault codes (DTC)">DTC</label><label><input type="checkbox" name="s" value="BCM programming">BCM</label><label><input type="checkbox" name="s" value="module programming">Module</label>
+      <div class="gr" role="group" aria-label="Engine &amp; transmission"><div><label><input type="checkbox" name="s" value="Stage 1 remap">Stage 1</label><label><input type="checkbox" name="s" value="Stage 2 remap">Stage 2</label><label><input type="checkbox" name="s" value="Stage 3 remap">Stage 3</label></div><p>Engine &amp; transmission</p></div>
+      <div class="gr" role="group"><div><label><input type="checkbox" name="s" value="diagnostics">Diagnostics</label></div></div>
+      <div class="gr" role="group" aria-label="Solutions"><div><label><input type="checkbox" name="s" value="DPF fault">DPF</label><label><input type="checkbox" name="s" value="EGR fault">EGR</label><label><input type="checkbox" name="s" value="AdBlue fault">AdBlue</label><label><input type="checkbox" name="s" value="fault codes (DTC)">DTC</label></div><p>Solutions</p></div>
+      <div class="gr" role="group" aria-label="Coding / programming / cloning"><div><label><input type="checkbox" name="s" value="BCM programming">BCM</label><label><input type="checkbox" name="s" value="module programming">Module</label></div><p>Coding / programming / cloning</p></div>
     </fieldset>
     <div class="msg"><p id="out" aria-live="polite"></p>
       <button class="btn big" type="submit">Send on WhatsApp</button><p class="note" id="note" role="status"></p></div>
